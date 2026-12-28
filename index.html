@@ -2850,6 +2850,127 @@
     document.getElementById('btn-confirm-custom').addEventListener('click', () => addCustom(false));
 
 
+    function makeRemoteWatchlistStock(entry, u, payload) {
+      const code = String(entry.code || '').trim();
+      const name = (u && u.name) || entry.name || code;
+      const marketLabel = ((u && u.market) || entry.market || 'TWSE') === 'TPEX' ? '上櫃' : '上市';
+      const price = (u && typeof u.price === 'number' && u.price > 0) ? u.price : 0;
+      const change = (u && typeof u.change === 'number') ? u.change : 0;
+      const changePct = (u && typeof u.changePct === 'number') ? u.changePct : 0;
+      const pe = (u && typeof u.pe === 'number' && u.pe > 0) ? u.pe : 0;
+      const pb = (u && typeof u.pb === 'number' && u.pb > 0) ? u.pb : 0;
+      const divYield = (u && typeof u.dividendYield === 'number' && u.dividendYield >= 0) ? u.dividendYield : 0;
+      const ma20 = (u && typeof u.ma20 === 'number') ? u.ma20 : null;
+      const ma60 = (u && typeof u.ma60 === 'number') ? u.ma60 : null;
+      const bias60 = (u && typeof u.bias60Pct === 'number') ? u.bias60Pct : null;
+      const closeDate = (payload && payload.closeDate) || '最新';
+      const instDate = (u && u.instDate) || (payload && payload.instDate) || closeDate;
+      const marginDate = (u && u.marginDate) || (payload && payload.marginDate) || closeDate;
+      const fLot = (u && typeof u.foreignShares === 'number') ? u.foreignShares : 0;
+      const tLot = (u && typeof u.trustShares === 'number') ? u.trustShares : 0;
+      const dLot = (u && typeof u.dealerShares === 'number') ? u.dealerShares : 0;
+      const mBal = (u && typeof u.marginBalance === 'number') ? u.marginBalance : 0;
+      const mDelta = (u && typeof u.marginDelta === 'number') ? u.marginDelta : 0;
+      const mUsage = (u && typeof u.marginUsagePct === 'number') ? u.marginUsagePct : 0;
+      const sBal = (u && typeof u.shortBalance === 'number') ? u.shortBalance : 0;
+      const sDelta = (u && typeof u.shortDelta === 'number') ? u.shortDelta : 0;
+      const dailyFlow = (u && Array.isArray(u.dailyFlow) && u.dailyFlow.length > 0) ? u.dailyFlow.slice(-5) : [
+        { date: instDate, foreign: fLot, trust: tLot, dealer: dLot }
+      ];
+      const total5D = dailyFlow.reduce((sum, d) => sum + (d.foreign || 0) + (d.trust || 0) + (d.dealer || 0), 0);
+      const maSignal = bias60 === null ? 'yellow' : (bias60 > 0 ? 'green' : (bias60 <= -15 ? 'red' : 'yellow'));
+      const maStatus = ma60 === null ? '均線計算中' : (bias60 > 0 ? `站上季線 ${ma60.toLocaleString()}` : `季線下方 ${ma60.toLocaleString()}`);
+      const mSign = mDelta >= 0 ? '+' : '';
+      const sSign = sDelta >= 0 ? '+' : '';
+      return {
+        code,
+        name,
+        industry: `${marketLabel}自選股（由 watchlist.json 自動追蹤）`,
+        price,
+        change,
+        changePct,
+        dividendYield: divYield,
+        cashDividend: price && divYield ? Number((price * divYield / 100).toFixed(2)) : 0,
+        pe,
+        medianPe5Y: pe || 15,
+        epsTTM: pe > 0 ? Number((price / pe).toFixed(2)) : 0,
+        grossMargin: 0,
+        operatingMargin: 0,
+        latestMonth: '由排程自動追蹤',
+        latestRevenue: 0,
+        latestYoY: 0,
+        score: 60,
+        signal: 'yellow',
+        signalTitle: '由 watchlist.json 自動加入・每日 22:00 同步盤後行情、法人與均線',
+        qa: {
+          profitable: `此標的由 watchlist.json 新增，目前自動追蹤最新收盤價 ${price ? price.toLocaleString() + ' 元' : '更新中'}、三大法人與 60 日均線。`,
+          valuation: pe > 0 ? `最新本益比約 ${pe} 倍、殖利率 ${divYield}%。` : '基本面財報欄位尚未建立，排程每日自動更新價量與籌碼數據。',
+          strategy: '建議搭配上方「近 60 日股價與均線走勢圖」及三大法人買賣超動向觀察。'
+        },
+        kpiTags: {
+          price: { label: divYield > 0 ? `殖利率約 ${divYield}%` : '每日自動同步收盤價', signal: 'yellow' },
+          revenue: { label: '月營收待補建（不影響價量追蹤）', signal: 'yellow' },
+          margin: { label: '三率待補建（不影響籌碼追蹤）', signal: 'yellow' },
+          pe: { label: pe > 0 ? `本益比 ${pe} 倍` : '本益比更新中', signal: 'yellow' }
+        },
+        valuationBands: {
+          cheapPe: 12, cheapPrice: Math.round(price * 0.8),
+          fairPe: 15, fairPrice: Math.round(price),
+          expensivePe: 20, expensivePrice: Math.round(price * 1.2)
+        },
+        monthlyRevenue: [],
+        quarterlyMargins: [],
+        marginComment: '此為透過 watchlist.json 自動加入的標的，目前由 GitHub Actions 自動更新股價、60 日均線、三大法人與融資融券。',
+        pros: [
+          `已納入 watchlist.json 自動排程，每日 22:00 同步 ${marketLabel} 盤後收盤價與 60 日均線。`,
+          `最新法人動向：外資 ${fLot >= 0 ? '+' : ''}${fLot.toLocaleString()} 張、投信 ${tLot >= 0 ? '+' : ''}${tLot.toLocaleString()} 張（${instDate}）。`,
+          '無須修改 HTML 或重新打包部署，直接在 GitHub 編輯 watchlist.json 即可增減。'
+        ],
+        cons: [
+          '基本面（12 月營收、8 季三率、2027E 預估）尚未人工補建，預設先顯示價量與籌碼。',
+          '若需完整 PEG 與歷史評價帶分析，可再補充該檔基本面欄位。',
+          '建議搭配公開資訊觀測站與季報交叉確認。'
+        ],
+        chips: {
+          updateDate: (payload && payload.updatedAt) || '自動更新',
+          signal: (fLot + tLot + dLot) >= 0 ? 'green' : 'yellow',
+          signalText: `三大法人合計 ${(fLot + tLot + dLot) >= 0 ? '+' : ''}${(fLot + tLot + dLot).toLocaleString()} 張（${instDate}）`,
+          foreignHoldPct: 0,
+          foreign: { shares: fLot, amountYi: Number(((fLot * price) / 100000).toFixed(1)), streak: `${fLot >= 0 ? '買超' : '賣超'}(${instDate})` },
+          trust: { shares: tLot, amountYi: Number(((tLot * price) / 100000).toFixed(1)), streak: `${tLot >= 0 ? '買超' : '賣超'}(${instDate})` },
+          dealer: { shares: dLot, amountYi: Number(((dLot * price) / 100000).toFixed(1)), streak: `${dLot >= 0 ? '買超' : '賣超'}(${instDate})` },
+          total5DShares: total5D,
+          margin: {
+            balance: mBal,
+            usagePct: mUsage,
+            change20D: mDelta,
+            shortBalance: sBal,
+            signal: mUsage > 25 ? 'yellow' : 'green',
+            comment: mBal > 0 ? `${marginDate} 融資餘額 ${mBal.toLocaleString()} 張（單日 ${mSign}${mDelta.toLocaleString()} 張），使用率 ${mUsage.toFixed(2)}%；融券 ${sBal.toLocaleString()} 張（${sSign}${sDelta.toLocaleString()}）。` : '融資融券資料由排程自動追蹤更新。'
+          },
+          dailyFlow
+        },
+        dividendHistory: [],
+        healthMetrics: {
+          roe: 0, debtRatio: 0, pledgeRatio: 0, bps: 0, pb,
+          week52Low: 0, week52High: 0, bigHolderPct: 0, bigHolder4W: 0, retail4W: 0
+        },
+        extraMetrics: {
+          ma20, ma60, bias60Pct: bias60, maSignal, maStatus,
+          forwardEps27: null, forwardPe27: null, epsGrowth27Pct: null,
+          consecutiveDivYears: 0, payoutRatioPct: 0, divNote: '由 watchlist.json 自動追蹤',
+          ocfNote: '價量籌碼自動同步中',
+          alertStatus: '正常交易', dayTradePct: null,
+          eventNote: `由 watchlist.json 新增（${marketLabel}）`,
+          maxDrawdown6M: null, rs3MNote: bias60 !== null ? `季線乖離 ${bias60 > 0 ? '+' : ''}${bias60}%` : '均線整理中',
+          epsRev90D: null, epsRevNote: '待補建法人共識',
+          coreProfitPct: null, coreProfitNote: '待補建本業占比'
+        },
+        history60D: (u && Array.isArray(u.history60D)) ? u.history60D : [],
+        isTemplate: true
+      };
+    }
+
     async function hydrateLiveDataJson() {
       if (window.location.protocol === 'file:') return;
       try {
@@ -2919,7 +3040,36 @@
         };
 
         Object.values(BUILTIN_STOCKS).forEach(applyUpdate);
-        if (Array.isArray(state.watchlist)) state.watchlist.forEach(applyUpdate);
+
+        // 以 watchlist.json（透過 data.json 的 watchlist 欄位）同步清單增減與順序
+        if (Array.isArray(payload.watchlist) && payload.watchlist.length > 0) {
+          const syncedList = [];
+          const seen = new Set();
+          for (const rawItem of payload.watchlist) {
+            const entry = typeof rawItem === 'string' ? { code: rawItem.trim() } : (rawItem || {});
+            const code = String(entry.code || '').trim();
+            if (!code || seen.has(code)) continue;
+            seen.add(code);
+            if (BUILTIN_STOCKS[code]) {
+              applyUpdate(BUILTIN_STOCKS[code]);
+              syncedList.push(BUILTIN_STOCKS[code]);
+            } else {
+              const remoteObj = makeRemoteWatchlistStock(entry, payload.stocks[code], payload);
+              BUILTIN_STOCKS[code] = remoteObj;
+              syncedList.push(remoteObj);
+            }
+          }
+          if (syncedList.length > 0) {
+            state.watchlist = syncedList;
+            if (!syncedList.some((s) => s.code === state.selectedCode)) {
+              state.selectedCode = syncedList[0].code;
+            }
+            changed = true;
+          }
+        } else if (Array.isArray(state.watchlist)) {
+          state.watchlist.forEach(applyUpdate);
+        }
+
         if (changed) renderAll();
       } catch (e) {}
     }

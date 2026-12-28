@@ -1,0 +1,55 @@
+{
+  "comment": "只要在這個檔案新增或刪除股票代號並存檔（Commit），GitHub Actions 就會自動抓取上市／上櫃盤後資料並更新網頁。market 可填 TWSE（上市）或 TPEX（上櫃），也可省略讓腳本自動偵測。",
+  "stocks": [
+    {
+      "code": "2379",
+      "name": "瑞昱",
+      "market": "TWSE"
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "market": "TWSE"
+    },
+    {
+      "code": "2454",
+      "name": "聯發科",
+      "market": "TWSE"
+    },
+    {
+      "code": "2308",
+      "name": "台達電",
+      "market": "TWSE"
+    },
+    {
+      "code": "6669",
+      "name": "緯穎",
+      "market": "TWSE"
+    },
+    {
+      "code": "7769",
+      "name": "鴻勁",
+      "market": "TWSE"
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "market": "TWSE"
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "market": "TWSE"
+    },
+    {
+      "code": "4749",
+      "name": "新應材",
+      "market": "TPEX"
+    },
+    {
+      "code": "8299",
+      "name": "群聯",
+      "market": "TPEX"
+    }
+  ]
+}
