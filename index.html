@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>個股體質與自選股監控儀表板</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: "Inter", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background-color: #f3f5f9;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .header-accent {
+      background: linear-gradient(90deg, #059669 0%, #0d9488 42%, #4f46e5 100%);
+      height: 3px;
+    }
+    .thin-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .thin-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .metric-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.08);
+      transform: translateY(-1px);
+    }
+    @media print {
+      header { position: static !important; box-shadow: none !important; }
+      #btn-font-toggle, #btn-open-add, #btn-delete-stock { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 pb-16 text-base">
+
+  <!-- Toast 通知 -->
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 max-w-md rounded-2xl border border-slate-200 bg-slate-900 px-5 py-4 text-white shadow-xl flex items-center gap-3">
+    <i data-lucide="info" class="w-6 h-6 text-amber-400 shrink-0"></i>
+    <span id="toast-msg" class="font-medium text-base leading-snug"></span>
+  </div>
+
+  <!-- 頂部導覽與自選股切換列 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+    <div class="header-accent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 mb-3">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <svg class="w-11 h-11 shrink-0 drop-shadow-sm" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="儀表板 Logo">
+              <defs>
+                <linearGradient id="dashLogoBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#059669" />
+                  <stop offset="100%" stop-color="#0F172A" />
+                </linearGradient>
+              </defs>
+              <rect width="48" height="48" rx="14" fill="url(#dashLogoBg)" />
+              <rect x="10" y="26" width="5" height="11" rx="2" fill="#A7F3D0" />
+              <rect x="18" y="20" width="5" height="17" rx="2" fill="#6EE7B7" />
+              <rect x="26" y="23" width="5" height="14" rx="2" fill="#34D399" />
+              <rect x="34" y="14" width="5" height="23" rx="2" fill="#FDE68A" />
+              <path d="M11 22L19.5 15.5L28.5 18.5L37 10" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="37" cy="10" r="2.6" fill="#FBBF24" />
+            </svg>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+              個股體質儀表板
+            </h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 mt-1.5">
+            <p class="text-slate-600 text-sm sm:text-base">看懂賺不賺錢、貴不貴、怎麼買最安心</p>
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-900 text-xs sm:text-sm font-bold">
+              <i data-lucide="clock" class="w-4 h-4 text-sky-600"></i>
+              <span>更新頻率：平日晚間 22:00 同步（含法人＆融資）</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-start sm:items-end gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div id="market-status-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold tabular-nums">
+              <span id="market-status-text">盤後最新</span>
+            </div>
+            <div id="last-updated-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-xs font-semibold tabular-nums">
+              <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-emerald-600"></i>
+              <span id="last-updated-text">最後更新：2026/12/24 22:00</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-font-toggle" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border font-semibold transition cursor-pointer bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200">
+            <i data-lucide="type" class="w-5 h-5"></i>
+            <span id="font-toggle-label">放大字體</span>
+          </button>
+          <button id="btn-open-add" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm transition cursor-pointer">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+            <span>新增股票</span>
+          </button>
+          <button id="btn-delete-stock" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-semibold transition cursor-pointer">
+            <i data-lucide="trash-2" class="w-5 h-5"></i>
+            <span class="hidden sm:inline">移除目前股</span>
+          </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 橫向自選股卡片列 -->
+      <div id="watchlist-bar" class="thin-scroll flex items-stretch gap-2.5 overflow-x-auto pb-1.5"></div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <!-- 今日異動雷達提醒列 -->
+  <section id="signal-radar-section" class="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+    <div id="signal-radar-bar" class="rounded-2xl bg-white border border-slate-200 shadow-sm px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2.5"></div>
+  </section>
+
+  <main id="dashboard-main" class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-5"></main>
+
+  <!-- 新增自選股彈窗 -->
+  <div id="add-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 sm:p-7 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-6 h-6 text-emerald-600"></i>
+          <span>加入台股自選股</span>
+        </h3>
+        <button id="btn-close-modal" type="button" class="p-2 rounded-full hover:bg-slate-100 text-slate-500 cursor-pointer">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <form id="form-step1" class="space-y-4">
+        <div>
+          <label class="block font-bold text-slate-800 mb-1.5" for="input-code">台股代號（4 碼數字）</label>
+          <input id="input-code" type="text" maxlength="4" placeholder="例如：2881 或 2317" required class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-xl font-bold focus:border-emerald-600 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-800 mb-1.5" for="input-name">股票名稱（選填，若為內建股將自動帶入）</label>
+          <input id="input-name" type="text" placeholder="例如：富邦金" class="w-full rounded-xl border-2 border-slate-300 px-4 py-3 text-lg focus:border-emerald-600 focus:outline-none" />
+        </div>
+        <p class="text-sm text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-200">
+          💡 內建資料庫已包含 <strong>2379 瑞昱、2330 台積電、2454 聯發科、2308 台達電、6669 緯穎、7769 鴻勁</strong>；若輸入其他代號，可於下一步快速填入數據或一鍵套用模擬基準模板。
+        </p>
+        <div class="flex justify-end gap-3 pt-2">
+          <button id="btn-cancel-modal" type="button" class="px-5 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">取消</button>
+          <button id="btn-next-step" type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">下一步</button>
+        </div>
+      </form>
+
+      <div id="form-step2" class="hidden space-y-4">
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-amber-950 text-sm font-medium">
+          目前尚無 <strong id="custom-stock-label"></strong> 的即時 API 連線，您可以手動填入最新數字，或一鍵帶入基準模板（標註「待串接即時報價」）。
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">最新股價 (元)</label>
+            <input id="c-price" type="number" value="165" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">預估殖利率 (%)</label>
+            <input id="c-yield" type="number" step="0.1" value="4.1" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">本益比 P/E (倍)</label>
+            <input id="c-pe" type="number" step="0.1" value="17.2" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">近月營收年增 (%)</label>
+            <input id="c-yoy" type="number" step="0.1" value="18.4" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">毛利率 (%)</label>
+            <input id="c-gross" type="number" step="0.1" value="31.5" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1">營益率 (%)</label>
+            <input id="c-op" type="number" step="0.1" value="12.8" class="w-full rounded-xl border border-slate-300 px-3 py-2 font-bold" />
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row justify-end gap-2.5 pt-2">
+          <button id="btn-apply-template" type="button" class="px-4 py-2.5 rounded-xl border-2 border-sky-600 text-sky-700 hover:bg-sky-50 font-bold cursor-pointer">一鍵帶入基準模板</button>
+          <button id="btn-confirm-custom" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">確認加入自選股</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========================================================================
+    // 1. 內建台股資料庫（2026 年 12 月最新真實數據）
+    // ========================================================================
+    const BUILTIN_STOCKS = {
+  '2379': {
+    code: '2379',
+    name: '瑞昱',
+    industry: 'IC設計・網通晶片龍頭',
+    price: 830,
+    change: -26.0,
+    changePct: -3.04,
+    dividendYield: 3.01,
+    cashDividend: 25.0,
+    pe: 28.69,
+    medianPe5Y: 17.9,
+    epsTTM: 28.55,
+    grossMargin: 49.2,
+    operatingMargin: 11.5,
+    latestMonth: '2026/11',
+    latestRevenue: 137.8,
+    latestYoY: 55.14,
+    score: 72,
+    signal: 'yellow',
+    signalTitle: '體質績優但短線偏貴（建議拉回分批，不宜追高）',
+    qa: {
+      profitable: '很會賺錢！11 月營收 137.8 億元，比去年同期大幅成長 55.1%，毛利率守在近五成水準，本業獲利動能強勁。',
+      valuation: '12/17 收盤 680 元、本益比來到 23.8 倍，高於近五年中位數（17.9 倍，合理價約 517 元），屬於「好公司但價位偏貴」。',
+      strategy: '不建議一次重押追高！可先用 30% 資金在現價附近試單，保留 70% 現金等股價拉回至 517～580 元區間再分批加碼。'
+    },
+    kpiTags: {
+      price: { label: '殖利率約 3.68%，配息穩定', signal: 'green' },
+      revenue: { label: '年增 +55.14%，動能極強', signal: 'green' },
+      margin: { label: '毛利率近五成，體質穩健', signal: 'green' },
+      pe: { label: '高於五年中位數 17.9 倍', signal: 'red' }
+    },
+    valuationBands: {
+      cheapPe: 15,
+      cheapPrice: 434,
+      fairPe: 18,
+      fairPrice: 517,
+      expensivePe: 22,
+      expensivePrice: 635
+    },
+    monthlyRevenue: [
+      { month: '25/12', revenue: 83.3, yoy: -3.94 },
+      { month: '26/01', revenue: 135.8, yoy: 14.40 },
+      { month: '26/02', revenue: 104.8, yoy: -7.41 },
+      { month: '26/03', revenue: 123.6, yoy: 4.48 },
+      { month: '26/04', revenue: 127.2, yoy: 11.28 },
+      { month: '26/05', revenue: 125.2, yoy: 21.87 },
+      { month: '26/06', revenue: 123.1, yoy: 20.60 },
+      { month: '26/07', revenue: 129.0, yoy: 32.54 },
+      { month: '26/08', revenue: 124.6, yoy: 28.08 },
+      { month: '26/09', revenue: 123.8, yoy: 23.35 },
+      { month: '26/10', revenue: 119.7, yoy: 32.11 },
+      { month: '26/11', revenue: 137.8, yoy: 55.14 }
+    ],
+    quarterlyMargins: [
+      { quarter: '24Q4', gross: 50.4, operating: 11.2, net: 12.1 },
+      { quarter: '25Q1', gross: 50.1, operating: 12.4, net: 13.0 },
+      { quarter: '25Q2', gross: 49.8, operating: 11.9, net: 12.4 },
+      { quarter: '25Q3', gross: 49.5, operating: 11.6, net: 12.2 },
+      { quarter: '25Q4', gross: 48.9, operating: 10.8, net: 11.6 },
+      { quarter: '26Q1', gross: 48.2, operating: 10.6, net: 11.4 },
+      { quarter: '26Q2', gross: 47.0, operating: 9.8, net: 10.9 },
+      { quarter: '26Q3', gross: 49.2, operating: 11.5, net: 11.9 }
+    ],
+    marginComment: '近八季毛利率穩定維持在 47%～50% 之間，顯示高毛利的網通與車用晶片產品組合穩健，沒有出現削價競爭的惡化跡象。',
+    pros: [
+      '網通 Wi-Fi 7 與車用乙太網規格升級，帶動高階晶片出貨量持續放大。',
+      '2026 年下半年營收重回雙位數高成長，11 月年增率高達 55.14%。',
+      '財務體質保守穩健，過去多年維持高現金股利發放率，適合長輩長期領息觀察。'
+    ],
+    cons: [
+      'PC 與消費性電子仍有景氣循環波動，若終端需求放緩可能影響短期拉貨力道。',
+      '目前本益比 22.7 倍已處於近五年歷史區間上緣，短線安全邊際較低。',
+      '外資與投信籌碼短線偶有土洋對作，股價高檔震盪幅度較大，追高易套牢。'
+    ],
+    chips: {
+      updateDate: '2026/12/24 22:00 同步',
+      signal: 'yellow',
+      signalText: '土洋對作・籌碼震盪整理',
+      foreignHoldPct: 49.79,
+      foreign: { shares: 2059, amountYi: 17.1, streak: '買超(12/24)' },
+      trust: { shares: -1655, amountYi: -13.7, streak: '賣超(12/24)' },
+      dealer: { shares: 171, amountYi: 1.4, streak: '買超(12/24)' },
+      total5DShares: 5944,
+      margin: {
+        balance: 2845,
+        usagePct: 2.21,
+        change20D: 231,
+        shortBalance: 156,
+        signal: 'green',
+        comment: '12/24 融資餘額 2,845 張（單日 +22 張），使用率 2.21%；融券 156 張（-127）。'
+      },
+      dailyFlow: [
+        { date: '12/18', foreign: 4003, trust: -3455, dealer: 223 },
+        { date: '12/21', foreign: 1490, trust: -2620, dealer: 160 },
+        { date: '12/22', foreign: 4210, trust: -812, dealer: -83 },
+        { date: '12/23', foreign: 3090, trust: -810, dealer: -27 },
+        { date: '12/24', foreign: 2059, trust: -1655, dealer: 171 }
+      ]
+    },
+    dividendHistory: [
+      { year: '2026', cash: 25.0, yieldPct: 3.43, fillDays: 14, status: '已填息' },
+      { year: '2025', cash: 25.5, yieldPct: 4.72, fillDays: 7, status: '已填息' },
+      { year: '2024', cash: 15.5, yieldPct: 3.04, fillDays: 2, status: '已填息' },
+      { year: '2023', cash: 27.0, yieldPct: 6.06, fillDays: 78, status: '已填息' },
+      { year: '2022', cash: 27.0, yieldPct: 8.14, fillDays: 74, status: '已填息' }
+    ],
+    healthMetrics: {
+      roe: 29.2,
+      debtRatio: 67.3,
+      pledgeRatio: 16.2,
+      bps: 106.1,
+      pb: 7.82,
+      week52Low: 438,
+      week52High: 970,
+      bigHolderPct: 86.84,
+      bigHolder4W: 0.03,
+      retail4W: -0.7
+    },
+    extraMetrics: {
+      ma20: 723.3,
+      ma60: 740.6,
+      bias60Pct: 12.07,
+      maSignal: 'green',
+      maStatus: '站上月線與季線（季線 740.6）',
+      forwardEps27: 38.62,
+      forwardPe27: 21.5,
+      epsGrowth27Pct: 20.9,
+      consecutiveDivYears: 34,
+      payoutRatioPct: 86.9,
+      divNote: '連配34年・高配發率穩定領息',
+      ocfNote: '獲利含金量佳（IC設計輕資產）',
+      alertStatus: '正常交易',
+      dayTradePct: null,
+      eventNote: '12/18 機器人題材爆量漲逾 3%，站回月線',
+      maxDrawdown6M: -30.1,
+      rs3MNote: '近 3 月 -4.9%（相對抗跌）',
+      epsRev90D: null,
+      epsRevNote: '2026E 共識穩定',
+      coreProfitPct: 87,
+      coreProfitNote: '8成7來自本業・業外約 13%'
+    },
+    isTemplate: false
+  },
+  '2330': {
+    code: '2330',
+    name: '台積電',
+    industry: '晶圓代工・全球半導體龍頭',
+    price: 2120,
+    change: 55.0,
+    changePct: 2.66,
+    dividendYield: 1.04,
+    cashDividend: 29.0,
+    pe: 21.58,
+    medianPe5Y: 21.5,
+    epsTTM: 98.25,
+    grossMargin: 66.4,
+    operatingMargin: 57.0,
+    latestMonth: '2026/11',
+    latestRevenue: 5619.1,
+    latestYoY: 63.52,
+    score: 86,
+    signal: 'green',
+    signalTitle: '體質極優且估值回到合理區間（可分批長抱）',
+    qa: {
+      profitable: '賺錢能力世界第一！2026 年 11 月營收 5,619 億元（年增 63.5%），毛利率高達 66.4%，先進製程幾乎沒有對手。',
+      valuation: '近期股價回檔至 2,000 元，本益比降到約 20.5 倍，低於近五年中位數（21.5 倍），估值已回到合理偏甜區間。',
+      strategy: '適合長輩當作「傳家核心持股」！但因為現金殖利率約 1.1% 較低，建議看長期資本利得，趁回檔分批慢慢買。'
+    },
+    kpiTags: {
+      price: { label: '殖利率約 1.39%，重在成長', signal: 'yellow' },
+      revenue: { label: '年增 +63.52%，續創高檔', signal: 'green' },
+      margin: { label: '毛利率 66.4%，獲利驚人', signal: 'green' },
+      pe: { label: '低於五年中位數 21.5 倍', signal: 'green' }
+    },
+    valuationBands: {
+      cheapPe: 15,
+      cheapPrice: 1463,
+      fairPe: 18,
+      fairPrice: 1756,
+      expensivePe: 22,
+      expensivePrice: 2146
+    },
+    monthlyRevenue: [
+      { month: '25/12', revenue: 3350.0, yoy: 20.43 },
+      { month: '26/01', revenue: 4012.6, yoy: 36.81 },
+      { month: '26/02', revenue: 3176.6, yoy: 22.17 },
+      { month: '26/03', revenue: 4151.9, yoy: 45.19 },
+      { month: '26/04', revenue: 4107.3, yoy: 17.49 },
+      { month: '26/05', revenue: 4169.8, yoy: 30.09 },
+      { month: '26/06', revenue: 4426.8, yoy: 67.86 },
+      { month: '26/07', revenue: 4675.8, yoy: 44.68 },
+      { month: '26/08', revenue: 5148.1, yoy: 53.32 },
+      { month: '26/09', revenue: 5118.6, yoy: 54.64 },
+      { month: '26/10', revenue: 5868.9, yoy: 59.70 },
+      { month: '26/11', revenue: 5619.1, yoy: 63.52 }
+    ],
+    quarterlyMargins: [
+      { quarter: '24Q4', gross: 59.0, operating: 49.0, net: 43.1 },
+      { quarter: '25Q1', gross: 58.8, operating: 48.5, net: 42.8 },
+      { quarter: '25Q2', gross: 60.2, operating: 50.1, net: 44.5 },
+      { quarter: '25Q3', gross: 61.8, operating: 51.9, net: 46.2 },
+      { quarter: '25Q4', gross: 63.0, operating: 53.4, net: 47.6 },
+      { quarter: '26Q1', gross: 64.1, operating: 54.6, net: 48.9 },
+      { quarter: '26Q2', gross: 65.5, operating: 56.1, net: 50.2 },
+      { quarter: '26Q3', gross: 66.4, operating: 57.0, net: 51.1 }
+    ],
+    marginComment: '三率連續多季穩步攀升，毛利率突破 66%、營益率達 57%，顯示 2 奈米與 AI 先進封裝定價能力極強。',
+    pros: [
+      '全球 AI 晶片與 2 奈米先進製程獨佔龍頭，訂單能見度高且護城河深厚。',
+      '前 11 月累計營收突破 5 兆元大關（年增 45.3%），基本面成長極為扎實。',
+      '近期隨大盤修正後本益比降至 20.5 倍，相較自身高成長性已屬合理價位。'
+    ],
+    cons: [
+      '現金殖利率僅約 1.1%，若純粹為了每年領高股息過生活，配息率偏低。',
+      '海外擴廠（美國、日本、歐洲）折舊費用與地緣政治仍是長期觀察重點。',
+      '單張股價門檻高（一張約 200 萬元），長輩參與建議善用「零股」分批買進。'
+    ],
+    chips: {
+      updateDate: '2026/12/24 22:00 同步',
+      signal: 'green',
+      signalText: '外資大買(+6,480張)・連 3 漲',
+      foreignHoldPct: 67.44,
+      foreign: { shares: 3015, amountYi: 63.9, streak: '買超(12/24)' },
+      trust: { shares: 134, amountYi: 2.8, streak: '買超(12/24)' },
+      dealer: { shares: 653, amountYi: 13.8, streak: '買超(12/24)' },
+      total5DShares: 8796,
+      margin: {
+        balance: 27570,
+        usagePct: 0.43,
+        change20D: -5073,
+        shortBalance: 19,
+        signal: 'green',
+        comment: '12/24 融資餘額 27,570 張（單日 -418 張），使用率 0.43%；融券 19 張（+3）。'
+      },
+      dailyFlow: [
+        { date: '12/18', foreign: 6480, trust: -2789, dealer: 881 },
+        { date: '12/21', foreign: 6389, trust: 583, dealer: 1972 },
+        { date: '12/22', foreign: -6570, trust: 343, dealer: 745 },
+        { date: '12/23', foreign: -3411, trust: -67, dealer: 438 },
+        { date: '12/24', foreign: 3015, trust: 134, dealer: 653 }
+      ]
+    },
+    dividendHistory: [
+      { year: '2026', cash: 22.0, yieldPct: 1.10, fillDays: 3, status: '秒填息/快速填息' },
+      { year: '2025', cash: 18.0, yieldPct: 1.25, fillDays: 2, status: '快速填息' },
+      { year: '2024', cash: 15.0, yieldPct: 1.50, fillDays: 1, status: '當日秒填息' },
+      { year: '2023', cash: 12.0, yieldPct: 2.02, fillDays: 4, status: '快速填息' },
+      { year: '2022', cash: 11.0, yieldPct: 2.25, fillDays: 6, status: '快速填息' }
+    ],
+    healthMetrics: {
+      roe: 42.5,
+      debtRatio: 29.9,
+      pledgeRatio: 0.2,
+      bps: 269.85,
+      pb: 7.86,
+      week52Low: 1415,
+      week52High: 2705,
+      bigHolderPct: 91.41,
+      bigHolder4W: -0.11,
+      retail4W: 2.3
+    },
+    extraMetrics: {
+      ma20: 2147.2,
+      ma60: 2281.8,
+      bias60Pct: -7.09,
+      maSignal: 'yellow',
+      maStatus: '回測均線整理（月線 2147.2）',
+      forwardEps27: 145.75,
+      forwardPe27: 14.5,
+      epsGrowth27Pct: 33.5,
+      consecutiveDivYears: 36,
+      payoutRatioPct: 33.2,
+      divNote: '連配36年・留盈餘衝先進製程',
+      ocfNote: '營業現金流極強・資本支出健康',
+      alertStatus: '正常交易',
+      dayTradePct: 26.1,
+      eventNote: '12/18 外資大舉回補 +6,480 張，尾盤爆量收 2,125 元',
+      maxDrawdown6M: -19.0,
+      rs3MNote: '近 6 月 -11.8%（龍頭抗震）',
+      epsRev90D: 1.4,
+      epsRevNote: '90天內 107.64 → 109.14 元',
+      coreProfitPct: 96,
+      coreProfitNote: '9成6來自本業・獲利極純'
+    },
+    isTemplate: false
+  },
+  '2454': {
+    code: '2454',
+    name: '聯發科',
+    industry: 'IC設計・手機與AI ASIC晶片大廠',
+    price: 3515,
+    change: 5.0,
+    changePct: 0.14,
+    dividendYield: 1.52,
+    cashDividend: 49.0,
+    pe: 56.54,
+    medianPe5Y: 20.8,
+    epsTTM: 62.16,
+    grossMargin: 46.3,
+    operatingMargin: 16.1,
+    latestMonth: '2026/11',
+    latestRevenue: 715.1,
+    latestYoY: 52.47,
+    score: 54,
+    signal: 'red',
+    signalTitle: '營收創高但估值偏貴（本益比 58.0 倍，慎防追高）',
+    qa: {
+      profitable: 'AI 業務開始起飛！2026 年 11 月營收達 715.1 億元創下歷史新高（年增 52.5%），新切入的 AI ASIC 晶片放量中。',
+      valuation: '目前股價 3,450 元，本益比高達 55.5 倍，遠高於過去五年平均 20.8 倍，市場已經提前把明後年的樂觀預期算進股價裡。',
+      strategy: '現階段風險報酬比不佳，不建議長輩在這裡追價買進！宜保持觀望，等本益比回落或獲利數字確實跟上再考慮。'
+    },
+    kpiTags: {
+      price: { label: '殖利率約 1.36%，偏低水準', signal: 'yellow' },
+      revenue: { label: '11月創歷史新高 +52.47%', signal: 'green' },
+      margin: { label: '毛利率 46.3%，維持水準', signal: 'green' },
+      pe: { label: '58.0 倍遠高於歷史均值', signal: 'red' }
+    },
+    valuationBands: {
+      cheapPe: 15,
+      cheapPrice: 932,
+      fairPe: 18,
+      fairPrice: 1119,
+      expensivePe: 22,
+      expensivePrice: 1368
+    },
+    monthlyRevenue: [
+      { month: '25/12', revenue: 512.7, yoy: 22.98 },
+      { month: '26/01', revenue: 469.8, yoy: -8.14 },
+      { month: '26/02', revenue: 389.5, yoy: -15.63 },
+      { month: '26/03', revenue: 632.2, yoy: 12.89 },
+      { month: '26/04', revenue: 467.4, yoy: -4.13 },
+      { month: '26/05', revenue: 474.3, yoy: 4.98 },
+      { month: '26/06', revenue: 580.1, yoy: 2.79 },
+      { month: '26/07', revenue: 484.7, yoy: 12.15 },
+      { month: '26/08', revenue: 641.8, yoy: 44.08 },
+      { month: '26/09', revenue: 554.0, yoy: 1.96 },
+      { month: '26/10', revenue: 550.3, yoy: 5.76 },
+      { month: '26/11', revenue: 715.1, yoy: 52.47 }
+    ],
+    quarterlyMargins: [
+      { quarter: '24Q4', gross: 48.5, operating: 19.2, net: 19.8 },
+      { quarter: '25Q1', gross: 48.1, operating: 19.8, net: 20.4 },
+      { quarter: '25Q2', gross: 47.9, operating: 18.6, net: 19.1 },
+      { quarter: '25Q3', gross: 47.6, operating: 18.2, net: 18.9 },
+      { quarter: '25Q4', gross: 47.2, operating: 17.5, net: 18.0 },
+      { quarter: '26Q1', gross: 46.8, operating: 16.9, net: 17.4 },
+      { quarter: '26Q2', gross: 46.5, operating: 16.4, net: 17.0 },
+      { quarter: '26Q3', gross: 46.3, operating: 16.1, net: 16.8 }
+    ],
+    marginComment: '毛利率緩步從 48% 修正至 46.3%，主要反映 AI ASIC 客製化晶片初期放量與產品組合轉換，後續須觀察獲利率是否止穩回升。',
+    pros: [
+      '成功跨足資料中心 AI 加速器（ASIC）領域，打開手機晶片以外的全新成長引擎。',
+      '2026 年 11 月單月營收 715 億元創歷史新高，Q4 營運表現強勁。',
+      '旗艦天璣晶片在安卓高階手機市佔率穩固，現金流依然充沛。'
+    ],
+    cons: [
+      '股價今年漲幅驚人，目前本益比高達 55.5 倍，任何風吹草動都可能引發劇烈修正。',
+      '近幾季三率呈現微幅下滑，獲利成長速度能否跟上股價漲幅仍待時間驗證。',
+      '近期股價波動度極大（Beta 值 1.55），心臟不夠強的長輩族群不宜輕易重壓。'
+    ],
+    chips: {
+      updateDate: '2026/12/24 22:00 同步',
+      signal: 'red',
+      signalText: '外資連 3 買(+1,883張)・土洋對作',
+      foreignHoldPct: 58.12,
+      foreign: { shares: 500, amountYi: 17.6, streak: '買超(12/24)' },
+      trust: { shares: -514, amountYi: -18.1, streak: '賣超(12/24)' },
+      dealer: { shares: 187, amountYi: 6.6, streak: '買超(12/24)' },
+      total5DShares: 3120,
+      margin: {
+        balance: 10660,
+        usagePct: 2.66,
+        change20D: 499,
+        shortBalance: 29,
+        signal: 'yellow',
+        comment: '12/24 融資餘額 10,660 張（單日 +140 張），使用率 2.66%；融券 29 張（+3）。'
+      },
+      dailyFlow: [
+        { date: '12/18', foreign: 1883, trust: -742, dealer: 32 },
+        { date: '12/21', foreign: 2063, trust: -90, dealer: 333 },
+        { date: '12/22', foreign: 558, trust: -358, dealer: -12 },
+        { date: '12/23', foreign: -54, trust: -638, dealer: -28 },
+        { date: '12/24', foreign: 500, trust: -514, dealer: 187 }
+      ]
+    },
+    dividendHistory: [
+      { year: '2026', cash: 53.5, yieldPct: 1.55, fillDays: 19, status: '已填息' },
+      { year: '2025', cash: 54.0, yieldPct: 3.78, fillDays: 28, status: '已填息' },
+      { year: '2024', cash: 55.0, yieldPct: 4.10, fillDays: 12, status: '已填息' },
+      { year: '2023', cash: 76.0, yieldPct: 8.20, fillDays: 95, status: '已填息' },
+      { year: '2022', cash: 73.0, yieldPct: 8.95, fillDays: 110, status: '已填息' }
+    ],
+    healthMetrics: {
+      roe: 22.4,
+      debtRatio: 50.9,
+      pledgeRatio: 0.0,
+      bps: 289.99,
+      pb: 12.06,
+      week52Low: 1380,
+      week52High: 5480,
+      bigHolderPct: 88.61,
+      bigHolder4W: -0.11,
+      retail4W: 1.0
+    },
+    extraMetrics: {
+      ma20: 3706.5,
+      ma60: 3994.2,
+      bias60Pct: -12.0,
+      maSignal: 'yellow',
+      maStatus: '回測均線整理（月線 3706.5）',
+      forwardEps27: 149.08,
+      forwardPe27: 23.6,
+      epsGrowth27Pct: 111.8,
+      consecutiveDivYears: 28,
+      payoutRatioPct: 80.9,
+      divNote: '連配28年・配發率維持 8 成',
+      ocfNote: 'AI ASIC 放量期・觀察現金轉換',
+      alertStatus: '正常交易',
+      dayTradePct: 52.8,
+      eventNote: '已公告 2027/01/05 除息 24.5 元；12/18 外資連 3 買',
+      maxDrawdown6M: -36.6,
+      rs3MNote: '近 3 月 -22.9%（高波動修正）',
+      epsRev90D: null,
+      epsRevNote: 'AI ASIC 放量・觀察上修',
+      coreProfitPct: 96,
+      coreProfitNote: '營益率16.1% vs 純益率16.6%'
+    },
+    isTemplate: false
+  },
+  '2308': {
+    code: '2308',
+    name: '台達電',
+    industry: '電源與能源管理・AI 資料中心液冷龍頭',
+    price: 1035,
+    change: 45.0,
+    changePct: 4.55,
+    dividendYield: 1.12,
+    cashDividend: 11.6,
+    pe: 31.08,
+    medianPe5Y: 24.5,
+    epsTTM: 33.25,
+    grossMargin: 32.8,
+    operatingMargin: 13.5,
+    latestMonth: '2026/11',
+    latestRevenue: 719.6,
+    latestYoY: 42.37,
+    score: 74,
+    signal: 'yellow',
+    signalTitle: 'AI 電力成長強勁，但本益比 28.2 倍略高（宜逢回分批）',
+    qa: {
+      profitable: '非常賺錢！受惠 AI 資料中心供電與液冷散熱大單，2026 年 11 月營收 719.6 億元（年增 42.4%），前三季 EPS 26.64 元已超過去年全年。',
+      valuation: '12/17 重返千元收 1,035 元、本益比約 31.1 倍，高於五年中位數（24.5 倍），近期隨電子股拉回修正，長線價值浮現但仍不算便宜價。',
+      strategy: '殖利率僅約 1.23%，不適合純領息族；若看好 AI 電力長線趨勢，建議拉回至 750～850 元區間再分批承接。'
+    },
+    kpiTags: {
+      price: { label: '殖利率約 1.12%，重在成長', signal: 'yellow' },
+      revenue: { label: '年增 +42.37%，動能強勁', signal: 'green' },
+      margin: { label: '毛利率 32.8%，產品組合佳', signal: 'green' },
+      pe: { label: '高於五年中位數 24.5 倍', signal: 'yellow' }
+    },
+    valuationBands: {
+      cheapPe: 15,
+      cheapPrice: 500,
+      fairPe: 18,
+      fairPrice: 599,
+      expensivePe: 22,
+      expensivePrice: 733
+    },
+    monthlyRevenue: [
+      { month: '25/12', revenue: 462.0, yoy: 18.5 },
+      { month: '26/01', revenue: 485.2, yoy: 26.4 },
+      { month: '26/02', revenue: 499.0, yoy: 31.0 },
+      { month: '26/03', revenue: 597.8, yoy: 37.6 },
+      { month: '26/04', revenue: 586.9, yoy: 43.92 },
+      { month: '26/05', revenue: 589.6, yoy: 43.65 },
+      { month: '26/06', revenue: 656.0, yoy: 55.43 },
+      { month: '26/07', revenue: 670.7, yoy: 47.75 },
+      { month: '26/08', revenue: 645.9, yoy: 34.95 },
+      { month: '26/09', revenue: 654.0, yoy: 14.61 },
+      { month: '26/10', revenue: 746.7, yoy: 30.12 },
+      { month: '26/11', revenue: 719.6, yoy: 42.37 }
+    ],
+    quarterlyMargins: [
+      { quarter: '24Q4', gross: 30.8, operating: 11.1, net: 9.2 },
+      { quarter: '25Q1', gross: 31.4, operating: 11.8, net: 9.8 },
+      { quarter: '25Q2', gross: 32.1, operating: 12.4, net: 10.3 },
+      { quarter: '25Q3', gross: 32.6, operating: 13.0, net: 10.8 },
+      { quarter: '25Q4', gross: 32.4, operating: 12.8, net: 10.6 },
+      { quarter: '26Q1', gross: 32.5, operating: 13.1, net: 10.9 },
+      { quarter: '26Q2', gross: 33.0, operating: 13.7, net: 11.4 },
+      { quarter: '26Q3', gross: 32.8, operating: 13.5, net: 11.2 }
+    ],
+    marginComment: '毛利率穩站 32% 以上、營益率逐季走高，高毛利的資料中心 HVDC 與液冷系統比重持續拉升。',
+    pros: [
+      'AI 伺服器電源與液冷散熱（基礎設施占營收 34%）需求爆發，前 11 月累計營收年增 36.9%。',
+      '近 4 季 ROE 高達 28.5%，展現電源龍頭強大的資本運用效率。',
+      '全球分散佈局完整，具備原物料成本上漲後的產品調價能力。'
+    ],
+    cons: [
+      '現金殖利率僅約 1.2%，對追求每年穩定高現金流的長輩而言配息率偏低。',
+      '近期股價跌破短均線且法人方向分歧，短線仍有震盪築底壓力。',
+      '目前本益比 28.2 倍仍高於歷史均值，進場需多點耐心。'
+    ],
+    chips: {
+      updateDate: '2026/12/24 22:00 同步',
+      signal: 'yellow',
+      signalText: '土洋齊買(+855張)・重返千元',
+      foreignHoldPct: 62.5,
+      foreign: { shares: 862, amountYi: 8.9, streak: '買超(12/24)' },
+      trust: { shares: -107, amountYi: -1.1, streak: '賣超(12/24)' },
+      dealer: { shares: 130, amountYi: 1.3, streak: '買超(12/24)' },
+      total5DShares: 2364,
+      margin: {
+        balance: 8686,
+        usagePct: 1.34,
+        change20D: -249,
+        shortBalance: 138,
+        signal: 'green',
+        comment: '12/24 融資餘額 8,686 張（單日 -92 張），使用率 1.34%；融券 138 張（+47）。'
+      },
+      dailyFlow: [
+        { date: '12/18', foreign: 1633, trust: 171, dealer: -11 },
+        { date: '12/21', foreign: 193, trust: 1300, dealer: 37 },
+        { date: '12/22', foreign: -867, trust: 66, dealer: -20 },
+        { date: '12/23', foreign: -880, trust: -142, dealer: -1 },
+        { date: '12/24', foreign: 862, trust: -107, dealer: 130 }
+      ]
+    },
+    dividendHistory: [
+      { year: '2026', cash: 11.6, yieldPct: 0.52, fillDays: 18, status: '已填息' },
+      { year: '2025', cash: 9.8, yieldPct: 1.85, fillDays: 12, status: '已填息' },
+      { year: '2024', cash: 6.43, yieldPct: 1.92, fillDays: 9, status: '已填息' },
+      { year: '2023', cash: 9.84, yieldPct: 2.85, fillDays: 24, status: '已填息' },
+      { year: '2022', cash: 5.5, yieldPct: 2.15, fillDays: 15, status: '已填息' }
+    ],
+    healthMetrics: {
+      roe: 28.53,
+      debtRatio: 54.0,
+      pledgeRatio: 0.4,
+      bps: 122.56,
+      pb: 8.45,
+      week52Low: 864,
+      week52High: 2585,
+      bigHolderPct: 87.2,
+      bigHolder4W: -0.18,
+      retail4W: 1.4
+    },
+    extraMetrics: {
+      ma20: 1066.0,
+      ma60: 1325.0,
+      bias60Pct: -21.89,
+      maSignal: 'red',
+      maStatus: '月季線下方（季線負乖離 -21.9%）',
+      forwardEps27: 62.22,
+      forwardPe27: 16.6,
+      epsGrowth27Pct: 59.0,
+      consecutiveDivYears: 43,
+      payoutRatioPct: 48.0,
+      divNote: '連配43年・歷史最長配息紀錄',
+      ocfNote: '本業現金流穩定・AI 擴產有序',
+      alertStatus: '正常交易',
+      dayTradePct: null,
+      eventNote: '12/18 續漲收 1,050 元站穩千元（法人數據待公布更新）',
+      maxDrawdown6M: -58.1,
+      rs3MNote: '自高點腰斬後反彈千元',
+      epsRev90D: null,
+      epsRevNote: '留意 Q4 毛利率回升',
+      coreProfitPct: 97,
+      coreProfitNote: '9成7來自本業・業外極少'
+    },
+    isTemplate: false
+  },
+  '6669': {
+    code: '6669',
+    name: '緯穎',
+    industry: '電腦週邊・AI 雲端伺服器龍頭',
+    price: 1675,
+    change: 130.0,
+    changePct: 8.41,
+    dividendYield: 2.89,
+    cashDividend: 48.4,
+    pe: 14.78,
+    medianPe5Y: 18.0,
+    epsTTM: 111.99,
+    grossMargin: 8.9,
+    operatingMargin: 7.5,
+    latestMonth: '2026/11',
+    latestRevenue: 1715.7,
+    latestYoY: 77.08,
+    score: 82,
+    signal: 'green',
+    signalTitle: '營收年增 77% 且本益比僅 12.4 倍（進入低估區，留意除權後波動）',
+    qa: {
+      profitable: '業績爆發中！2026 年 11 月單月營收衝上 1,715.7 億元（年增 77.1%），近四季 ROE 高達 44.8%，但代工組裝毛利率約 8.9%。',
+      valuation: '除權股本膨脹與近期修正後，股價來到 1,395 元，本益比僅 12.35 倍，已低於過去五年常態（18 倍），估值處於偏甜低估區。',
+      strategy: '基本面與估值兼具吸引力，且大戶持股逆勢增加；建議採分批承接（或零股布局），並設定停損或耐心等待季線站穩。'
+    },
+    kpiTags: {
+      price: { label: '殖利率約 3.09%，配息穩健', signal: 'green' },
+      revenue: { label: '年增 +77.08%，爆發成長', signal: 'green' },
+      margin: { label: '組裝業毛利 8.9%，屬正常', signal: 'yellow' },
+      pe: { label: '僅 13.97 倍，低於便宜價', signal: 'green' }
+    },
+    valuationBands: {
+      cheapPe: 15,
+      cheapPrice: 1784,
+      fairPe: 18,
+      fairPrice: 2141,
+      expensivePe: 22,
+      expensivePrice: 2616
+    },
+    monthlyRevenue: [
+      { month: '25/12', revenue: 910.5, yoy: 42.1 },
+      { month: '26/01', revenue: 880.2, yoy: 65.4 },
+      { month: '26/02', revenue: 946.3, yoy: 103.44 },
+      { month: '26/03', revenue: 986.5, yoy: 13.87 },
+      { month: '26/04', revenue: 827.3, yoy: 29.67 },
+      { month: '26/05', revenue: 840.5, yoy: 18.16 },
+      { month: '26/06', revenue: 1113.7, yoy: 29.79 },
+      { month: '26/07', revenue: 1176.9, yoy: 39.23 },
+      { month: '26/08', revenue: 1443.1, yoy: 50.36 },
+      { month: '26/09', revenue: 1726.2, yoy: 99.99 },
+      { month: '26/10', revenue: 1651.3, yoy: 80.94 },
+      { month: '26/11', revenue: 1715.7, yoy: 77.08 }
+    ],
+    quarterlyMargins: [
+      { quarter: '24Q4', gross: 9.8, operating: 7.9, net: 6.1 },
+      { quarter: '25Q1', gross: 9.6, operating: 7.8, net: 5.9 },
+      { quarter: '25Q2', gross: 9.4, operating: 7.7, net: 5.8 },
+      { quarter: '25Q3', gross: 9.2, operating: 7.6, net: 5.6 },
+      { quarter: '25Q4', gross: 9.1, operating: 7.5, net: 5.5 },
+      { quarter: '26Q1', gross: 9.0, operating: 7.4, net: 5.5 },
+      { quarter: '26Q2', gross: 8.8, operating: 7.3, net: 5.3 },
+      { quarter: '26Q3', gross: 8.9, operating: 7.5, net: 5.4 }
+    ],
+    marginComment: 'AI 伺服器整機櫃出貨單價高但毛利率約 8.9%，重點在營收規模快速放大帶動整體獲利總額。',
+    pros: [
+      '2026 年前 11 月累計營收突破 1.33 兆元（年增 56.7%），AI 伺服器需求極為強勁。',
+      '目前本益比僅 12.35 倍、近四季 ROE 達 44.8%，估值具有明顯安全邊際。',
+      '近 4 週大戶持股增加 +0.16%、散戶人數減少 -1.7%，籌碼呈現良性集中。'
+    ],
+    cons: [
+      '負債比達 72.7%（伺服器備料週轉特性），需留意利率與匯率波動影響。',
+      '2026 年下半年剛經歷大規模除權增資，股價短線波動與均線反壓較重。',
+      '高單價個股（一張近 140 萬）建議長輩善用零股分批參與。'
+    ],
+    chips: {
+      updateDate: '2026/12/24 22:00 同步',
+      signal: 'green',
+      signalText: '投信狂買(+6,011張)・連 3 漲站穩月線',
+      foreignHoldPct: 27.85,
+      foreign: { shares: -1574, amountYi: -26.4, streak: '賣超(12/24)' },
+      trust: { shares: 3923, amountYi: 65.7, streak: '買超(12/24)' },
+      dealer: { shares: -239, amountYi: -4.0, streak: '賣超(12/24)' },
+      total5DShares: 4982,
+      margin: {
+        balance: 3289,
+        usagePct: 2.25,
+        change20D: -319,
+        shortBalance: 276,
+        signal: 'green',
+        comment: '12/24 融資餘額 3,289 張（單日 -4 張），使用率 2.25%；融券 276 張（+112）。'
+      },
+      dailyFlow: [
+        { date: '12/18', foreign: -5077, trust: 6011, dealer: -50 },
+        { date: '12/21', foreign: -4052, trust: 4896, dealer: 20 },
+        { date: '12/22', foreign: -3195, trust: 3739, dealer: -156 },
+        { date: '12/23', foreign: -2473, trust: 3435, dealer: -226 },
+        { date: '12/24', foreign: -1574, trust: 3923, dealer: -239 }
+      ]
+    },
+    dividendHistory: [
+      { year: '2026', cash: 48.4, yieldPct: 3.46, fillDays: 16, status: '已填息' },
+      { year: '2025', cash: 42.0, yieldPct: 2.85, fillDays: 11, status: '已填息' },
+      { year: '2024', cash: 42.0, yieldPct: 1.95, fillDays: 8, status: '已填息' },
+      { year: '2023', cash: 50.0, yieldPct: 4.50, fillDays: 22, status: '已填息' },
+      { year: '2022', cash: 26.0, yieldPct: 3.10, fillDays: 19, status: '已填息' }
+    ],
+    healthMetrics: {
+      roe: 44.8,
+      debtRatio: 72.7,
+      pledgeRatio: 0.2,
+      bps: 321.78,
+      pb: 5.21,
+      week52Low: 1103,
+      week52High: 2875,
+      bigHolderPct: 86.82,
+      bigHolder4W: 0.16,
+      retail4W: -1.7
+    },
+    extraMetrics: {
+      ma20: 1553.8,
+      ma60: 1728.2,
+      bias60Pct: -3.08,
+      maSignal: 'yellow',
+      maStatus: '已站上月線（挑戰季線 1728.2）',
+      forwardEps27: 185.58,
+      forwardPe27: 9.0,
+      epsGrowth27Pct: 45.2,
+      consecutiveDivYears: 9,
+      payoutRatioPct: 55.0,
+      divNote: '連配9年・兼具配股配息彈性',
+      ocfNote: '⚠️ 前三季營業現金流 -568億（擴產墊款）',
+      alertStatus: '正常交易',
+      dayTradePct: 43.8,
+      eventNote: '12/18 爆量連 3 漲站穩月線 1,505 元；投信大買 6,011 張',
+      maxDrawdown6M: -49.3,
+      rs3MNote: '近 3 月 -25.2%（連 3 漲反彈）',
+      epsRev90D: null,
+      epsRevNote: '2027E 成長預期 +45.2%',
+      coreProfitPct: 99,
+      coreProfitNote: '幾乎全來自本業・無灌水'
+    },
+    isTemplate: false
+  },
+  '7769': {
+    code: '7769',
+    name: '鴻勁',
+    industry: '半導體設備・AI 晶片測試溫控龍頭',
+    price: 2450,
+    change: 5.0,
+    changePct: 0.2,
+    dividendYield: 2.65,
+    cashDividend: 64.99,
+    pe: 21.47,
+    medianPe5Y: 22.0,
+    epsTTM: 114.09,
+    grossMargin: 56.9,
+    operatingMargin: 49.7,
+    latestMonth: '2026/11',
+    latestRevenue: 52.4,
+    latestYoY: 73.24,
+    score: 76,
+    signal: 'yellow',
+    signalTitle: '高毛利成長極強，回檔逾 6 成接近庫藏股下緣（分批觀察）',
+    qa: {
+      profitable: '超級會賺錢！2026 年 11 月營收 52.4 億元（年增 73.2%），毛利率高達 56.9%、營益率近 50%，ROE 更達 50%！',
+      valuation: '12/17 收盤 2,840 元、本益比 24.9 倍（略高於半導體中位數 19.8 倍），但已從 52 週高點 8,465 元大幅修正，靠近公司庫藏股買回下緣（2,575 元）。',
+      strategy: '屬於高價高波動的半導體設備成長股，雖然基本面極優且零負債壓力，但長輩建議只用小比例資金或零股試單，切勿重壓追搶反彈。'
+    },
+    kpiTags: {
+      price: { label: '殖利率約 2.29%，配息 65 元', signal: 'yellow' },
+      revenue: { label: '年增 +73.24%，累計 +90%', signal: 'green' },
+      margin: { label: '毛利率 56.9%，獲利頂尖', signal: 'green' },
+      pe: { label: '23.5 倍，略高於同業中位數', signal: 'yellow' }
+    },
+    valuationBands: {
+      cheapPe: 15,
+      cheapPrice: 1711,
+      fairPe: 18,
+      fairPrice: 2054,
+      expensivePe: 22,
+      expensivePrice: 2510
+    },
+    monthlyRevenue: [
+      { month: '25/12', revenue: 32.1, yoy: 68.5 },
+      { month: '26/01', revenue: 35.8, yoy: 82.0 },
+      { month: '26/02', revenue: 34.2, yoy: 79.5 },
+      { month: '26/03', revenue: 41.5, yoy: 95.1 },
+      { month: '26/04', revenue: 43.6, yoy: 91.2 },
+      { month: '26/05', revenue: 41.3, yoy: 83.6 },
+      { month: '26/06', revenue: 53.0, yoy: 106.5 },
+      { month: '26/07', revenue: 52.5, yoy: 100.8 },
+      { month: '26/08', revenue: 52.2, yoy: 91.6 },
+      { month: '26/09', revenue: 57.3, yoy: 100.2 },
+      { month: '26/10', revenue: 52.2, yoy: 78.8 },
+      { month: '26/11', revenue: 52.4, yoy: 73.24 }
+    ],
+    quarterlyMargins: [
+      { quarter: '24Q4', gross: 54.8, operating: 46.2, net: 38.0 },
+      { quarter: '25Q1', gross: 55.2, operating: 47.0, net: 38.8 },
+      { quarter: '25Q2', gross: 56.0, operating: 47.8, net: 39.5 },
+      { quarter: '25Q3', gross: 57.7, operating: 49.5, net: 41.2 },
+      { quarter: '25Q4', gross: 56.5, operating: 48.6, net: 40.4 },
+      { quarter: '26Q1', gross: 56.2, operating: 48.8, net: 40.6 },
+      { quarter: '26Q2', gross: 56.1, operating: 49.0, net: 40.9 },
+      { quarter: '26Q3', gross: 56.9, operating: 49.7, net: 41.5 }
+    ],
+    marginComment: '連續多季毛利率守在 56% 以上、營益率逼近 50%，顯示高階測試與溫控設備護城河極深。',
+    pros: [
+      '2026 年前 11 月累計營收年增高達 +90.0%，前三季 EPS 93.47 元已超過去年全年。',
+      '負債比僅 22.2%、董監質押比 0.0%，且公司正在執行庫藏股（區間 2,575～5,000 元）。',
+      '近 4 季 ROE 高達 50.0%，大戶持股比例超過 91%。'
+    ],
+    cons: [
+      '2025 年底才上市，配息歷史僅 1 年，長輩存股需要的長期配息穩定度尚待累積。',
+      '近半年股價自高點 8,465 元大幅修正，波動度極高、單張門檻近 269 萬元。',
+      '設備驗收與認列時程較長，單月營收可能受客戶交機節奏影響。'
+    ],
+    chips: {
+      updateDate: '2026/12/24 22:00 同步',
+      signal: 'yellow',
+      signalText: '法人小幅齊買(+47張)・拉回測試支撐',
+      foreignHoldPct: 19.71,
+      foreign: { shares: 19, amountYi: 0.5, streak: '買超(12/24)' },
+      trust: { shares: -66, amountYi: -1.6, streak: '賣超(12/24)' },
+      dealer: { shares: 2, amountYi: 0.0, streak: '買超(12/24)' },
+      total5DShares: -266,
+      margin: {
+        balance: 684,
+        usagePct: 1.52,
+        change20D: 7,
+        shortBalance: 4,
+        signal: 'green',
+        comment: '12/24 融資餘額 684 張（單日 -11 張），使用率 1.52%；融券 4 張（+3）。'
+      },
+      dailyFlow: [
+        { date: '12/18', foreign: 20, trust: 6, dealer: 21 },
+        { date: '12/21', foreign: 76, trust: -8, dealer: 4 },
+        { date: '12/22', foreign: 140, trust: -334, dealer: -41 },
+        { date: '12/23', foreign: -120, trust: 8, dealer: 7 },
+        { date: '12/24', foreign: 19, trust: -66, dealer: 2 }
+      ]
+    },
+    dividendHistory: [
+      { year: '2026', cash: 64.99, yieldPct: 2.42, fillDays: 25, status: '除息後震盪' }
+    ],
+    healthMetrics: {
+      roe: 50.01,
+      debtRatio: 22.2,
+      pledgeRatio: 0.0,
+      bps: 351.4,
+      pb: 6.97,
+      week52Low: 2340,
+      week52High: 8465,
+      bigHolderPct: 91.5,
+      bigHolder4W: -0.06,
+      retail4W: 2.2
+    },
+    extraMetrics: {
+      ma20: 2962.0,
+      ma60: 4118.1,
+      bias60Pct: -40.51,
+      maSignal: 'red',
+      maStatus: '月季線下方（季線負乖離 -40.5%）',
+      forwardEps27: 219.0,
+      forwardPe27: 11.2,
+      epsGrowth27Pct: 67.0,
+      consecutiveDivYears: 2,
+      payoutRatioPct: 50.0,
+      divNote: '新掛牌高獲利股・配息具成長性',
+      ocfNote: '高毛利設備股（56.9%）・體質強健',
+      alertStatus: '庫藏股護盤中',
+      dayTradePct: null,
+      eventNote: '庫藏股護盤中（2,575–5,000 元）；12/18 三大法人齊買',
+      maxDrawdown6M: -63.2,
+      rs3MNote: '近 3 月 -58.0%（高波動設備股）',
+      epsRev90D: null,
+      epsRevNote: '2027E 預估 219 元(+67%)',
+      coreProfitPct: 96,
+      coreProfitNote: '9成6來自本業・毛利率56.9%'
+    },
+    isTemplate: false
+  }
+};
+
+    const STORAGE_KEY = 'tw_elderly_watchlist_html_v1';
+    const SIGNAL_STYLES = {
+      green: {
+        dot: 'bg-emerald-500',
+        badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        banner: 'bg-emerald-50 border-emerald-300 text-emerald-950',
+        stroke: '#10B981',
+        emoji: '🟢',
+        label: '體質優良・可留意'
+      },
+      yellow: {
+        dot: 'bg-amber-500',
+        badge: 'bg-amber-50 text-amber-900 border-amber-200',
+        banner: 'bg-amber-50 border-amber-300 text-amber-950',
+        stroke: '#F59E0B',
+        emoji: '🟡',
+        label: '合理觀望・不追高'
+      },
+      red: {
+        dot: 'bg-rose-500',
+        badge: 'bg-rose-50 text-rose-800 border-rose-200',
+        banner: 'bg-rose-50 border-rose-300 text-rose-950',
+        stroke: '#EF4444',
+        emoji: '🔴',
+        label: '估值偏貴・慎防追高'
+      }
+    };
+
+    // 預留標準非同步 API 串接接口（方便後續對接 FinMind API / 證交所 OpenAPI）
+    async function fetchStockFundamentalData(stockCode) {
+      const cleanCode = String(stockCode || '').trim();
+      await new Promise((r) => setTimeout(r, 150));
+      if (BUILTIN_STOCKS[cleanCode]) {
+        return { found: true, data: BUILTIN_STOCKS[cleanCode] };
+      }
+      return { found: false, data: null };
+    }
+
+    function buildCustomStockRecord({ code, name, price = 120, dividendYield = 4.2, pe = 16.5, grossMargin = 32.0, operatingMargin = 14.5, latestYoY = 12.5, isTemplate = true }) {
+      const numPrice = Number(price) || 100;
+      const numPe = Number(pe) || 16;
+      const numYield = Number(dividendYield) || 4.0;
+      const numGross = Number(grossMargin) || 30;
+      const numOp = Number(operatingMargin) || 12;
+      const numYoY = Number(latestYoY) || 10;
+      const epsTTM = Number((numPrice / numPe).toFixed(2));
+      const cashDividend = Number(((numPrice * numYield) / 100).toFixed(2));
+      const cheapPrice = Math.round(epsTTM * 15);
+      const fairPrice = Math.round(epsTTM * 18);
+      const expensivePrice = Math.round(epsTTM * 22);
+      let signal = 'yellow', score = 70, signalTitle = '體質穩健・估值合理（待串接即時報價）';
+      if (numPe <= 16.5 && numYoY >= 5) { signal = 'green'; score = 84; signalTitle = '價格偏甜且營運成長（建議分批佈局）'; }
+      else if (numPe >= 22) { signal = 'red'; score = 56; signalTitle = '本益比偏高・建議等待拉回'; }
+
+      const months = ['25/12','26/01','26/02','26/03','26/04','26/05','26/06','26/07','26/08','26/09','26/10','26/11'];
+      const monthlyRevenue = months.map((m, idx) => ({
+        month: m,
+        revenue: Number((45 + (idx % 4) * 2.5 + idx * 0.6).toFixed(1)),
+        yoy: idx === 11 ? numYoY : Number((numYoY * 0.6 + (idx % 3) * 2.1).toFixed(2))
+      }));
+      const quarters = ['24Q4','25Q1','25Q2','25Q3','25Q4','26Q1','26Q2','26Q3'];
+      const quarterlyMargins = quarters.map((q, idx) => ({
+        quarter: q,
+        gross: Number((numGross - 0.8 + (idx % 3) * 0.4).toFixed(1)),
+        operating: Number((numOp - 0.5 + (idx % 3) * 0.3).toFixed(1)),
+        net: Number((numOp * 0.85 + (idx % 2) * 0.4).toFixed(1))
+      }));
+
+      return {
+        code, name: name || ('台股 ' + code),
+        industry: isTemplate ? '自訂追蹤個股（基準模板・待串接即時報價）' : '自訂追蹤個股',
+        price: numPrice, change: 0, changePct: 0, dividendYield: numYield, cashDividend,
+        pe: numPe, medianPe5Y: 18.0, epsTTM, grossMargin: numGross, operatingMargin: numOp,
+        latestMonth: '2026/11', latestRevenue: monthlyRevenue[11].revenue, latestYoY: numYoY,
+        score, signal, signalTitle,
+        qa: {
+          profitable: `目前設定毛利率為 ${numGross}%、營益率 ${numOp}%，最新月營收年增率為 ${numYoY >= 0 ? '+' : ''}${numYoY}%。`,
+          valuation: `目前股價 ${numPrice} 元、本益比 ${numPe} 倍，對比一般台股合理區間（18 倍約 ${fairPrice} 元），${numPe > 20 ? '位階略偏高' : '處於合理範圍'}。`,
+          strategy: '可先以試算器規劃分批資金比例；後續若串接 FinMind API 即可自動同步最新財報與盤後報價。'
+        },
+        kpiTags: {
+          price: { label: `預估殖利率 ${numYield}%`, signal: numYield >= 4 ? 'green' : 'yellow' },
+          revenue: { label: `月營收年增 ${numYoY >= 0 ? '+' : ''}${numYoY}%`, signal: numYoY >= 10 ? 'green' : numYoY >= 0 ? 'yellow' : 'red' },
+          margin: { label: `毛利率 ${numGross}%`, signal: numGross >= 30 ? 'green' : 'yellow' },
+          pe: { label: `本益比 ${numPe} 倍 (基準 18 倍)`, signal: numPe <= 18 ? 'green' : numPe <= 22 ? 'yellow' : 'red' }
+        },
+        valuationBands: { cheapPe: 15, cheapPrice, fairPe: 18, fairPrice, expensivePe: 22, expensivePrice },
+        monthlyRevenue, quarterlyMargins,
+        marginComment: '此為快速填入／模擬基準數據，建議搭配平日 22:00 盤後數據核對最新三率。',
+        pros: [`已將 ${code} ${name || ''} 加入您的長輩友善自選股清單。`, '支援分批進場與股息試算器，快速規劃平均成本。', '已預留 fetchStockFundamentalData() 標準擴充接口。'],
+        cons: ['目前為模擬基準模板／手動填入數據，下單前請核對券商即時報價。', '歷史本益比區間以 15 / 18 / 22 倍標準推算。', '建議同步確認近四季實際配息與填息天數紀錄。'],
+        chips: {
+          updateDate: '2026/12/24 22:00 同步（模擬模板）', signal: 'yellow', signalText: '待串接 FinMind 平日 22:00 盤後籌碼',
+          foreignHoldPct: 32.0,
+          foreign: { shares: 250, amountYi: Number(((250 * numPrice) / 100000).toFixed(2)), streak: '模板範例' },
+          trust: { shares: 120, amountYi: Number(((120 * numPrice) / 100000).toFixed(2)), streak: '模板範例' },
+          dealer: { shares: 30, amountYi: Number(((30 * numPrice) / 100000).toFixed(2)), streak: '模板範例' },
+          total5DShares: 400,
+          margin: { balance: 1500, usagePct: 1.5, change20D: -80, shortBalance: 25, signal: 'green', comment: '此為基準模板範例數據；串接後將於平日 22:00 自動更新。' },
+          dailyFlow: [
+            { date: '12/08', foreign: 80, trust: 20, dealer: 10 },
+            { date: '12/09', foreign: -40, trust: 35, dealer: -5 },
+            { date: '12/10', foreign: 120, trust: 40, dealer: 15 },
+            { date: '12/11', foreign: -160, trust: -95, dealer: -20 },
+            { date: '12/14', foreign: 250, trust: 120, dealer: 30 }
+          ]
+        },
+        dividendHistory: [
+          { year: '2026', cash: cashDividend, yieldPct: numYield, fillDays: 18, status: '模板範例' },
+          { year: '2025', cash: Number((cashDividend * 0.95).toFixed(1)), yieldPct: Number((numYield * 0.95).toFixed(2)), fillDays: 22, status: '模板範例' }
+        ],
+        healthMetrics: { roe: 16.8, debtRatio: 42.0, pledgeRatio: 0.0, bps: Number((numPrice / 2.4).toFixed(2)), pb: 2.4, week52Low: Math.round(numPrice * 0.78), week52High: Math.round(numPrice * 1.25), bigHolderPct: 68.5, bigHolder4W: 0.15, retail4W: -0.4 },
+        isTemplate
+      };
+    }
+
+    // 狀態管理
+    function loadInitialWatchlist() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map((item) => BUILTIN_STOCKS[item.code] ? BUILTIN_STOCKS[item.code] : item);
+          }
+        }
+      } catch (e) {}
+      return [BUILTIN_STOCKS['2379'], BUILTIN_STOCKS['2330'], BUILTIN_STOCKS['2454'], BUILTIN_STOCKS['2308'], BUILTIN_STOCKS['6669'], BUILTIN_STOCKS['7769']];
+    }
+
+    let state = {
+      watchlist: loadInitialWatchlist(),
+      selectedCode: '2379',
+      viewMode: 'detail',
+      sortKey: 'score',
+      sortDir: 'desc',
+      pkFilter: 'all',
+      extraLargeText: false,
+      totalBudgetWan: 50,
+      firstBatchPct: 30
+    };
+    if (!state.watchlist.find((s) => s.code === state.selectedCode)) {
+      state.selectedCode = state.watchlist[0].code;
+    }
+
+    let chartInstances = { price60: null, rev: null, margin: null, chips: null };
+    const BUILTIN_HISTORY_60D = {"2379": [{"date": "09/29", "close": 760, "ma20": 724.9, "ma60": null}, {"date": "09/30", "close": 760, "ma20": 726.9, "ma60": null}, {"date": "10/01", "close": 762, "ma20": 727.8, "ma60": null}, {"date": "10/02", "close": 754, "ma20": 728.2, "ma60": null}, {"date": "10/05", "close": 755, "ma20": 730.6, "ma60": null}, {"date": "10/06", "close": 755, "ma20": 732.8, "ma60": null}, {"date": "10/07", "close": 741, "ma20": 733.4, "ma60": null}, {"date": "10/08", "close": 749, "ma20": 736.2, "ma60": null}, {"date": "10/12", "close": 746, "ma20": 738.2, "ma60": null}, {"date": "10/13", "close": 758, "ma20": 741.4, "ma60": null}, {"date": "10/14", "close": 778, "ma20": 745.0, "ma60": null}, {"date": "10/15", "close": 764, "ma20": 747.6, "ma60": null}, {"date": "10/16", "close": 778, "ma20": 751.4, "ma60": null}, {"date": "10/19", "close": 779, "ma20": 754.3, "ma60": null}, {"date": "10/20", "close": 774, "ma20": 757.2, "ma60": null}, {"date": "10/21", "close": 792, "ma20": 760.5, "ma60": null}, {"date": "10/22", "close": 772, "ma20": 762.1, "ma60": null}, {"date": "10/27", "close": 793, "ma20": 764.0, "ma60": null}, {"date": "10/28", "close": 791, "ma20": 765.5, "ma60": null}, {"date": "10/29", "close": 794, "ma20": 767.8, "ma60": null}, {"date": "10/30", "close": 803, "ma20": 769.9, "ma60": 742.6}, {"date": "11/02", "close": 785, "ma20": 771.1, "ma60": 743.9}, {"date": "11/03", "close": 756, "ma20": 770.9, "ma60": 744.5}, {"date": "11/04", "close": 748, "ma20": 770.5, "ma60": 744.4}, {"date": "11/05", "close": 720, "ma20": 768.8, "ma60": 744.0}, {"date": "11/06", "close": 708, "ma20": 766.5, "ma60": 743.3}, {"date": "11/09", "close": 743, "ma20": 766.5, "ma60": 743.1}, {"date": "11/10", "close": 745, "ma20": 766.4, "ma60": 742.6}, {"date": "11/11", "close": 763, "ma20": 767.2, "ma60": 742.6}, {"date": "11/12", "close": 739, "ma20": 766.2, "ma60": 742.2}, {"date": "11/13", "close": 758, "ma20": 765.2, "ma60": 742.9}, {"date": "11/16", "close": 716, "ma20": 762.9, "ma60": 742.9}, {"date": "11/17", "close": 717, "ma20": 759.8, "ma60": 743.0}, {"date": "11/18", "close": 734, "ma20": 757.5, "ma60": 743.0}, {"date": "11/19", "close": 726, "ma20": 755.1, "ma60": 743.3}, {"date": "11/20", "close": 668, "ma20": 749.0, "ma60": 742.6}, {"date": "11/23", "close": 666, "ma20": 743.6, "ma60": 741.7}, {"date": "11/24", "close": 694, "ma20": 738.7, "ma60": 741.1}, {"date": "11/25", "close": 699, "ma20": 734.1, "ma60": 740.5}, {"date": "11/26", "close": 730, "ma20": 730.9, "ma60": 740.5}, {"date": "11/27", "close": 755, "ma20": 728.5, "ma60": 741.1}, {"date": "11/30", "close": 736, "ma20": 726.0, "ma60": 741.4}, {"date": "12/01", "close": 730, "ma20": 724.8, "ma60": 741.1}, {"date": "12/02", "close": 729, "ma20": 723.8, "ma60": 740.9}, {"date": "12/03", "close": 709, "ma20": 723.2, "ma60": 740.9}, {"date": "12/04", "close": 696, "ma20": 722.6, "ma60": 740.6}, {"date": "12/07", "close": 692, "ma20": 720.1, "ma60": 740.0}, {"date": "12/08", "close": 724, "ma20": 719.0, "ma60": 740.5}, {"date": "12/09", "close": 711, "ma20": 716.5, "ma60": 740.6}, {"date": "12/10", "close": 694, "ma20": 714.2, "ma60": 740.6}, {"date": "12/11", "close": 643, "ma20": 708.5, "ma60": 739.6}, {"date": "12/14", "close": 657, "ma20": 705.5, "ma60": 738.6}, {"date": "12/15", "close": 629, "ma20": 701.1, "ma60": 737.4}, {"date": "12/16", "close": 669, "ma20": 697.9, "ma60": 736.6}, {"date": "12/17", "close": 680, "ma20": 695.5, "ma60": 736.0}, {"date": "12/18", "close": 703, "ma20": 697.3, "ma60": 735.6}, {"date": "12/21", "close": 773, "ma20": 702.6, "ma60": 736.1}, {"date": "12/22", "close": 850, "ma20": 710.5, "ma60": 737.7}, {"date": "12/23", "close": 856, "ma20": 718.3, "ma60": 739.3}, {"date": "12/24", "close": 830, "ma20": 723.3, "ma60": 740.6}], "2330": [{"date": "09/29", "close": 2475, "ma20": 2435.2, "ma60": null}, {"date": "09/30", "close": 2480, "ma20": 2439.0, "ma60": null}, {"date": "10/01", "close": 2510, "ma20": 2442.5, "ma60": null}, {"date": "10/02", "close": 2500, "ma20": 2448.2, "ma60": null}, {"date": "10/05", "close": 2575, "ma20": 2457.5, "ma60": null}, {"date": "10/06", "close": 2585, "ma20": 2466.2, "ma60": null}, {"date": "10/07", "close": 2585, "ma20": 2472.5, "ma60": null}, {"date": "10/08", "close": 2550, "ma20": 2476.5, "ma60": null}, {"date": "10/12", "close": 2540, "ma20": 2480.2, "ma60": null}, {"date": "10/13", "close": 2490, "ma20": 2482.2, "ma60": null}, {"date": "10/14", "close": 2490, "ma20": 2486.2, "ma60": null}, {"date": "10/15", "close": 2440, "ma20": 2489.2, "ma60": null}, {"date": "10/16", "close": 2420, "ma20": 2491.0, "ma60": null}, {"date": "10/19", "close": 2420, "ma20": 2493.0, "ma60": null}, {"date": "10/20", "close": 2405, "ma20": 2492.0, "ma60": null}, {"date": "10/21", "close": 2420, "ma20": 2490.0, "ma60": null}, {"date": "10/22", "close": 2385, "ma20": 2485.2, "ma60": null}, {"date": "10/27", "close": 2400, "ma20": 2482.2, "ma60": null}, {"date": "10/28", "close": 2425, "ma20": 2478.5, "ma60": null}, {"date": "10/29", "close": 2415, "ma20": 2475.5, "ma60": null}, {"date": "10/30", "close": 2370, "ma20": 2470.2, "ma60": 2431.6}, {"date": "11/02", "close": 2330, "ma20": 2462.8, "ma60": 2430.9}, {"date": "11/03", "close": 2295, "ma20": 2452.0, "ma60": 2430.5}, {"date": "11/04", "close": 2260, "ma20": 2440.0, "ma60": 2428.1}, {"date": "11/05", "close": 2240, "ma20": 2423.2, "ma60": 2426.0}, {"date": "11/06", "close": 2135, "ma20": 2400.8, "ma60": 2422.1}, {"date": "11/09", "close": 2235, "ma20": 2383.2, "ma60": 2419.7}, {"date": "11/10", "close": 2285, "ma20": 2370.0, "ma60": 2417.8}, {"date": "11/11", "close": 2395, "ma20": 2362.8, "ma60": 2417.5}, {"date": "11/12", "close": 2340, "ma20": 2355.2, "ma60": 2415.9}, {"date": "11/13", "close": 2350, "ma20": 2348.2, "ma60": 2415.2}, {"date": "11/16", "close": 2215, "ma20": 2337.0, "ma60": 2412.1}, {"date": "11/17", "close": 2170, "ma20": 2324.5, "ma60": 2408.6}, {"date": "11/18", "close": 2175, "ma20": 2312.2, "ma60": 2405.7}, {"date": "11/19", "close": 2100, "ma20": 2297.0, "ma60": 2401.1}, {"date": "11/20", "close": 2000, "ma20": 2276.0, "ma60": 2394.2}, {"date": "11/23", "close": 2030, "ma20": 2258.2, "ma60": 2388.5}, {"date": "11/24", "close": 2230, "ma20": 2249.8, "ma60": 2385.7}, {"date": "11/25", "close": 2150, "ma20": 2236.0, "ma60": 2381.2}, {"date": "11/26", "close": 2145, "ma20": 2222.5, "ma60": 2376.8}, {"date": "11/27", "close": 2180, "ma20": 2213.0, "ma60": 2372.8}, {"date": "11/30", "close": 2280, "ma20": 2210.5, "ma60": 2370.8}, {"date": "12/01", "close": 2280, "ma20": 2209.8, "ma60": 2368.1}, {"date": "12/02", "close": 2310, "ma20": 2212.2, "ma60": 2366.8}, {"date": "12/03", "close": 2315, "ma20": 2216.0, "ma60": 2365.6}, {"date": "12/04", "close": 2260, "ma20": 2222.2, "ma60": 2363.1}, {"date": "12/07", "close": 2140, "ma20": 2217.5, "ma60": 2357.8}, {"date": "12/08", "close": 2130, "ma20": 2209.8, "ma60": 2352.1}, {"date": "12/09", "close": 2120, "ma20": 2196.0, "ma60": 2346.3}, {"date": "12/10", "close": 2110, "ma20": 2184.5, "ma60": 2340.7}, {"date": "12/11", "close": 2010, "ma20": 2167.5, "ma60": 2334.0}, {"date": "12/14", "close": 2050, "ma20": 2159.2, "ma60": 2328.5}, {"date": "12/15", "close": 2000, "ma20": 2150.8, "ma60": 2322.1}, {"date": "12/16", "close": 2020, "ma20": 2143.0, "ma60": 2316.1}, {"date": "12/17", "close": 2090, "ma20": 2142.5, "ma60": 2310.5}, {"date": "12/18", "close": 2125, "ma20": 2148.8, "ma60": 2304.9}, {"date": "12/21", "close": 2195, "ma20": 2157.0, "ma60": 2300.2}, {"date": "12/22", "close": 2145, "ma20": 2152.8, "ma60": 2294.9}, {"date": "12/23", "close": 2065, "ma20": 2148.5, "ma60": 2287.7}, {"date": "12/24", "close": 2120, "ma20": 2147.2, "ma60": 2281.8}], "2454": [{"date": "09/29", "close": 4910, "ma20": 4648.5, "ma60": null}, {"date": "09/30", "close": 4920, "ma20": 4698.2, "ma60": null}, {"date": "10/01", "close": 4980, "ma20": 4731.5, "ma60": null}, {"date": "10/02", "close": 4950, "ma20": 4765.2, "ma60": null}, {"date": "10/05", "close": 5165, "ma20": 4806.5, "ma60": null}, {"date": "10/06", "close": 4920, "ma20": 4831.8, "ma60": null}, {"date": "10/07", "close": 4835, "ma20": 4835.5, "ma60": null}, {"date": "10/08", "close": 4690, "ma20": 4834.5, "ma60": null}, {"date": "10/12", "close": 4625, "ma20": 4834.5, "ma60": null}, {"date": "10/13", "close": 4525, "ma20": 4824.8, "ma60": null}, {"date": "10/14", "close": 4475, "ma20": 4819.2, "ma60": null}, {"date": "10/15", "close": 4165, "ma20": 4799.5, "ma60": null}, {"date": "10/16", "close": 4250, "ma20": 4790.5, "ma60": null}, {"date": "10/19", "close": 4205, "ma20": 4774.2, "ma60": null}, {"date": "10/20", "close": 4150, "ma20": 4756.8, "ma60": null}, {"date": "10/21", "close": 4140, "ma20": 4728.2, "ma60": null}, {"date": "10/22", "close": 4010, "ma20": 4678.2, "ma60": null}, {"date": "10/27", "close": 3960, "ma20": 4617.2, "ma60": null}, {"date": "10/28", "close": 4235, "ma20": 4569.8, "ma60": null}, {"date": "10/29", "close": 4045, "ma20": 4507.8, "ma60": null}, {"date": "10/30", "close": 3915, "ma20": 4458.0, "ma60": 4345.3}, {"date": "11/02", "close": 3970, "ma20": 4410.5, "ma60": 4346.3}, {"date": "11/03", "close": 3675, "ma20": 4345.2, "ma60": 4343.2}, {"date": "11/04", "close": 3715, "ma20": 4283.5, "ma60": 4338.4}, {"date": "11/05", "close": 3460, "ma20": 4198.2, "ma60": 4330.8}, {"date": "11/06", "close": 3390, "ma20": 4121.8, "ma60": 4322.2}, {"date": "11/09", "close": 3725, "ma20": 4066.2, "ma60": 4318.3}, {"date": "11/10", "close": 3830, "ma20": 4023.2, "ma60": 4315.2}, {"date": "11/11", "close": 3990, "ma20": 3991.5, "ma60": 4314.8}, {"date": "11/12", "close": 3850, "ma20": 3957.8, "ma60": 4308.5}, {"date": "11/13", "close": 4120, "ma20": 3940.0, "ma60": 4307.0}, {"date": "11/16", "close": 3795, "ma20": 3921.5, "ma60": 4302.8}, {"date": "11/17", "close": 3840, "ma20": 3901.0, "ma60": 4302.0}, {"date": "11/18", "close": 3940, "ma20": 3887.8, "ma60": 4303.6}, {"date": "11/19", "close": 3720, "ma20": 3866.2, "ma60": 4303.9}, {"date": "11/20", "close": 3350, "ma20": 3826.8, "ma60": 4296.6}, {"date": "11/23", "close": 3685, "ma20": 3810.5, "ma60": 4295.2}, {"date": "11/24", "close": 4050, "ma20": 3815.0, "ma60": 4300.5}, {"date": "11/25", "close": 3645, "ma20": 3785.5, "ma60": 4295.5}, {"date": "11/26", "close": 3705, "ma20": 3768.5, "ma60": 4292.8}, {"date": "11/27", "close": 3680, "ma20": 3756.8, "ma60": 4287.8}, {"date": "11/30", "close": 3995, "ma20": 3758.0, "ma60": 4288.9}, {"date": "12/01", "close": 4160, "ma20": 3782.2, "ma60": 4286.3}, {"date": "12/02", "close": 3925, "ma20": 3792.8, "ma60": 4280.5}, {"date": "12/03", "close": 3995, "ma20": 3819.5, "ma60": 4274.8}, {"date": "12/04", "close": 3850, "ma20": 3842.5, "ma60": 4265.3}, {"date": "12/07", "close": 3725, "ma20": 3842.5, "ma60": 4248.1}, {"date": "12/08", "close": 3775, "ma20": 3839.8, "ma60": 4232.5}, {"date": "12/09", "close": 3605, "ma20": 3820.5, "ma60": 4215.5}, {"date": "12/10", "close": 3795, "ma20": 3817.8, "ma60": 4200.1}, {"date": "12/11", "close": 3485, "ma20": 3786.0, "ma60": 4181.8}, {"date": "12/14", "close": 3450, "ma20": 3768.8, "ma60": 4163.2}, {"date": "12/15", "close": 3355, "ma20": 3744.5, "ma60": 4145.3}, {"date": "12/16", "close": 3510, "ma20": 3723.0, "ma60": 4128.3}, {"date": "12/17", "close": 3610, "ma20": 3717.5, "ma60": 4113.5}, {"date": "12/18", "close": 3630, "ma20": 3731.5, "ma60": 4095.5}, {"date": "12/21", "close": 3830, "ma20": 3738.8, "ma60": 4075.8}, {"date": "12/22", "close": 3730, "ma20": 3722.8, "ma60": 4051.7}, {"date": "12/23", "close": 3510, "ma20": 3716.0, "ma60": 4023.8}, {"date": "12/24", "close": 3515, "ma20": 3706.5, "ma60": 3994.2}], "2308": [{"date": "09/29", "close": 1835, "ma20": 1780.2, "ma60": null}, {"date": "09/30", "close": 1890, "ma20": 1782.8, "ma60": null}, {"date": "10/01", "close": 1905, "ma20": 1784.8, "ma60": null}, {"date": "10/02", "close": 1885, "ma20": 1792.5, "ma60": null}, {"date": "10/05", "close": 2005, "ma20": 1804.8, "ma60": null}, {"date": "10/06", "close": 2050, "ma20": 1816.0, "ma60": null}, {"date": "10/07", "close": 1990, "ma20": 1823.0, "ma60": null}, {"date": "10/08", "close": 1965, "ma20": 1831.0, "ma60": null}, {"date": "10/12", "close": 1900, "ma20": 1836.2, "ma60": null}, {"date": "10/13", "close": 1775, "ma20": 1841.2, "ma60": null}, {"date": "10/14", "close": 1785, "ma20": 1849.5, "ma60": null}, {"date": "10/15", "close": 1630, "ma20": 1850.0, "ma60": null}, {"date": "10/16", "close": 1635, "ma20": 1848.2, "ma60": null}, {"date": "10/19", "close": 1640, "ma20": 1844.8, "ma60": null}, {"date": "10/20", "close": 1605, "ma20": 1840.8, "ma60": null}, {"date": "10/21", "close": 1625, "ma20": 1835.2, "ma60": null}, {"date": "10/22", "close": 1560, "ma20": 1819.5, "ma60": null}, {"date": "10/27", "close": 1510, "ma20": 1800.0, "ma60": null}, {"date": "10/28", "close": 1550, "ma20": 1782.5, "ma60": null}, {"date": "10/29", "close": 1480, "ma20": 1761.0, "ma60": null}, {"date": "10/30", "close": 1335, "ma20": 1736.0, "ma60": 1757.4}, {"date": "11/02", "close": 1355, "ma20": 1709.2, "ma60": 1753.7}, {"date": "11/03", "close": 1270, "ma20": 1677.5, "ma60": 1747.8}, {"date": "11/04", "close": 1220, "ma20": 1644.2, "ma60": 1740.7}, {"date": "11/05", "close": 1130, "ma20": 1600.5, "ma60": 1731.5}, {"date": "11/06", "close": 1055, "ma20": 1550.8, "ma60": 1721.6}, {"date": "11/09", "close": 1160, "ma20": 1509.2, "ma60": 1710.7}, {"date": "11/10", "close": 1275, "ma20": 1474.8, "ma60": 1701.8}, {"date": "11/11", "close": 1295, "ma20": 1444.5, "ma60": 1693.6}, {"date": "11/12", "close": 1240, "ma20": 1417.8, "ma60": 1682.8}, {"date": "11/13", "close": 1240, "ma20": 1390.5, "ma60": 1672.1}, {"date": "11/16", "close": 1120, "ma20": 1365.0, "ma60": 1659.3}, {"date": "11/17", "close": 1055, "ma20": 1336.0, "ma60": 1646.6}, {"date": "11/18", "close": 1060, "ma20": 1307.0, "ma60": 1634.8}, {"date": "11/19", "close": 1000, "ma20": 1276.8, "ma60": 1622.4}, {"date": "11/20", "close": 900, "ma20": 1240.5, "ma60": 1608.2}, {"date": "11/23", "close": 990, "ma20": 1212.0, "ma60": 1595.8}, {"date": "11/24", "close": 1085, "ma20": 1190.8, "ma60": 1585.4}, {"date": "11/25", "close": 1055, "ma20": 1166.0, "ma60": 1573.8}, {"date": "11/26", "close": 1120, "ma20": 1148.0, "ma60": 1563.0}, {"date": "11/27", "close": 1125, "ma20": 1137.5, "ma60": 1551.2}, {"date": "11/30", "close": 1165, "ma20": 1128.0, "ma60": 1540.0}, {"date": "12/01", "close": 1165, "ma20": 1122.8, "ma60": 1528.3}, {"date": "12/02", "close": 1125, "ma20": 1118.0, "ma60": 1518.2}, {"date": "12/03", "close": 1235, "ma20": 1123.2, "ma60": 1509.5}, {"date": "12/04", "close": 1200, "ma20": 1130.5, "ma60": 1499.1}, {"date": "12/07", "close": 1080, "ma20": 1126.5, "ma60": 1486.2}, {"date": "12/08", "close": 1075, "ma20": 1116.5, "ma60": 1474.1}, {"date": "12/09", "close": 1040, "ma20": 1103.8, "ma60": 1461.5}, {"date": "12/10", "close": 1045, "ma20": 1094.0, "ma60": 1451.0}, {"date": "12/11", "close": 955, "ma20": 1079.8, "ma60": 1439.9}, {"date": "12/14", "close": 940, "ma20": 1070.8, "ma60": 1428.6}, {"date": "12/15", "close": 919, "ma20": 1064.0, "ma60": 1416.1}, {"date": "12/16", "close": 971, "ma20": 1059.5, "ma60": 1403.8}, {"date": "12/17", "close": 1035, "ma20": 1061.2, "ma60": 1392.9}, {"date": "12/18", "close": 1050, "ma20": 1068.8, "ma60": 1381.5}, {"date": "12/21", "close": 1110, "ma20": 1074.8, "ma60": 1368.8}, {"date": "12/22", "close": 1060, "ma20": 1073.5, "ma60": 1354.8}, {"date": "12/23", "close": 990, "ma20": 1070.2, "ma60": 1339.6}, {"date": "12/24", "close": 1035, "ma20": 1066.0, "ma60": 1325.0}], "6669": [{"date": "09/29", "close": 2100, "ma20": 2798.2, "ma60": null}, {"date": "09/30", "close": 2090, "ma20": 2548.0, "ma60": null}, {"date": "10/01", "close": 2110, "ma20": 2263.5, "ma60": null}, {"date": "10/02", "close": 2085, "ma20": 2237.2, "ma60": null}, {"date": "10/05", "close": 2150, "ma20": 2221.0, "ma60": null}, {"date": "10/06", "close": 2290, "ma20": 2207.2, "ma60": null}, {"date": "10/07", "close": 2240, "ma20": 2194.8, "ma60": null}, {"date": "10/08", "close": 2240, "ma20": 2189.8, "ma60": null}, {"date": "10/12", "close": 2275, "ma20": 2187.2, "ma60": null}, {"date": "10/13", "close": 2195, "ma20": 2179.8, "ma60": null}, {"date": "10/14", "close": 2115, "ma20": 2170.0, "ma60": null}, {"date": "10/15", "close": 1905, "ma20": 2151.8, "ma60": null}, {"date": "10/16", "close": 1845, "ma20": 2128.2, "ma60": null}, {"date": "10/19", "close": 1885, "ma20": 2114.2, "ma60": null}, {"date": "10/20", "close": 1925, "ma20": 2103.8, "ma60": null}, {"date": "10/21", "close": 1880, "ma20": 2090.8, "ma60": null}, {"date": "10/22", "close": 1840, "ma20": 2075.2, "ma60": null}, {"date": "10/27", "close": 1950, "ma20": 2067.0, "ma60": null}, {"date": "10/28", "close": 1950, "ma20": 2059.2, "ma60": null}, {"date": "10/29", "close": 1885, "ma20": 2047.8, "ma60": null}, {"date": "10/30", "close": 1810, "ma20": 2033.2, "ma60": 3721.4}, {"date": "11/02", "close": 1820, "ma20": 2019.8, "ma60": 3653.0}, {"date": "11/03", "close": 1770, "ma20": 2002.8, "ma60": 3579.1}, {"date": "11/04", "close": 1785, "ma20": 1987.8, "ma60": 3505.9}, {"date": "11/05", "close": 1650, "ma20": 1962.8, "ma60": 3429.0}, {"date": "11/06", "close": 1555, "ma20": 1926.0, "ma60": 3353.2}, {"date": "11/09", "close": 1645, "ma20": 1896.2, "ma60": 3280.5}, {"date": "11/10", "close": 1680, "ma20": 1868.2, "ma60": 3209.7}, {"date": "11/11", "close": 1680, "ma20": 1838.5, "ma60": 3137.2}, {"date": "11/12", "close": 1570, "ma20": 1807.2, "ma60": 3062.2}, {"date": "11/13", "close": 1635, "ma20": 1783.2, "ma60": 2982.2}, {"date": "11/16", "close": 1515, "ma20": 1763.8, "ma60": 2897.2}, {"date": "11/17", "close": 1450, "ma20": 1744.0, "ma60": 2814.7}, {"date": "11/18", "close": 1475, "ma20": 1723.5, "ma60": 2733.0}, {"date": "11/19", "close": 1410, "ma20": 1697.8, "ma60": 2651.1}, {"date": "11/20", "close": 1325, "ma20": 1670.0, "ma60": 2568.9}, {"date": "11/23", "close": 1375, "ma20": 1646.8, "ma60": 2486.8}, {"date": "11/24", "close": 1510, "ma20": 1624.8, "ma60": 2404.7}, {"date": "11/25", "close": 1430, "ma20": 1598.8, "ma60": 2315.4}, {"date": "11/26", "close": 1570, "ma20": 1583.0, "ma60": 2228.0}, {"date": "11/27", "close": 1670, "ma20": 1576.0, "ma60": 2135.8}, {"date": "11/30", "close": 1735, "ma20": 1571.8, "ma60": 2046.5}, {"date": "12/01", "close": 1660, "ma20": 1566.2, "ma60": 1944.2}, {"date": "12/02", "close": 1555, "ma20": 1554.8, "ma60": 1926.6}, {"date": "12/03", "close": 1640, "ma20": 1554.2, "ma60": 1912.7}, {"date": "12/04", "close": 1550, "ma20": 1554.0, "ma60": 1895.8}, {"date": "12/07", "close": 1440, "ma20": 1543.8, "ma60": 1878.2}, {"date": "12/08", "close": 1505, "ma20": 1535.0, "ma60": 1864.3}, {"date": "12/09", "close": 1485, "ma20": 1525.2, "ma60": 1850.3}, {"date": "12/10", "close": 1480, "ma20": 1520.8, "ma60": 1835.9}, {"date": "12/11", "close": 1400, "ma20": 1509.0, "ma60": 1820.8}, {"date": "12/14", "close": 1395, "ma20": 1503.0, "ma60": 1806.2}, {"date": "12/15", "close": 1370, "ma20": 1499.0, "ma60": 1790.4}, {"date": "12/16", "close": 1505, "ma20": 1500.5, "ma60": 1779.4}, {"date": "12/17", "close": 1565, "ma20": 1508.2, "ma60": 1769.9}, {"date": "12/18", "close": 1600, "ma20": 1522.0, "ma60": 1760.9}, {"date": "12/21", "close": 1675, "ma20": 1537.0, "ma60": 1753.0}, {"date": "12/22", "close": 1625, "ma20": 1542.8, "ma60": 1744.8}, {"date": "12/23", "close": 1545, "ma20": 1548.5, "ma60": 1735.5}, {"date": "12/24", "close": 1675, "ma20": 1553.8, "ma60": 1728.2}], "7769": [{"date": "09/29", "close": 5585, "ma20": 6147.8, "ma60": null}, {"date": "09/30", "close": 5505, "ma20": 6130.0, "ma60": null}, {"date": "10/01", "close": 5490, "ma20": 6111.0, "ma60": null}, {"date": "10/02", "close": 5580, "ma20": 6104.5, "ma60": null}, {"date": "10/05", "close": 5815, "ma20": 6101.8, "ma60": null}, {"date": "10/06", "close": 5905, "ma20": 6098.0, "ma60": null}, {"date": "10/07", "close": 5885, "ma20": 6064.0, "ma60": null}, {"date": "10/08", "close": 5925, "ma20": 6011.8, "ma60": null}, {"date": "10/12", "close": 6490, "ma20": 6000.2, "ma60": null}, {"date": "10/13", "close": 6070, "ma20": 5980.0, "ma60": null}, {"date": "10/14", "close": 5780, "ma20": 5953.5, "ma60": null}, {"date": "10/15", "close": 5225, "ma20": 5899.5, "ma60": null}, {"date": "10/16", "close": 5285, "ma20": 5857.0, "ma60": null}, {"date": "10/19", "close": 5400, "ma20": 5820.8, "ma60": null}, {"date": "10/20", "close": 5205, "ma20": 5774.2, "ma60": null}, {"date": "10/21", "close": 5130, "ma20": 5703.8, "ma60": null}, {"date": "10/22", "close": 5275, "ma20": 5667.5, "ma60": null}, {"date": "10/27", "close": 5210, "ma20": 5620.2, "ma60": null}, {"date": "10/28", "close": 5565, "ma20": 5599.8, "ma60": null}, {"date": "10/29", "close": 5190, "ma20": 5575.8, "ma60": null}, {"date": "10/30", "close": 4950, "ma20": 5544.0, "ma60": 6041.0}, {"date": "11/02", "close": 4915, "ma20": 5514.5, "ma60": 6015.8}, {"date": "11/03", "close": 4470, "ma20": 5463.5, "ma60": 5987.2}, {"date": "11/04", "close": 4365, "ma20": 5402.8, "ma60": 5951.1}, {"date": "11/05", "close": 3980, "ma20": 5311.0, "ma60": 5909.5}, {"date": "11/06", "close": 3675, "ma20": 5199.5, "ma60": 5865.4}, {"date": "11/09", "close": 4040, "ma20": 5107.2, "ma60": 5828.1}, {"date": "11/10", "close": 4220, "ma20": 5022.0, "ma60": 5792.6}, {"date": "11/11", "close": 4335, "ma20": 4914.2, "ma60": 5756.8}, {"date": "11/12", "close": 4110, "ma20": 4816.2, "ma60": 5712.5}, {"date": "11/13", "close": 4080, "ma20": 4731.2, "ma60": 5670.7}, {"date": "11/16", "close": 3695, "ma20": 4654.8, "ma60": 5619.8}, {"date": "11/17", "close": 3505, "ma20": 4565.8, "ma60": 5569.4}, {"date": "11/18", "close": 3565, "ma20": 4474.0, "ma60": 5521.4}, {"date": "11/19", "close": 3210, "ma20": 4374.2, "ma60": 5467.3}, {"date": "11/20", "close": 2890, "ma20": 4262.2, "ma60": 5408.8}, {"date": "11/23", "close": 2910, "ma20": 4144.0, "ma60": 5353.0}, {"date": "11/24", "close": 3200, "ma20": 4043.5, "ma60": 5302.8}, {"date": "11/25", "close": 3065, "ma20": 3918.5, "ma60": 5248.3}, {"date": "11/26", "close": 3150, "ma20": 3816.5, "ma60": 5195.1}, {"date": "11/27", "close": 3055, "ma20": 3721.8, "ma60": 5137.8}, {"date": "11/30", "close": 3360, "ma20": 3644.0, "ma60": 5096.2}, {"date": "12/01", "close": 3575, "ma20": 3599.2, "ma60": 5057.9}, {"date": "12/02", "close": 3380, "ma20": 3550.0, "ma60": 5019.1}, {"date": "12/03", "close": 3590, "ma20": 3530.5, "ma60": 4981.1}, {"date": "12/04", "close": 3375, "ma20": 3515.5, "ma60": 4937.7}, {"date": "12/07", "close": 3040, "ma20": 3465.5, "ma60": 4878.9}, {"date": "12/08", "close": 3020, "ma20": 3405.5, "ma60": 4813.1}, {"date": "12/09", "close": 2990, "ma20": 3338.2, "ma60": 4750.9}, {"date": "12/10", "close": 3055, "ma20": 3285.5, "ma60": 4693.9}, {"date": "12/11", "close": 2750, "ma20": 3219.0, "ma60": 4634.6}, {"date": "12/14", "close": 2685, "ma20": 3168.5, "ma60": 4574.2}, {"date": "12/15", "close": 2585, "ma20": 3122.5, "ma60": 4515.1}, {"date": "12/16", "close": 2840, "ma20": 3086.2, "ma60": 4460.3}, {"date": "12/17", "close": 2840, "ma20": 3067.8, "ma60": 4405.4}, {"date": "12/18", "close": 2750, "ma20": 3060.8, "ma60": 4342.2}, {"date": "12/21", "close": 2820, "ma20": 3056.2, "ma60": 4289.2}, {"date": "12/22", "close": 2635, "ma20": 3028.0, "ma60": 4230.6}, {"date": "12/23", "close": 2445, "ma20": 2997.0, "ma60": 4171.8}, {"date": "12/24", "close": 2450, "ma20": 2962.0, "ma60": 4118.1}]};
+    const TW_HOLIDAYS = { "2026/12/25": "行憲紀念日", "2027/01/01": "元旦", "2027/02/04": "小年夜調整休市", "2027/02/05": "除夕", "2027/02/08": "春節", "2027/02/09": "春節", "2027/02/10": "春節", "2027/02/11": "春節", "2027/02/12": "春節", "2027/02/28": "和平紀念日", "2027/04/05": "清明節", "2027/05/01": "勞動節", "2027/06/09": "端午節", "2027/09/15": "中秋節", "2027/10/10": "國慶日" };
+    let toastTimer = null;
+
+    function saveWatchlist() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.watchlist)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const label = document.getElementById('toast-msg');
+      label.textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+    }
+
+    function getActiveStock() {
+      const found = state.watchlist.find((s) => s.code === state.selectedCode) || state.watchlist[0];
+      const b = BUILTIN_STOCKS[found.code] || BUILTIN_STOCKS['2379'];
+      return { ...found, chips: found.chips || b.chips, dividendHistory: found.dividendHistory || b.dividendHistory, healthMetrics: found.healthMetrics || b.healthMetrics, extraMetrics: found.extraMetrics || b.extraMetrics };
+    }
+
+        function calcPeg(stock) {
+      const em = stock.extraMetrics || {};
+      if (em.forwardPe27 == null || em.epsGrowth27Pct == null || em.epsGrowth27Pct <= 0) return null;
+      return +(em.forwardPe27 / em.epsGrowth27Pct).toFixed(2);
+    }
+
+    function getPegTag(peg) {
+      if (peg == null) return { label: '無 PEG', emoji: '⚪', cls: 'bg-slate-100 text-slate-600 border border-slate-200' };
+      if (peg < 0.7) return { label: '極具吸引力', emoji: '🟢', cls: SIGNAL_STYLES.green.badge };
+      if (peg <= 1.2) return { label: '成長估值合理', emoji: '🟡', cls: SIGNAL_STYLES.yellow.badge };
+      return { label: '預期偏滿', emoji: '🔴', cls: SIGNAL_STYLES.red.badge };
+    }
+
+    function extractDateTag(text, fallback = '最新') {
+      const m = String(text || '').match(/(\d{1,2}\/\d{1,2})/);
+      return m ? m[1] : fallback;
+    }
+
+    function getInstTotal(stock) {
+      const c = stock.chips || {};
+      return (c.foreign?.shares || 0) + (c.trust?.shares || 0) + (c.dealer?.shares || 0);
+    }
+
+    function getSortValue(stock, key) {
+      const em = stock.extraMetrics || {};
+      switch (key) {
+        case 'score': return stock.score ?? -999;
+        case 'changePct': return stock.changePct ?? -999;
+        case 'forwardPe27': return em.forwardPe27 ?? 9999;
+        case 'peg': return calcPeg(stock) ?? 9999;
+        case 'dividendYield': return stock.dividendYield ?? -999;
+        case 'bias60Pct': return em.bias60Pct ?? -999;
+        case 'instTotal': return getInstTotal(stock);
+        case 'marginBalance': return stock.chips?.margin?.balance ?? -999;
+        default: return stock.score ?? 0;
+      }
+    }
+
+    function renderOverviewTable() {
+      const main = document.getElementById('dashboard-main');
+      const PK_FILTERS = [
+        { id: 'all', label: '全部', test: () => true },
+        { id: 'score75', label: '🟢 評分 ≥ 75', test: (s) => (s.score ?? 0) >= 75 },
+        { id: 'peg05', label: '💎 PEG < 0.5', test: (s) => { const p = calcPeg(s); return p != null && p < 0.5; } },
+        { id: 'aboveMA20', label: '📈 站上月線', test: (s) => s.extraMetrics?.ma20 != null && s.price >= s.extraMetrics.ma20 },
+        { id: 'instBuy', label: '🏦 法人買超', test: (s) => getInstTotal(s) > 0 },
+      ];
+      const activeFilter = PK_FILTERS.find((f) => f.id === state.pkFilter) || PK_FILTERS[0];
+      const rows = state.watchlist.filter(activeFilter.test).sort((a, b) => {
+        const va = getSortValue(a, state.sortKey);
+        const vb = getSortValue(b, state.sortKey);
+        return state.sortDir === 'asc' ? va - vb : vb - va;
+      });
+
+      const th = (key, label, align = 'text-right') => {
+        const active = state.sortKey === key;
+        const arrow = active ? (state.sortDir === 'asc' ? ' ↑' : ' ↓') : '';
+        return `<th class="py-3.5 px-3 font-extrabold text-xs sm:text-sm text-slate-600 cursor-pointer select-none hover:text-slate-900 whitespace-nowrap ${align}" data-sort="${key}">${label}${arrow}</th>`;
+      };
+
+      main.innerHTML = `
+        <section class="rounded-3xl bg-white border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900">自選股總覽 PK 表</h2>
+              <p class="text-sm sm:text-base text-slate-600 mt-1">點選欄位標題即可排序；點擊任一列即可進入該股詳細體質與圖表</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">收盤 12/24</span>
+              <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">PEG &lt; 0.7 偏甜</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">融資最新 12/17</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            ${PK_FILTERS.map((f) => {
+              const cnt = state.watchlist.filter(f.test).length;
+              const active = state.pkFilter === f.id;
+              return `<button type="button" data-pk-filter="${f.id}" class="pk-filter-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer ${
+                active ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300'
+              }">${f.label} <span class="ml-1 ${active ? 'text-slate-300' : 'text-slate-400'}">${cnt}</span></button>`;
+            }).join('')}
+          </div>
+
+          <div class="thin-scroll overflow-x-auto -mx-2 px-2">
+            <table class="w-full border-collapse min-w-[940px] tabular-nums">
+              <thead>
+                <tr class="border-b-2 border-slate-200 bg-slate-50/80">
+                  <th class="sticky left-0 z-10 bg-slate-50 py-3.5 px-3 font-extrabold text-xs sm:text-sm text-slate-600 text-left whitespace-nowrap shadow-[1px_0_0_#e2e8f0]">個股</th>
+                  ${th('score', '體質評分', 'text-center')}
+                  ${th('changePct', '收盤 / 漲跌%')}
+                  ${th('forwardPe27', '2027E 前瞻 P/E')}
+                  ${th('peg', 'PEG')}
+                  ${th('dividendYield', '殖利率')}
+                  ${th('bias60Pct', '季線乖離')}
+                  ${th('instTotal', '三大法人(張)')}
+                  ${th('marginBalance', '融資餘額')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${rows.map((stock) => {
+                  const sStyle = SIGNAL_STYLES[stock.signal] || SIGNAL_STYLES.yellow;
+                  const em = stock.extraMetrics || {};
+                  const peg = calcPeg(stock);
+                  const pegTag = getPegTag(peg);
+                  const instTotal = getInstTotal(stock);
+                  const instDate = extractDateTag(stock.chips?.foreign?.streak, '12/24');
+                  const isUp = stock.change >= 0;
+                  return `
+                    <tr class="pk-row group cursor-pointer hover:bg-indigo-50/60 transition" data-code="${stock.code}">
+                      <td class="sticky left-0 z-10 bg-white group-hover:bg-indigo-50/70 py-3.5 px-3 text-left shadow-[1px_0_0_#f1f5f9] transition">
+                        <div class="flex items-center gap-2">
+                          <span class="text-base font-black text-slate-900">${stock.code}</span>
+                          <span class="text-base font-bold text-slate-800">${stock.name}</span>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-0.5 truncate max-w-[190px]">${stock.industry}</div>
+                      </td>
+                      <td class="py-4 px-3 text-center">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-sm font-black ${sStyle.badge}">
+                          <span>${sStyle.emoji}</span>
+                          <span>${stock.score}</span>
+                        </span>
+                      </td>
+                      <td class="py-4 px-3 text-right whitespace-nowrap">
+                        <div class="text-base font-black text-slate-900">${stock.price.toLocaleString()} 元</div>
+                        <div class="text-xs font-extrabold ${isUp ? 'text-rose-600' : 'text-emerald-600'}">${isUp ? '+' : ''}${stock.changePct}%</div>
+                      </td>
+                      <td class="py-4 px-3 text-right whitespace-nowrap">
+                        <div class="text-base font-black text-slate-900">${em.forwardPe27 != null ? em.forwardPe27 + 'x' : '—'}</div>
+                        <div class="text-xs text-slate-500">近四季 ${stock.pe}x</div>
+                      </td>
+                      <td class="py-4 px-3 text-right whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-sm font-black ${pegTag.cls}">
+                          ${peg != null ? peg : '—'}
+                        </span>
+                      </td>
+                      <td class="py-4 px-3 text-right whitespace-nowrap">
+                        <div class="text-base font-black text-slate-900">${stock.dividendYield}%</div>
+                      </td>
+                      <td class="py-4 px-3 text-right whitespace-nowrap">
+                        <span class="text-sm font-extrabold ${em.bias60Pct != null && em.bias60Pct >= 0 ? 'text-emerald-700' : 'text-amber-700'}">
+                          ${em.bias60Pct != null ? (em.bias60Pct > 0 ? '+' : '') + em.bias60Pct + '%' : '—'}
+                        </span>
+                      </td>
+                      <td class="py-4 px-3 text-right whitespace-nowrap">
+                        <div class="text-base font-black ${instTotal >= 0 ? 'text-rose-600' : 'text-emerald-600'}">${instTotal >= 0 ? '+' : ''}${instTotal.toLocaleString()}</div>
+                        <div class="text-[11px] font-bold text-slate-400">${instDate}</div>
+                      </td>
+                      <td class="py-4 px-3 text-right whitespace-nowrap">
+                        <div class="text-sm font-bold text-slate-800">${stock.chips?.margin?.balance != null ? stock.chips.margin.balance.toLocaleString() : '—'}</div>
+                        <div class="text-[11px] font-bold text-slate-400">使用率 ${stock.chips?.margin?.usagePct ?? '—'}%</div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') || `<tr><td colspan="9" class="py-10 text-center text-sm font-bold text-slate-400">目前沒有符合此快篩條件的自選股，點選「全部」可檢視完整清單。</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+          <div class="text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+            <span>註：PEG = 2027E 前瞻本益比 ÷ 2027E 預估 EPS 成長率(%)；數值越低代表相對成長性越划算。</span>
+            <span>點擊任一列即可切回個股完整圖表與試算工具。</span>
+          </div>
+        </section>
+      `;
+
+      main.querySelectorAll('.pk-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.pkFilter = btn.getAttribute('data-pk-filter');
+          renderOverviewTable();
+        });
+      });
+
+      main.querySelectorAll('th[data-sort]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const key = el.getAttribute('data-sort');
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortKey = key;
+            state.sortDir = (key === 'forwardPe27' || key === 'peg') ? 'asc' : 'desc';
+          }
+          renderOverviewTable();
+        });
+      });
+
+      main.querySelectorAll('.pk-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          state.selectedCode = row.getAttribute('data-code');
+          state.viewMode = 'detail';
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderWatchlistBar() {
+      const bar = document.getElementById('watchlist-bar');
+      const isOverview = state.viewMode === 'overview';
+      const overviewBtn = `
+        <button type="button" id="btn-overview-pk" class="shrink-0 text-left rounded-2xl px-3.5 py-2.5 border-2 transition cursor-pointer min-w-[138px] flex flex-col justify-between ${
+          isOverview ? 'border-indigo-700 bg-indigo-700 text-white shadow-md' : 'border-indigo-200 bg-indigo-50/70 hover:bg-indigo-50 hover:border-indigo-400 text-indigo-900'
+        }">
+          <div class="text-xs font-extrabold tracking-wide ${isOverview ? 'text-indigo-100' : 'text-indigo-600'}">橫向比較</div>
+          <div class="text-base font-black mt-1">📊 總覽 PK 表</div>
+          <div class="text-[11px] font-semibold mt-0.5 ${isOverview ? 'text-indigo-200' : 'text-indigo-600/80'}">${state.watchlist.length} 檔一表排序</div>
+        </button>
+      `;
+      bar.innerHTML = overviewBtn + state.watchlist.map((stock) => {
+        const isSelected = state.viewMode === 'detail' && stock.code === state.selectedCode;
+        const sStyle = SIGNAL_STYLES[stock.signal] || SIGNAL_STYLES.yellow;
+        const isUp = stock.change >= 0;
+        const pctColor = isSelected ? (isUp ? 'text-rose-300' : 'text-emerald-300') : (isUp ? 'text-rose-600' : 'text-emerald-600');
+        return `
+          <button type="button" data-code="${stock.code}" class="watchlist-btn shrink-0 text-left rounded-2xl px-3.5 py-2.5 border-2 transition cursor-pointer min-w-[178px] ${
+            isSelected ? 'border-slate-900 bg-slate-900 text-white shadow-md' : 'border-slate-200 bg-slate-50 hover:bg-white hover:border-slate-400 text-slate-900'
+          }">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-extrabold text-lg">${stock.code} ${stock.name}</span>
+              <span class="w-3.5 h-3.5 rounded-full ${sStyle.dot} ring-2 ring-white"></span>
+            </div>
+            <div class="flex items-baseline justify-between gap-3">
+              <span class="text-xl font-bold tabular-nums">${stock.price.toLocaleString()} 元</span>
+              <span class="text-sm font-bold tabular-nums ${pctColor}">${isUp ? '▲' : '▼'} ${Math.abs(stock.changePct).toFixed(2)}%</span>
+            </div>
+          </button>`;
+      }).join('');
+
+      const ovBtn = document.getElementById('btn-overview-pk');
+      if (ovBtn) {
+        ovBtn.addEventListener('click', () => {
+          state.viewMode = 'overview';
+          renderAll();
+        });
+      }
+      bar.querySelectorAll('.watchlist-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedCode = btn.getAttribute('data-code');
+          state.viewMode = 'detail';
+          renderAll();
+        });
+      });
+    }
+
+    function calcValuationPct(stock) {
+      const minVal = stock.valuationBands.cheapPrice * 0.85;
+      const maxVal = Math.max(stock.valuationBands.expensivePrice * 1.15, stock.price * 1.05);
+      return Math.min(96, Math.max(4, ((stock.price - minVal) / Math.max(1, maxVal - minVal)) * 100));
+    }
+
+    function renderCalculatorOutput(stock) {
+      const totalNTD = Math.max(0, Number(state.totalBudgetWan) || 0) * 10000;
+      const ratio1 = Math.min(100, Math.max(0, Number(state.firstBatchPct) || 0)) / 100;
+      const ratio2 = 1 - ratio1;
+      const s1 = stock.price > 0 ? Math.floor((totalNTD * ratio1) / stock.price) : 0;
+      const s2 = stock.valuationBands.fairPrice > 0 ? Math.floor((totalNTD * ratio2) / stock.valuationBands.fairPrice) : 0;
+      const totalShares = s1 + s2;
+      const spent = s1 * stock.price + s2 * stock.valuationBands.fairPrice;
+      const avgCost = totalShares > 0 ? Math.round(spent / totalShares) : 0;
+      const annualDiv = Math.round(totalShares * (stock.cashDividend || 0));
+      const monthlyDiv = Math.round(annualDiv / 12);
+
+      const elAvg = document.getElementById('calc-avg-cost');
+      const elShares = document.getElementById('calc-total-shares');
+      const elAnn = document.getElementById('calc-annual-div');
+      const elMon = document.getElementById('calc-monthly-div');
+      const elRatioLabel = document.getElementById('calc-ratio-label');
+      if (elAvg) elAvg.textContent = avgCost.toLocaleString();
+      if (elShares) elShares.innerHTML = `共可買進約 <strong>${totalShares.toLocaleString()} 股</strong>（約 ${(totalShares / 1000).toFixed(2)} 張）`;
+      if (elAnn) elAnn.textContent = annualDiv.toLocaleString();
+      if (elMon) elMon.innerHTML = `平均每月約多領 <strong>${monthlyDiv.toLocaleString()} 元</strong> 加菜金`;
+      if (elRatioLabel) elRatioLabel.innerHTML = `<span>第 1 批（現價試單）：${state.firstBatchPct}%</span><span>第 2 批（回檔至 ${stock.valuationBands.fairPrice.toLocaleString()} 元加碼）：${100 - state.firstBatchPct}%</span>`;
+    }
+
+    function renderCharts(stock) {
+      if (chartInstances.price60) chartInstances.price60.destroy();
+      const pCanvas = document.getElementById('chart-price60');
+      const pSeries = stock.history60D || BUILTIN_HISTORY_60D[stock.code] || [];
+      if (pCanvas && pSeries.length > 0) {
+        const ctxP = pCanvas.getContext('2d');
+        chartInstances.price60 = new Chart(ctxP, {
+          type: 'line',
+          data: {
+            labels: pSeries.map((d) => d.date),
+            datasets: [
+              { label: '收盤價', data: pSeries.map((d) => d.close), borderColor: '#1e293b', backgroundColor: 'rgba(30,41,59,0.06)', borderWidth: 2.6, pointRadius: 0, pointHoverRadius: 4, tension: 0.2, fill: true },
+              { label: 'MA20 (月線)', data: pSeries.map((d) => d.ma20), borderColor: '#d97706', borderWidth: 2, borderDash: [5, 4], pointRadius: 0, tension: 0.2, spanGaps: true },
+              { label: 'MA60 (季線)', data: pSeries.map((d) => d.ma60), borderColor: '#059669', borderWidth: 2, borderDash: [6, 4], pointRadius: 0, tension: 0.2, spanGaps: true }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: (ctx) => ctx.parsed.y != null ? `${ctx.dataset.label}: ${Number(ctx.parsed.y).toLocaleString()} 元` : '' } } },
+            scales: {
+              x: { ticks: { maxTicksLimit: 10 }, grid: { display: false } },
+              y: { ticks: { callback: (v) => Number(v).toLocaleString() }, grid: { color: '#e2e8f0' } }
+            }
+          }
+        });
+      }
+      if (chartInstances.rev) chartInstances.rev.destroy();
+      if (chartInstances.margin) chartInstances.margin.destroy();
+      if (chartInstances.chips) chartInstances.chips.destroy();
+
+      const ctxRev = document.getElementById('chart-revenue').getContext('2d');
+      chartInstances.rev = new Chart(ctxRev, {
+        type: 'bar',
+        data: {
+          labels: stock.monthlyRevenue.map((d) => d.month),
+          datasets: [
+            { label: '單月營收 (億元)', data: stock.monthlyRevenue.map((d) => d.revenue), backgroundColor: '#0284C7', borderRadius: 6, yAxisID: 'y' },
+            { label: '營收年增率 (%)', data: stock.monthlyRevenue.map((d) => d.yoy), type: 'line', borderColor: '#EA580C', backgroundColor: '#EA580C', borderWidth: 3, tension: 0.25, pointRadius: 4, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            y: { position: 'left', ticks: { callback: (v) => v + '億' } },
+            y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { callback: (v) => v + '%' } }
+          }
+        }
+      });
+
+      const ctxMargin = document.getElementById('chart-margin').getContext('2d');
+      chartInstances.margin = new Chart(ctxMargin, {
+        type: 'line',
+        data: {
+          labels: stock.quarterlyMargins.map((d) => d.quarter),
+          datasets: [
+            { label: '毛利率 (%)', data: stock.quarterlyMargins.map((d) => d.gross), borderColor: '#059669', backgroundColor: '#059669', borderWidth: 3, tension: 0.2, pointRadius: 4 },
+            { label: '營業利益率 (%)', data: stock.quarterlyMargins.map((d) => d.operating), borderColor: '#2563EB', backgroundColor: '#2563EB', borderWidth: 3, tension: 0.2, pointRadius: 4 },
+            { label: '稅後淨利率 (%)', data: stock.quarterlyMargins.map((d) => d.net), borderColor: '#7C3AED', backgroundColor: '#7C3AED', borderWidth: 3, tension: 0.2, pointRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { ticks: { callback: (v) => v + '%' } } }
+        }
+      });
+
+      const ctxChips = document.getElementById('chart-chips').getContext('2d');
+      chartInstances.chips = new Chart(ctxChips, {
+        type: 'bar',
+        data: {
+          labels: stock.chips.dailyFlow.map((d) => d.date),
+          datasets: [
+            { label: '外資 (張)', data: stock.chips.dailyFlow.map((d) => d.foreign), backgroundColor: '#E11D48', borderRadius: 4 },
+            { label: '投信 (張)', data: stock.chips.dailyFlow.map((d) => d.trust), backgroundColor: '#0284C7', borderRadius: 4 },
+            { label: '自營商 (張)', data: stock.chips.dailyFlow.map((d) => d.dealer), backgroundColor: '#D97706', borderRadius: 4 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    function renderMain() {
+      if (state.viewMode === 'overview') {
+        renderOverviewTable();
+        return;
+      }
+      const stock = getActiveStock();
+      const sStyle = SIGNAL_STYLES[stock.signal] || SIGNAL_STYLES.yellow;
+      const chipStyle = SIGNAL_STYLES[stock.chips.signal] || SIGNAL_STYLES.yellow;
+      const marginStyle = SIGNAL_STYLES[stock.chips.margin.signal] || SIGNAL_STYLES.green;
+      const valPct = calcValuationPct(stock);
+      const w52Pct = Math.round(((stock.price - stock.healthMetrics.week52Low) / Math.max(1, stock.healthMetrics.week52High - stock.healthMetrics.week52Low)) * 100);
+      const w52BarPct = Math.min(100, Math.max(5, w52Pct));
+      const em = stock.extraMetrics || {
+        ma20: null, ma60: null, bias60Pct: null, maSignal: 'yellow', maStatus: '尚未同步均線數據',
+        forwardEps27: null, forwardPe27: null, epsGrowth27Pct: null,
+        consecutiveDivYears: null, payoutRatioPct: null, divNote: '暫無配息明細',
+        ocfNote: '暫無現金流資料', alertStatus: '正常交易', dayTradePct: null, eventNote: '無特殊事件提醒'
+      };
+
+      const main = document.getElementById('dashboard-main');
+      main.innerHTML = `
+        ${stock.isTemplate ? `
+        <div class="rounded-2xl border-2 border-sky-300 bg-sky-50 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-sky-950 font-semibold">
+            <i data-lucide="refresh-cw" class="w-6 h-6 text-sky-600 shrink-0"></i>
+            <span>此檔為您新增的自訂股票（目前使用「模擬基準模板 / 手動數據」，標註：待串接即時報價）。</span>
+          </div>
+          <button id="btn-reset-default" type="button" class="text-sm font-bold text-sky-700 underline hover:text-sky-900 cursor-pointer self-start sm:self-center">恢復預設六檔</button>
+        </div>` : ''}
+
+        <!-- 區塊 2：綜合體質與進場決策總覽 -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-200">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="px-3.5 py-1 rounded-full bg-slate-100 text-slate-800 font-bold text-base">${stock.code} ${stock.name}</span>
+                <span class="text-slate-600 font-medium">${stock.industry}</span>
+              </div>
+              <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border-2 font-bold text-lg sm:text-xl ${sStyle.banner}">
+                <span>${sStyle.emoji}</span>
+                <span>${stock.signalTitle}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-5 bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 shrink-0">
+              <div class="relative w-24 h-24 flex items-center justify-center">
+                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="#E2E8F0" stroke-width="10" />
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="${sStyle.stroke}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(stock.score / 100) * 264} 264" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="text-3xl font-extrabold text-slate-900 tabular-nums">${stock.score}</span>
+                  <span class="text-xs font-bold text-slate-500">/ 100分</span>
+                </div>
+              </div>
+              <div>
+                <div class="text-sm font-bold text-slate-500">長輩進場適合度</div>
+                <div class="text-xl font-extrabold text-slate-900 mt-0.5">${sStyle.label}</div>
+                <div class="text-sm text-slate-600 mt-1">綜合獲利＋安全邊際評分</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+              <div class="flex items-center gap-2 text-slate-900 font-extrabold text-lg mb-2">
+                <i data-lucide="help-circle" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                <span>1. 這家公司賺不賺錢？</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">${stock.qa.profitable}</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+              <div class="flex items-center gap-2 text-slate-900 font-extrabold text-lg mb-2">
+                <i data-lucide="help-circle" class="w-5 h-5 text-amber-600 shrink-0"></i>
+                <span>2. 現在股價算貴還是便宜？</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">${stock.qa.valuation}</p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+              <div class="flex items-center gap-2 text-slate-900 font-extrabold text-lg mb-2">
+                <i data-lucide="help-circle" class="w-5 h-5 text-sky-600 shrink-0"></i>
+                <span>3. 建議的進場策略是什麼？</span>
+              </div>
+              <p class="text-slate-700 leading-relaxed">${stock.qa.strategy}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="text-slate-600 font-bold mb-2">最新股價與殖利率</div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">${stock.price.toLocaleString()} <span class="text-xl font-bold">元</span></div>
+              <div class="text-lg font-bold text-slate-700 mt-1 tabular-nums">殖利率約 ${stock.dividendYield}%（配息 ~${stock.cashDividend} 元）</div>
+              <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-sm font-bold ${SIGNAL_STYLES[stock.kpiTags.price.signal].badge}">
+                <span>${SIGNAL_STYLES[stock.kpiTags.price.signal].emoji}</span><span>${stock.kpiTags.price.label}</span>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="text-slate-600 font-bold mb-2">近月營收表現（${stock.latestMonth}）</div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">${stock.latestRevenue.toLocaleString()} <span class="text-xl font-bold">億元</span></div>
+              <div class="text-lg font-bold mt-1 tabular-nums ${stock.latestYoY >= 0 ? 'text-rose-600' : 'text-emerald-600'}">較去年同期 ${stock.latestYoY >= 0 ? '+' : ''}${stock.latestYoY}%</div>
+              <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-sm font-bold ${SIGNAL_STYLES[stock.kpiTags.revenue.signal].badge}">
+                <span>${SIGNAL_STYLES[stock.kpiTags.revenue.signal].emoji}</span><span>${stock.kpiTags.revenue.label}</span>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="text-slate-600 font-bold mb-2">獲利能力（毛利率 / 營益率）</div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">${stock.grossMargin}% <span class="text-xl font-bold text-slate-400">/</span> ${stock.operatingMargin}%</div>
+              <div class="text-lg font-bold text-slate-700 mt-1">每賣百元賺進約 ${Math.round(stock.operatingMargin)} 元本業利潤</div>
+              <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-sm font-bold ${SIGNAL_STYLES[stock.kpiTags.margin.signal].badge}">
+                <span>${SIGNAL_STYLES[stock.kpiTags.margin.signal].emoji}</span><span>${stock.kpiTags.margin.label}</span>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div class="text-slate-600 font-bold mb-2">估值水位（本益比 P/E）</div>
+              <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums">${stock.pe} <span class="text-xl font-bold">倍</span></div>
+              <div class="text-lg font-bold text-slate-700 mt-1 tabular-nums">近五年中位數：${stock.medianPe5Y} 倍</div>
+              <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-sm font-bold ${SIGNAL_STYLES[stock.kpiTags.pe.signal].badge}">
+                <span>${SIGNAL_STYLES[stock.kpiTags.pe.signal].emoji}</span><span>${stock.kpiTags.pe.label}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 近 60 日股價與均線（MA20／MA60）走勢圖 -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="trending-up" class="w-6 h-6 text-indigo-600 shrink-0"></i>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">近 60 日股價與均線走勢（MA20／MA60）</h2>
+              </div>
+              <p class="text-slate-600 mt-1 text-sm sm:text-base">深藍實線為每日收盤價，橘色虛線為月線（MA20），綠色虛線為季線（MA60）</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold tabular-nums">
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800">MA20：${stock.extraMetrics?.ma20 ? stock.extraMetrics.ma20.toLocaleString() : '—'}</span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800">MA60：${stock.extraMetrics?.ma60 ? stock.extraMetrics.ma60.toLocaleString() : '—'}</span>
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700">季線乖離：${typeof stock.extraMetrics?.bias60Pct === 'number' ? (stock.extraMetrics.bias60Pct >= 0 ? '+' : '') + stock.extraMetrics.bias60Pct.toFixed(2) + '%' : '—'}</span>
+            </div>
+          </div>
+          <div class="relative h-72 w-full"><canvas id="chart-price60"></canvas></div>
+        </section>
+
+        <!-- 區塊 3：營收與獲利成長趨勢圖 -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+            <div class="flex items-center gap-2.5 mb-1">
+              <i data-lucide="bar-chart-3" class="w-6 h-6 text-sky-600 shrink-0"></i>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">近 12 個月營收與年增率</h2>
+            </div>
+            <p class="text-slate-600 mb-4">藍柱越高代表生意越旺，橘線在 0% 以上代表比去年同期更賺錢</p>
+            <div class="relative h-80 w-full"><canvas id="chart-revenue"></canvas></div>
+          </div>
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+            <div class="flex items-center gap-2.5 mb-1">
+              <i data-lucide="line-chart" class="w-6 h-6 text-emerald-600 shrink-0"></i>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">近 8 季獲利三率走勢</h2>
+            </div>
+            <p class="text-slate-600 mb-4">三條線越平穩或往上走，代表公司產品越有競爭力</p>
+            <div class="relative h-72 w-full"><canvas id="chart-margin"></canvas></div>
+            <div class="mt-3 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-emerald-950 font-medium">
+              💡 <strong>白話解讀：</strong>${stock.marginComment}
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 4：估值河流條與長輩分批進場試算器 -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2.5 mb-1">
+                <i data-lucide="trending-up" class="w-6 h-6 text-amber-600 shrink-0"></i>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">目前股價貴不貴？（5 年本益比區間）</h2>
+              </div>
+              <p class="text-slate-600 mb-6">綠色代表便宜打折區、黃色是合理價、紅色代表過熱追高區。</p>
+              <div class="relative pt-10 pb-6 px-2">
+                <div class="absolute top-0 -translate-x-1/2 flex flex-col items-center z-10" style="left: ${valPct}%">
+                  <div class="bg-slate-900 text-white font-extrabold text-sm px-3 py-1 rounded-full shadow-md whitespace-nowrap">
+                    目前 ${stock.price.toLocaleString()} 元（${stock.pe}倍）
+                  </div>
+                  <div class="w-0 h-0 border-l-8 border-r-8 border-t-8 border-l-transparent border-r-transparent border-t-slate-900"></div>
+                </div>
+                <div class="h-7 w-full rounded-full overflow-hidden flex border border-slate-200 shadow-inner">
+                  <div class="w-1/3 bg-emerald-400 flex items-center justify-center text-xs sm:text-sm font-extrabold text-emerald-950">便宜打折區</div>
+                  <div class="w-1/3 bg-amber-300 flex items-center justify-center text-xs sm:text-sm font-extrabold text-amber-950">合理安全區</div>
+                  <div class="w-1/3 bg-rose-400 flex items-center justify-center text-xs sm:text-sm font-extrabold text-rose-950">偏貴過熱區</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-3 mt-4">
+                <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+                  <div class="text-sm font-bold text-emerald-800">便宜價 (${stock.valuationBands.cheapPe}倍)</div>
+                  <div class="text-2xl font-extrabold text-emerald-950 mt-1 tabular-nums">${stock.valuationBands.cheapPrice.toLocaleString()} 元</div>
+                </div>
+                <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-center">
+                  <div class="text-sm font-bold text-amber-800">合理價 (${stock.valuationBands.fairPe}倍)</div>
+                  <div class="text-2xl font-extrabold text-amber-950 mt-1 tabular-nums">${stock.valuationBands.fairPrice.toLocaleString()} 元</div>
+                </div>
+                <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 text-center">
+                  <div class="text-sm font-bold text-rose-800">偏貴價 (${stock.valuationBands.expensivePe}倍)</div>
+                  <div class="text-2xl font-extrabold text-rose-950 mt-1 tabular-nums">${stock.valuationBands.expensivePrice.toLocaleString()} 元</div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 rounded-2xl bg-slate-50 border border-slate-200 p-4 text-slate-700 text-sm sm:text-base">
+              📌 <strong>小提醒：</strong>以近四季每股盈餘（EPS）約 <strong>${stock.epsTTM} 元</strong> 推算，目前股價${stock.price > stock.valuationBands.expensivePrice ? '高於偏貴價，務必控制張數並預留加碼資金。' : stock.price <= stock.valuationBands.fairPrice ? '處於合理價附近或更低，適合分批買進。' : '介於合理價與偏貴價之間，建議逢回承接。'}
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+            <div class="flex items-center gap-2.5 mb-1">
+              <i data-lucide="calculator" class="w-6 h-6 text-emerald-600 shrink-0"></i>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">長輩分批進場＆領息試算器</h2>
+            </div>
+            <p class="text-slate-600 mb-5">輸入預計投入總資金，幫您試算「先買試單＋拉回合理價加碼」的平均成本與每年股息</p>
+            <div class="space-y-4 bg-slate-50 rounded-2xl border border-slate-200 p-4 mb-5">
+              <div>
+                <label class="block font-bold text-slate-800 mb-2">預計投入總資金（萬元台幣）</label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="input-budget" type="number" min="1" max="5000" value="${state.totalBudgetWan}" class="w-36 rounded-xl border-2 border-slate-300 bg-white px-4 py-2.5 text-2xl font-extrabold text-slate-900 focus:border-emerald-600 focus:outline-none tabular-nums" />
+                  <span class="text-xl font-bold text-slate-700 mr-2">萬元</span>
+                  ${[30, 50, 100, 200].map((p) => `<button type="button" data-preset="${p}" class="preset-btn px-3.5 py-2 rounded-xl font-bold border transition cursor-pointer ${state.totalBudgetWan === p ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">${p}萬</button>`).join('')}
+                </div>
+              </div>
+              <div>
+                <div id="calc-ratio-label" class="flex items-center justify-between font-bold text-slate-800 mb-1"></div>
+                <input id="input-ratio" type="range" min="10" max="90" step="10" value="${state.firstBatchPct}" class="w-full accent-emerald-600 h-2.5 cursor-pointer" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-slate-200 bg-white p-4">
+                <div class="text-sm font-bold text-slate-500">兩批分進後「平均成本」</div>
+                <div class="text-3xl font-extrabold text-slate-900 mt-1 tabular-nums"><span id="calc-avg-cost">0</span> <span class="text-lg font-bold">元 / 股</span></div>
+                <div id="calc-total-shares" class="text-sm text-slate-600 mt-1"></div>
+              </div>
+              <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                <div class="text-sm font-bold text-emerald-800 flex items-center gap-1">
+                  <i data-lucide="dollar-sign" class="w-4 h-4"></i>
+                  <span>預估每年可領現金股息</span>
+                </div>
+                <div class="text-3xl font-extrabold text-emerald-900 mt-1 tabular-nums"><span id="calc-annual-div">0</span> <span class="text-lg font-bold">元</span></div>
+                <div id="calc-monthly-div" class="text-sm text-emerald-800 mt-1"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 5：盤後籌碼與融資溫度計 -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="users" class="w-7 h-7 text-sky-600 shrink-0"></i>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">三大法人買賣超與融資餘額（盤後籌碼）</h2>
+              </div>
+              <p class="text-slate-600 mt-1">看看外資、投信大資金最近站在哪一邊，以及借錢買股的散戶多不多（基準：${stock.chips.updateDate}）</p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl border font-bold text-base shrink-0 ${chipStyle.badge}">
+              <span>${chipStyle.emoji}</span><span>${stock.chips.signalText}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${[
+                  { title: `外資（持股 ${stock.chips.foreignHoldPct}%）`, item: stock.chips.foreign },
+                  { title: '投信（國內基金）', item: stock.chips.trust },
+                  { title: '自營商', item: stock.chips.dealer }
+                ].map((box) => {
+                  const isBuy = box.item.shares >= 0;
+                  return `
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="text-sm font-bold text-slate-600">${box.title}</div>
+                      <div class="text-2xl font-extrabold mt-1 tabular-nums ${isBuy ? 'text-rose-600' : 'text-emerald-600'}">${isBuy ? '+' : ''}${box.item.shares.toLocaleString()} <span class="text-base font-bold">張</span></div>
+                      <div class="text-base font-bold text-slate-800 mt-0.5 tabular-nums">約 ${box.item.amountYi >= 0 ? '+' : ''}${box.item.amountYi} 億元</div>
+                      <div class="text-xs font-bold text-slate-500 mt-1.5">${box.item.streak}</div>
+                    </div>`;
+                }).join('')}
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-white p-4">
+                <div class="font-bold text-slate-800 mb-2">近 5 日三大法人每日買賣超（張數）</div>
+                <div class="relative h-56 w-full"><canvas id="chart-chips"></canvas></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+              <div class="rounded-2xl border-2 border-slate-200 bg-slate-50 p-5">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2 font-extrabold text-lg text-slate-900">
+                    <i data-lucide="flame" class="w-5 h-5 text-amber-600 shrink-0"></i>
+                    <span>融資餘額（散戶借錢指標）</span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full border text-xs font-bold ${marginStyle.badge}">${marginStyle.emoji} 使用率 ${stock.chips.margin.usagePct}%</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                  <div class="bg-white rounded-xl p-3 border border-slate-200">
+                    <div class="text-xs font-bold text-slate-500">目前融資餘額</div>
+                    <div class="text-2xl font-extrabold text-slate-900 tabular-nums mt-0.5">${stock.chips.margin.balance.toLocaleString()} <span class="text-sm font-bold">張</span></div>
+                  </div>
+                  <div class="bg-white rounded-xl p-3 border border-slate-200">
+                    <div class="text-xs font-bold text-slate-500">近 20 日融資增減</div>
+                    <div class="text-2xl font-extrabold tabular-nums mt-0.5 ${stock.chips.margin.change20D > 0 ? 'text-rose-600' : 'text-emerald-600'}">${stock.chips.margin.change20D > 0 ? '+' : ''}${stock.chips.margin.change20D.toLocaleString()} <span class="text-sm font-bold">張</span></div>
+                  </div>
+                </div>
+                <p class="text-slate-700 text-sm sm:text-base font-medium leading-relaxed">💡 ${stock.chips.margin.comment}</p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <div class="flex items-center gap-2 font-extrabold text-lg text-slate-900 mb-3">
+                  <i data-lucide="calendar-check" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                  <span>近 5 年配息與「填息天數」紀錄</span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-slate-200 text-sm text-slate-500">
+                        <th class="py-2 font-bold">年度</th>
+                        <th class="py-2 font-bold">現金股利</th>
+                        <th class="py-2 font-bold">殖利率</th>
+                        <th class="py-2 font-bold text-right">填息天數</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-base">
+                      ${stock.dividendHistory.map((row) => `
+                        <tr>
+                          <td class="py-2 font-bold text-slate-800">${row.year}</td>
+                          <td class="py-2 font-extrabold text-slate-900 tabular-nums">${row.cash} 元</td>
+                          <td class="py-2 font-semibold text-slate-700 tabular-nums">${row.yieldPct}%</td>
+                          <td class="py-2 text-right font-bold text-emerald-700 tabular-nums">${row.fillDays} 天（${row.status}）</td>
+                        </tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 6：公司體質體檢與大戶動向 -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+          <div class="flex items-center gap-2.5 mb-1">
+            <i data-lucide="award" class="w-7 h-7 text-amber-600 shrink-0"></i>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">公司體質體檢與大戶動向（4 個存股實用指標）</h2>
+          </div>
+          <p class="text-slate-600 mb-6">看懂「會不會亂借錢」、「大老闆有沒有偷賣」以及「現在在近一年高低點的哪裡」</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-slate-700 font-bold mb-2"><i data-lucide="activity" class="w-5 h-5 text-emerald-600"></i><span>股東權益報酬率 (ROE)</span></div>
+                <div class="text-3xl font-extrabold text-slate-900 tabular-nums">${stock.healthMetrics.roe}%</div>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">代表公司幫股東賺錢的效率；一般超過 15% 就算績優生。</p>
+              </div>
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-sm font-bold self-start ${stock.healthMetrics.roe >= 15 ? SIGNAL_STYLES.green.badge : SIGNAL_STYLES.yellow.badge}">
+                <span>${stock.healthMetrics.roe >= 15 ? '🟢' : '🟡'}</span><span>${stock.healthMetrics.roe >= 20 ? '賺錢效率極佳' : stock.healthMetrics.roe >= 15 ? '賺錢效率優良' : '表現尚可'}</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-slate-700 font-bold mb-2"><i data-lucide="landmark" class="w-5 h-5 text-sky-600"></i><span>負債比 / 董監質押比</span></div>
+                <div class="text-3xl font-extrabold text-slate-900 tabular-nums">${stock.healthMetrics.debtRatio}% <span class="text-lg font-bold text-slate-400">/</span> ${stock.healthMetrics.pledgeRatio}%</div>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">負債比看欠債比例；董監質押比低代表大老闆沒把股票拿去抵押借錢。</p>
+              </div>
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-sm font-bold self-start ${stock.healthMetrics.debtRatio < 55 && stock.healthMetrics.pledgeRatio < 10 ? SIGNAL_STYLES.green.badge : SIGNAL_STYLES.yellow.badge}">
+                <span>${stock.healthMetrics.debtRatio < 55 && stock.healthMetrics.pledgeRatio < 10 ? '🟢' : '🟡'}</span>
+                <span>${stock.healthMetrics.debtRatio < 40 ? '財務極度安全' : stock.healthMetrics.pledgeRatio >= 10 ? '留意董監質押偏高' : '財務結構穩健'}</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-slate-700 font-bold mb-2"><i data-lucide="trending-up" class="w-5 h-5 text-amber-600"></i><span>股價淨值比 (P/B) ＆ 52 週</span></div>
+                <div class="text-3xl font-extrabold text-slate-900 tabular-nums">${stock.healthMetrics.pb} <span class="text-lg font-bold">倍</span></div>
+                <div class="text-sm font-bold text-slate-700 mt-1 tabular-nums">每股淨值 ${stock.healthMetrics.bps} 元</div>
+                <div class="mt-3">
+                  <div class="flex justify-between text-xs font-bold text-slate-500 mb-1 tabular-nums"><span>年低 ${stock.healthMetrics.week52Low}</span><span>年高 ${stock.healthMetrics.week52High}</span></div>
+                  <div class="h-2.5 w-full bg-slate-200 rounded-full relative overflow-hidden"><div class="h-full bg-sky-600 rounded-full" style="width: ${w52BarPct}%"></div></div>
+                </div>
+              </div>
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-sm font-bold self-start bg-white border-slate-300 text-slate-800">
+                <span>📍</span><span>位於近一年區間約 ${w52Pct}%</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 text-slate-700 font-bold mb-2"><i data-lucide="users" class="w-5 h-5 text-violet-600"></i><span>大戶持股 ＆ 散戶人數 (4週)</span></div>
+                <div class="text-3xl font-extrabold text-slate-900 tabular-nums">${stock.healthMetrics.bigHolderPct}%</div>
+                <div class="text-sm font-bold text-slate-700 mt-1 tabular-nums">大戶 ${stock.healthMetrics.bigHolder4W >= 0 ? '+' : ''}${stock.healthMetrics.bigHolder4W}%｜散戶 ${stock.healthMetrics.retail4W >= 0 ? '+' : ''}${stock.healthMetrics.retail4W}%</div>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">「大戶增加、散戶減少」通常是籌碼集中的好訊號。</p>
+              </div>
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-sm font-bold self-start ${stock.healthMetrics.bigHolder4W >= 0 && stock.healthMetrics.retail4W <= 0 ? SIGNAL_STYLES.green.badge : SIGNAL_STYLES.yellow.badge}">
+                <span>${stock.healthMetrics.bigHolder4W >= 0 && stock.healthMetrics.retail4W <= 0 ? '🟢' : '🟡'}</span>
+                <span>${stock.healthMetrics.bigHolder4W >= 0 && stock.healthMetrics.retail4W <= 0 ? '大戶吸籌・籌碼集中' : '大戶微調・散戶接手'}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 6.5：進階健檢（均線位階・前瞻估值・配息續航・風險雷達） -->
+        <section class="rounded-3xl bg-slate-50/90 border border-slate-200/90 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">進階健檢指標</h2>
+              <p class="text-sm sm:text-base text-slate-600 mt-0.5">均線位階、2027 前瞻本益比、配息續航力與台股風險雷達</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">收盤 12/24</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">法人 ${extractDateTag(stock.chips?.foreign?.streak, '12/24')}</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">融資 12/24</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- 1. 均線位階與乖離 -->
+            <div class="metric-card rounded-2xl p-4 sm:p-4.5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-slate-600">均線位階（月線 / 季線）</div>
+                <div class="text-2xl font-black tracking-tight text-slate-900 mt-1 tabular-nums">
+                  ${em.bias60Pct !== null ? (em.bias60Pct > 0 ? '+' : '') + em.bias60Pct + '%' : '—'}
+                  <span class="text-sm font-bold text-slate-500 ml-1">季線乖離</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+                  月線 ${em.ma20 !== null ? em.ma20.toLocaleString() : '—'} 元｜季線 ${em.ma60 !== null ? em.ma60.toLocaleString() : '—'} 元
+                </p>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold w-fit ${em.maSignal === 'green' ? SIGNAL_STYLES.green.badge : em.maSignal === 'red' ? SIGNAL_STYLES.red.badge : SIGNAL_STYLES.yellow.badge}">
+                <span>${em.maSignal === 'green' ? '🟢' : em.maSignal === 'red' ? '🔴' : '🟡'}</span>
+                <span>${em.maStatus}</span>
+              </div>
+            </div>
+
+            <!-- 2. 前瞻本益比 2027E -->
+            <div class="metric-card rounded-2xl p-4 sm:p-4.5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-slate-600">前瞻本益比（2027E 預估）</div>
+                <div class="text-2xl font-black tracking-tight text-slate-900 mt-1 tabular-nums">
+                  ${em.forwardPe27 !== null ? em.forwardPe27 + ' 倍' : '—'}
+                  <span class="text-xs sm:text-sm font-semibold text-slate-500 ml-1">vs 近四季 ${stock.pe}x</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5">
+                  2027E 共識 EPS ${em.forwardEps27 !== null ? em.forwardEps27 + ' 元' : '—'}${em.epsGrowth27Pct !== null ? '（+' + em.epsGrowth27Pct + '%）' : ''}
+                </p>
+              </div>
+              ${(() => {
+                const peg = calcPeg(stock);
+                const pegTag = getPegTag(peg);
+                return `<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold w-fit ${pegTag.cls}">
+                  <span>${pegTag.emoji}</span>
+                  <span>PEG ${peg != null ? peg : '—'}・${pegTag.label}</span>
+                </div>`;
+              })()}
+            </div>
+
+            <!-- 3. 配息續航力 -->
+            <div class="metric-card rounded-2xl p-4 sm:p-4.5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-slate-600">配息續航力與含金量</div>
+                <div class="text-2xl font-black tracking-tight text-slate-900 mt-1 tabular-nums">
+                  ${em.consecutiveDivYears !== null ? '連 ' + em.consecutiveDivYears + ' 年' : '—'}
+                  <span class="text-xs sm:text-sm font-semibold text-slate-500 ml-1">配發率 ${em.payoutRatioPct !== null ? em.payoutRatioPct + '%' : '—'}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5">${em.ocfNote}</p>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold w-fit ${em.ocfNote.includes('⚠️') ? SIGNAL_STYLES.yellow.badge : em.consecutiveDivYears >= 10 ? SIGNAL_STYLES.green.badge : SIGNAL_STYLES.yellow.badge}">
+                <span>${em.ocfNote.includes('⚠️') ? '🟡' : em.consecutiveDivYears >= 10 ? '🟢' : '🟡'}</span>
+                <span>${em.divNote}</span>
+              </div>
+            </div>
+
+            <!-- 4. 台股風險雷達 -->
+            <div class="metric-card rounded-2xl p-4 sm:p-4.5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-slate-600">風險雷達與重要事件</div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${em.alertStatus.includes('庫藏股') ? 'bg-blue-100 text-blue-800 border border-blue-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200'}">
+                    ${em.alertStatus}
+                  </span>
+                  ${em.dayTradePct !== null ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${em.dayTradePct >= 60 ? 'bg-rose-100 text-rose-800 border border-rose-200' : em.dayTradePct >= 45 ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-slate-200 text-slate-700'}">當沖比 ${em.dayTradePct}%</span>` : ''}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">${em.eventNote}</p>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold w-fit ${em.dayTradePct !== null && em.dayTradePct >= 60 ? SIGNAL_STYLES.red.badge : em.dayTradePct !== null && em.dayTradePct >= 45 ? SIGNAL_STYLES.yellow.badge : SIGNAL_STYLES.green.badge}">
+                <span>${em.dayTradePct !== null && em.dayTradePct >= 60 ? '🔴' : em.dayTradePct !== null && em.dayTradePct >= 45 ? '🟡' : '🟢'}</span>
+                <span>${em.dayTradePct !== null && em.dayTradePct >= 60 ? '短線當沖過熱' : em.dayTradePct !== null && em.dayTradePct >= 45 ? '留意當沖波動' : '籌碼狀態正常'}</span>
+              </div>
+            </div>
+
+            <!-- 5. 近 6 個月最大回撤 -->
+            <div class="metric-card rounded-2xl p-4 sm:p-4.5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-slate-600">近 6 個月最大回撤</div>
+                <div class="text-2xl font-black tracking-tight text-slate-900 mt-1 tabular-nums">
+                  ${em.maxDrawdown6M != null ? em.maxDrawdown6M + '%' : '—'}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5">${em.rs3MNote || '暫無區間對照'}</p>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold w-fit ${em.maxDrawdown6M != null && em.maxDrawdown6M <= -45 ? SIGNAL_STYLES.red.badge : em.maxDrawdown6M != null && em.maxDrawdown6M <= -25 ? SIGNAL_STYLES.yellow.badge : SIGNAL_STYLES.green.badge}">
+                <span>${em.maxDrawdown6M != null && em.maxDrawdown6M <= -45 ? '🔴' : em.maxDrawdown6M != null && em.maxDrawdown6M <= -25 ? '🟡' : '🟢'}</span>
+                <span>${em.maxDrawdown6M != null && em.maxDrawdown6M <= -45 ? '波動劇烈・控制部位' : em.maxDrawdown6M != null && em.maxDrawdown6M <= -25 ? '波動中等・宜分批' : '抗跌表現穩健'}</span>
+              </div>
+            </div>
+
+            <!-- 6. 券資比與軋空溫度 -->
+            <div class="metric-card rounded-2xl p-4 sm:p-4.5 flex flex-col justify-between gap-3">
+              ${(() => {
+                const bal = stock.chips?.margin?.balance || 0;
+                const sh = stock.chips?.margin?.shortBalance || 0;
+                const ratio = bal > 0 ? +((sh / bal) * 100).toFixed(2) : null;
+                return `
+                  <div>
+                    <div class="text-sm font-bold text-slate-600">券資比（軋空 / 空方）</div>
+                    <div class="text-2xl font-black tracking-tight text-slate-900 mt-1 tabular-nums">
+                      ${ratio != null ? ratio + '%' : '—'}
+                      <span class="text-xs sm:text-sm font-semibold text-slate-500 ml-1">融券 ${sh.toLocaleString()} 張</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5">融資餘額 ${bal.toLocaleString()} 張（12/17）</p>
+                  </div>
+                  <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold w-fit ${ratio != null && ratio >= 10 ? SIGNAL_STYLES.yellow.badge : SIGNAL_STYLES.green.badge}">
+                    <span>${ratio != null && ratio >= 10 ? '🟡' : '🟢'}</span>
+                    <span>${ratio != null && ratio >= 10 ? '空單偏高・留意軋空' : ratio != null && ratio >= 3 ? '空單溫和（觀察回補）' : '放空比例極低'}</span>
+                  </div>
+                `;
+              })()}
+            </div>
+
+            <!-- 7. 近 90 天 EPS 修正 -->
+            <div class="metric-card rounded-2xl p-4 sm:p-4.5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-slate-600">近 90 天 EPS 預估修正</div>
+                <div class="text-2xl font-black tracking-tight text-slate-900 mt-1 tabular-nums">
+                  ${em.epsRev90D != null ? (em.epsRev90D > 0 ? '+' : '') + em.epsRev90D + '%' : '持平追蹤'}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5">${em.epsRevNote || '持續追蹤法人共識'}</p>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold w-fit ${em.epsRev90D != null && em.epsRev90D > 0 ? SIGNAL_STYLES.green.badge : em.epsRev90D != null && em.epsRev90D < 0 ? SIGNAL_STYLES.red.badge : SIGNAL_STYLES.yellow.badge}">
+                <span>${em.epsRev90D != null && em.epsRev90D > 0 ? '🟢' : em.epsRev90D != null && em.epsRev90D < 0 ? '🔴' : '🟡'}</span>
+                <span>${em.epsRev90D != null && em.epsRev90D > 0 ? '法人持續上修預期' : em.epsRev90D != null && em.epsRev90D < 0 ? '法人下修需留意' : '維持預估・追蹤季報'}</span>
+              </div>
+            </div>
+
+            <!-- 8. 本業獲利占比 -->
+            <div class="metric-card rounded-2xl p-4 sm:p-4.5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-slate-600">本業獲利占比（純度）</div>
+                <div class="text-2xl font-black tracking-tight text-slate-900 mt-1 tabular-nums">
+                  ${em.coreProfitPct != null ? em.coreProfitPct + '%' : '—'}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5">${em.coreProfitNote || '檢驗是否靠業外灌水'}</p>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold w-fit ${em.coreProfitPct != null && em.coreProfitPct >= 90 ? SIGNAL_STYLES.green.badge : em.coreProfitPct != null && em.coreProfitPct >= 75 ? SIGNAL_STYLES.yellow.badge : SIGNAL_STYLES.red.badge}">
+                <span>${em.coreProfitPct != null && em.coreProfitPct >= 90 ? '🟢' : em.coreProfitPct != null && em.coreProfitPct >= 75 ? '🟡' : '🔴'}</span>
+                <span>${em.coreProfitPct != null && em.coreProfitPct >= 90 ? '本業紮實・無灌水' : em.coreProfitPct != null && em.coreProfitPct >= 75 ? '含少部分業外收益' : '留意業外佔比偏高'}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 7：投資亮點與風險提醒 -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-3xl border-2 border-emerald-200 bg-emerald-50/70 p-6">
+            <div class="flex items-center gap-2.5 text-emerald-900 mb-4">
+              <i data-lucide="check-circle-2" class="w-7 h-7 text-emerald-600 shrink-0"></i>
+              <h2 class="text-xl sm:text-2xl font-extrabold">為什麼值得關注（三大優勢）</h2>
+            </div>
+            <ul class="space-y-3.5">
+              ${stock.pros.map((p, i) => `<li class="flex items-start gap-3 bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm"><span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0 text-sm">${i + 1}</span><span class="text-slate-800 font-medium leading-relaxed">${p}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="rounded-3xl border-2 border-rose-200 bg-rose-50/70 p-6">
+            <div class="flex items-center gap-2.5 text-rose-900 mb-4">
+              <i data-lucide="alert-triangle" class="w-7 h-7 text-rose-600 shrink-0"></i>
+              <h2 class="text-xl sm:text-2xl font-extrabold">買進前要注意什麼（三大風險）</h2>
+            </div>
+            <ul class="space-y-3.5">
+              ${stock.cons.map((c, i) => `<li class="flex items-start gap-3 bg-white rounded-2xl p-4 border border-rose-100 shadow-sm"><span class="w-7 h-7 rounded-full bg-rose-600 text-white font-extrabold flex items-center justify-center shrink-0 text-sm">${i + 1}</span><span class="text-slate-800 font-medium leading-relaxed">${c}</span></li>`).join('')}
+            </ul>
+          </div>
+        </section>
+      `;
+
+      // 綁定動態產生的事件
+      document.getElementById('input-budget').addEventListener('input', (e) => {
+        state.totalBudgetWan = Number(e.target.value);
+        renderCalculatorOutput(stock);
+      });
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.totalBudgetWan = Number(btn.getAttribute('data-preset'));
+          document.getElementById('input-budget').value = state.totalBudgetWan;
+          document.querySelectorAll('.preset-btn').forEach((b) => {
+            const active = Number(b.getAttribute('data-preset')) === state.totalBudgetWan;
+            b.className = `preset-btn px-3.5 py-2 rounded-xl font-bold border transition cursor-pointer ${active ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}`;
+          });
+          renderCalculatorOutput(stock);
+        });
+      });
+      document.getElementById('input-ratio').addEventListener('input', (e) => {
+        state.firstBatchPct = Number(e.target.value);
+        renderCalculatorOutput(stock);
+      });
+      const resetBtn = document.getElementById('btn-reset-default');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.watchlist = [BUILTIN_STOCKS['2379'], BUILTIN_STOCKS['2330'], BUILTIN_STOCKS['2454'], BUILTIN_STOCKS['2308'], BUILTIN_STOCKS['6669'], BUILTIN_STOCKS['7769']];
+          state.selectedCode = '2379';
+          saveWatchlist();
+          renderAll();
+          showToast('已恢復預設 6 檔台股精選清單！');
+        });
+      }
+
+      renderCalculatorOutput(stock);
+      renderCharts(stock);
+      if (window.lucide) lucide.createIcons();
+    }
+
+
+    function getMarketStatusInfo(updateDateStr) {
+      const m = String(updateDateStr || '').match(/(\d{4})\/(\d{2})\/(\d{2})/);
+      const dataDate = m ? `${m[1]}/${m[2]}/${m[3]}` : '2026/12/24';
+      const dataMmdd = m ? `${m[2]}/${m[3]}` : '12/24';
+      const now = new Date();
+      const tw = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000);
+      const y = tw.getFullYear(), mo = String(tw.getMonth() + 1).padStart(2, '0'), da = String(tw.getDate()).padStart(2, '0');
+      const todayKey = `${y}/${mo}/${da}`;
+      const dow = tw.getDay();
+      if (TW_HOLIDAYS[todayKey]) {
+        return { isClosed: true, label: `休市・${TW_HOLIDAYS[todayKey]}（顯示 ${dataMmdd} 收盤）` };
+      }
+      if (dow === 0 || dow === 6) {
+        return { isClosed: true, label: `週末休市（顯示 ${dataMmdd} 收盤）` };
+      }
+      if (todayKey > dataDate) {
+        return { isClosed: false, label: `待同步（顯示 ${dataMmdd} 收盤）` };
+      }
+      return { isClosed: false, label: `最新盤後 ${dataMmdd}` };
+    }
+
+    function computeRadarAlerts() {
+      const alerts = [];
+      (state.watchlist || []).forEach((s) => {
+        const em = s.extraMetrics || {};
+        const ch = s.chips || {};
+        const mg = ch.margin || {};
+        const instTot = (ch.foreign?.shares || 0) + (ch.trust?.shares || 0) + (ch.dealer?.shares || 0);
+        const shortRatio = mg.balance > 0 ? ((mg.shortBalance || 0) / mg.balance) * 100 : 0;
+
+        if (em.ma20 && em.ma60 && s.price >= em.ma20 && s.price >= em.ma60) {
+          alerts.push({ code: s.code, name: s.name, tone: 'green', text: `站上月季線 (+${Math.abs(em.bias60Pct || 0).toFixed(1)}%)` });
+        } else if (typeof em.bias60Pct === 'number' && em.bias60Pct <= -15) {
+          alerts.push({ code: s.code, name: s.name, tone: 'red', text: `季線乖離 ${em.bias60Pct.toFixed(1)}%` });
+        }
+        if (instTot >= 1000) {
+          alerts.push({ code: s.code, name: s.name, tone: 'green', text: `法人買超 +${instTot.toLocaleString()}張` });
+        } else if (instTot <= -1000) {
+          alerts.push({ code: s.code, name: s.name, tone: 'red', text: `法人賣超 ${instTot.toLocaleString()}張` });
+        }
+        if (em.eventNote && em.eventNote.includes('除息')) {
+          const dm = em.eventNote.match(/(\d{4}\/\d{2}\/\d{2})\s*除息\s*([\d.]+)?/);
+          if (dm) alerts.push({ code: s.code, name: s.name, tone: 'amber', text: `${dm[1].slice(5)} 除息${dm[2] ? ' ' + dm[2] + '元' : ''}` });
+        }
+        if (shortRatio >= 5) {
+          alerts.push({ code: s.code, name: s.name, tone: 'amber', text: `券資比 ${shortRatio.toFixed(1)}%` });
+        }
+        if (s.pe && s.valuationBands?.cheapPe && s.pe <= s.valuationBands.cheapPe) {
+          alerts.push({ code: s.code, name: s.name, tone: 'green', text: `估值便宜區 (${s.pe}x)` });
+        }
+      });
+      return alerts.slice(0, 12);
+    }
+
+    function renderSignalRadar() {
+      const bar = document.getElementById('signal-radar-bar');
+      if (!bar) return;
+      const alerts = computeRadarAlerts();
+      if (!alerts.length) {
+        bar.innerHTML = `<div class="text-sm text-slate-500 font-semibold">今日異動雷達：目前自選股無顯著極端訊號。</div>`;
+        return;
+      }
+      const toneCls = {
+        green: 'bg-emerald-50 border-emerald-200 text-emerald-800 hover:bg-emerald-100',
+        amber: 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100',
+        red: 'bg-rose-50 border-rose-200 text-rose-800 hover:bg-rose-100'
+      };
+      bar.innerHTML = `
+        <div class="shrink-0 flex items-center gap-1.5 text-sm font-extrabold text-slate-800">
+          <i data-lucide="radar" class="w-4 h-4 text-indigo-600"></i>
+          <span>今日異動雷達</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          ${alerts.map((a) => `
+            <button type="button" data-radar-code="${a.code}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-bold transition cursor-pointer ${toneCls[a.tone] || toneCls.amber}">
+              <span>${a.code} ${a.name}</span>
+              <span class="opacity-80">· ${a.text}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      bar.querySelectorAll('[data-radar-code]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedCode = btn.getAttribute('data-radar-code');
+          state.viewMode = 'detail';
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderAll() {
+      const activeLu = (state.watchlist.find((s) => s.code === state.selectedCode)?.chips?.updateDate)
+        || BUILTIN_STOCKS['2379']?.chips?.updateDate
+        || '2026/12/24 22:00 同步';
+      const luEl = document.getElementById('last-updated-text');
+      if (luEl) {
+        luEl.textContent = '最後更新：' + String(activeLu).replace(/\s*同步$/, '');
+      }
+      const msBadge = document.getElementById('market-status-badge');
+      const msText = document.getElementById('market-status-text');
+      if (msBadge && msText) {
+        const info = getMarketStatusInfo(activeLu);
+        msText.textContent = info.label;
+        msBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-xs font-bold tabular-nums ' + (
+          info.isClosed
+            ? 'bg-amber-50 border-amber-200 text-amber-800'
+            : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+        );
+      }
+      renderSignalRadar();
+      renderWatchlistBar();
+      renderMain();
+    }
+
+    // 綁定頂部按鈕與 Modal
+    document.getElementById('btn-font-toggle').addEventListener('click', () => {
+      state.extraLargeText = !state.extraLargeText;
+      document.body.classList.toggle('text-lg', state.extraLargeText);
+      document.body.classList.toggle('text-base', !state.extraLargeText);
+      const btn = document.getElementById('btn-font-toggle');
+      const label = document.getElementById('font-toggle-label');
+      label.textContent = state.extraLargeText ? '特大字體：開' : '放大字體';
+      btn.className = `inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border font-semibold transition cursor-pointer ${state.extraLargeText ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200'}`;
+    });
+
+    document.getElementById('btn-delete-stock').addEventListener('click', () => {
+      if (state.watchlist.length <= 1) { showToast('自選股清單至少需保留 1 檔股票喔！'); return; }
+      const removed = getActiveStock();
+      state.watchlist = state.watchlist.filter((s) => s.code !== removed.code);
+      state.selectedCode = state.watchlist[0].code;
+      saveWatchlist();
+      renderAll();
+      showToast(`已移除「${removed.code} ${removed.name}」`);
+    });
+
+    const modal = document.getElementById('add-modal');
+    const step1 = document.getElementById('form-step1');
+    const step2 = document.getElementById('form-step2');
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      step1.classList.remove('hidden');
+      step2.classList.add('hidden');
+      document.getElementById('input-code').value = '';
+      document.getElementById('input-name').value = '';
+    }
+
+    document.getElementById('btn-open-add').addEventListener('click', () => {
+      step1.classList.remove('hidden');
+      step2.classList.add('hidden');
+      modal.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+
+    step1.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('input-code').value.trim();
+      const name = document.getElementById('input-name').value.trim();
+      if (!/^\d{4}$/.test(code)) { showToast('請輸入正確的 4 碼台股代號'); return; }
+      const exist = state.watchlist.find((s) => s.code === code);
+      if (exist) {
+        state.selectedCode = code;
+        closeModal();
+        renderAll();
+        showToast(`「${exist.code} ${exist.name}」已在自選股中，已為您切換！`);
+        return;
+      }
+      const res = await fetchStockFundamentalData(code);
+      if (res.found && res.data) {
+        state.watchlist.push(res.data);
+        state.selectedCode = code;
+        saveWatchlist();
+        closeModal();
+        renderAll();
+        showToast(`已載入「${res.data.code} ${res.data.name}」完整數據！`);
+      } else {
+        document.getElementById('custom-stock-label').textContent = `${code} ${name}`;
+        step1.classList.add('hidden');
+        step2.classList.remove('hidden');
+      }
+    });
+
+    function addCustom(useTemplate) {
+      const code = document.getElementById('input-code').value.trim();
+      const name = document.getElementById('input-name').value.trim();
+      const rec = useTemplate
+        ? buildCustomStockRecord({ code, name, isTemplate: true })
+        : buildCustomStockRecord({
+            code, name,
+            price: document.getElementById('c-price').value,
+            dividendYield: document.getElementById('c-yield').value,
+            pe: document.getElementById('c-pe').value,
+            latestYoY: document.getElementById('c-yoy').value,
+            grossMargin: document.getElementById('c-gross').value,
+            operatingMargin: document.getElementById('c-op').value,
+            isTemplate: true
+          });
+      state.watchlist.push(rec);
+      state.selectedCode = code;
+      saveWatchlist();
+      closeModal();
+      renderAll();
+      showToast(`已新增「${rec.code} ${rec.name}」至自選股！`);
+    }
+
+    document.getElementById('btn-apply-template').addEventListener('click', () => addCustom(true));
+    document.getElementById('btn-confirm-custom').addEventListener('click', () => addCustom(false));
+
+
+    async function hydrateLiveDataJson() {
+      if (window.location.protocol === 'file:') return;
+      try {
+        const res = await fetch('./data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const payload = await res.json();
+        if (!payload || !payload.stocks) return;
+
+        let changed = false;
+        const closeDate = payload.closeDate || '';
+        const marginDate = payload.marginDate || '';
+        const updatedAt = payload.updatedAt || '';
+
+        const applyUpdate = (stock) => {
+          const u = payload.stocks[stock.code];
+          if (!u) return;
+          if (typeof u.price === 'number' && u.price > 0) stock.price = u.price;
+          if (typeof u.change === 'number') stock.change = u.change;
+          if (typeof u.changePct === 'number') stock.changePct = u.changePct;
+          if (typeof u.pe === 'number' && u.pe > 0) stock.pe = u.pe;
+          if (typeof u.dividendYield === 'number' && u.dividendYield >= 0) stock.dividendYield = u.dividendYield;
+          if (typeof u.pb === 'number' && u.pb > 0 && stock.healthMetrics) stock.healthMetrics.pb = u.pb;
+          if (Array.isArray(u.history60D) && u.history60D.length > 0) stock.history60D = u.history60D;
+          if (stock.extraMetrics) {
+            if (typeof u.ma20 === 'number') stock.extraMetrics.ma20 = u.ma20;
+            if (typeof u.ma60 === 'number') stock.extraMetrics.ma60 = u.ma60;
+            if (typeof u.bias60Pct === 'number') stock.extraMetrics.bias60Pct = u.bias60Pct;
+            if (stock.extraMetrics.forwardEps27 > 0 && typeof u.price === 'number') {
+              stock.extraMetrics.forwardPe27 = Number((u.price / stock.extraMetrics.forwardEps27).toFixed(1));
+            }
+          }
+          if (stock.chips) {
+            if (updatedAt) stock.chips.updateDate = updatedAt;
+            const iDate = u.instDate || payload.instDate || closeDate;
+            if (typeof u.foreignShares === 'number' && stock.chips.foreign) {
+              stock.chips.foreign.shares = u.foreignShares;
+              stock.chips.foreign.amountYi = Number(((u.foreignShares * stock.price) / 100000).toFixed(1));
+              stock.chips.foreign.streak = (u.foreignShares >= 0 ? '買超' : '賣超') + (iDate ? `(${iDate})` : '');
+            }
+            if (typeof u.trustShares === 'number' && stock.chips.trust) {
+              stock.chips.trust.shares = u.trustShares;
+              stock.chips.trust.amountYi = Number(((u.trustShares * stock.price) / 100000).toFixed(1));
+              stock.chips.trust.streak = (u.trustShares >= 0 ? '買超' : '賣超') + (iDate ? `(${iDate})` : '');
+            }
+            if (typeof u.dealerShares === 'number' && stock.chips.dealer) {
+              stock.chips.dealer.shares = u.dealerShares;
+              stock.chips.dealer.amountYi = Number(((u.dealerShares * stock.price) / 100000).toFixed(1));
+              stock.chips.dealer.streak = (u.dealerShares >= 0 ? '買超' : '賣超') + (iDate ? `(${iDate})` : '');
+            }
+            if (Array.isArray(u.dailyFlow) && u.dailyFlow.length > 0) {
+              stock.chips.dailyFlow = u.dailyFlow.slice(-5);
+              stock.chips.total5DShares = stock.chips.dailyFlow.reduce((s, d) => s + d.foreign + d.trust + d.dealer, 0);
+            }
+            if (stock.chips.margin) {
+              if (typeof u.marginBalance === 'number') stock.chips.margin.balance = u.marginBalance;
+              if (typeof u.marginUsagePct === 'number') stock.chips.margin.usagePct = u.marginUsagePct;
+              if (typeof u.shortBalance === 'number') stock.chips.margin.shortBalance = u.shortBalance;
+              if (typeof u.marginBalance === 'number' && typeof u.marginDelta === 'number') {
+                const mSign = u.marginDelta >= 0 ? '+' : '';
+                const sSign = (u.shortDelta || 0) >= 0 ? '+' : '';
+                const mDt = u.marginDate || marginDate || closeDate;
+                stock.chips.margin.comment = `${mDt} 融資餘額 ${u.marginBalance.toLocaleString()} 張（單日 ${mSign}${u.marginDelta.toLocaleString()} 張），使用率 ${(u.marginUsagePct || 0).toFixed(2)}%；融券 ${(u.shortBalance || 0).toLocaleString()} 張（${sSign}${(u.shortDelta || 0).toLocaleString()}）。`;
+              }
+            }
+          }
+          changed = true;
+        };
+
+        Object.values(BUILTIN_STOCKS).forEach(applyUpdate);
+        if (Array.isArray(state.watchlist)) state.watchlist.forEach(applyUpdate);
+        if (changed) renderAll();
+      } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      hydrateLiveDataJson();
+    });
+  </script>
+</body>
+</html>
