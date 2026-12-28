@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026/12/28 18:23 同步",
+  "updatedAt": "2026/12/28 22:25 同步",
   "closeDate": "12/28",
   "instDate": "12/28",
-  "marginDate": "12/24",
+  "marginDate": "12/28",
   "source": "TWSE / TPEx 官方盤後資料（GitHub Actions 自動更新）",
   "watchlist": [
     {
@@ -73,12 +73,12 @@
       "dividendYield": 3.01,
       "instDate": "12/28",
       "foreignShares": 14,
-      "trustShares": -373,
+      "trustShares": -173,
       "dealerShares": 19,
-      "marginDate": "12/24",
-      "marginBalance": 2845,
-      "marginUsagePct": 2.21,
-      "shortBalance": 156,
+      "marginDate": "12/28",
+      "marginBalance": 3216,
+      "marginUsagePct": 2.5,
+      "shortBalance": 189,
       "ma20": 730.0,
       "ma60": 742.8,
       "bias60Pct": 19.82,
@@ -448,10 +448,12 @@
         {
           "date": "12/28",
           "foreign": 14,
-          "trust": -373,
+          "trust": -173,
           "dealer": 19
         }
-      ]
+      ],
+      "marginDelta": 371,
+      "shortDelta": 33
     },
     "2330": {
       "name": "台積電",
@@ -466,10 +468,10 @@
       "foreignShares": -806,
       "trustShares": 919,
       "dealerShares": 75,
-      "marginDate": "12/24",
-      "marginBalance": 27570,
-      "marginUsagePct": 0.43,
-      "shortBalance": 19,
+      "marginDate": "12/28",
+      "marginBalance": 27085,
+      "marginUsagePct": 0.42,
+      "shortBalance": 28,
       "ma20": 2144.2,
       "ma60": 2275.8,
       "bias60Pct": -6.85,
@@ -842,7 +844,9 @@
           "trust": 919,
           "dealer": 75
         }
-      ]
+      ],
+      "marginDelta": -485,
+      "shortDelta": 9
     },
     "2454": {
       "name": "聯發科",
@@ -857,10 +861,10 @@
       "foreignShares": -41,
       "trustShares": -61,
       "dealerShares": 29,
-      "marginDate": "12/24",
-      "marginBalance": 10660,
-      "marginUsagePct": 2.66,
-      "shortBalance": 29,
+      "marginDate": "12/28",
+      "marginBalance": 10553,
+      "marginUsagePct": 2.63,
+      "shortBalance": 18,
       "ma20": 3696.2,
       "ma60": 3970.3,
       "bias60Pct": -12.48,
@@ -1233,7 +1237,9 @@
           "trust": -61,
           "dealer": 29
         }
-      ]
+      ],
+      "marginDelta": -107,
+      "shortDelta": -11
     },
     "2308": {
       "name": "台達電",
@@ -1248,10 +1254,10 @@
       "foreignShares": -899,
       "trustShares": -95,
       "dealerShares": 21,
-      "marginDate": "12/24",
-      "marginBalance": 8686,
+      "marginDate": "12/28",
+      "marginBalance": 8706,
       "marginUsagePct": 1.34,
-      "shortBalance": 138,
+      "shortBalance": 154,
       "ma20": 1062.0,
       "ma60": 1311.8,
       "bias60Pct": -20.34,
@@ -1624,7 +1630,9 @@
           "trust": -95,
           "dealer": 21
         }
-      ]
+      ],
+      "marginDelta": 20,
+      "shortDelta": 16
     },
     "6669": {
       "name": "緯穎",
@@ -1639,10 +1647,10 @@
       "foreignShares": -453,
       "trustShares": 447,
       "dealerShares": -251,
-      "marginDate": "12/24",
-      "marginBalance": 3289,
-      "marginUsagePct": 2.25,
-      "shortBalance": 276,
+      "marginDate": "12/28",
+      "marginBalance": 3267,
+      "marginUsagePct": 2.23,
+      "shortBalance": 189,
       "ma20": 1549.5,
       "ma60": 1719.6,
       "bias60Pct": -7.83,
@@ -2015,7 +2023,9 @@
           "trust": 447,
           "dealer": -251
         }
-      ]
+      ],
+      "marginDelta": -22,
+      "shortDelta": -87
     },
     "7769": {
       "name": "鴻勁",
@@ -2030,9 +2040,9 @@
       "foreignShares": 188,
       "trustShares": -161,
       "dealerShares": 0,
-      "marginDate": "12/24",
-      "marginBalance": 684,
-      "marginUsagePct": 1.52,
+      "marginDate": "12/28",
+      "marginBalance": 660,
+      "marginUsagePct": 1.47,
       "shortBalance": 4,
       "ma20": 2929.5,
       "ma60": 4065.1,
@@ -2406,7 +2416,9 @@
           "trust": -161,
           "dealer": 0
         }
-      ]
+      ],
+      "marginDelta": -24,
+      "shortDelta": 0
     },
     "1519": {
       "name": "華城",
@@ -2421,10 +2433,10 @@
       "foreignShares": 35,
       "trustShares": -2,
       "dealerShares": 4,
-      "marginDate": "12/24",
-      "marginBalance": 2335,
+      "marginDate": "12/28",
+      "marginBalance": 2336,
       "marginUsagePct": 2.69,
-      "shortBalance": 89,
+      "shortBalance": 91,
       "ma20": 547.4,
       "ma60": 560.2,
       "bias60Pct": 8.89,
@@ -2797,7 +2809,9 @@
           "trust": -2,
           "dealer": 4
         }
-      ]
+      ],
+      "marginDelta": 1,
+      "shortDelta": 2
     },
     "3017": {
       "name": "奇鋐",
@@ -2812,10 +2826,10 @@
       "foreignShares": 121,
       "trustShares": 76,
       "dealerShares": -39,
-      "marginDate": "12/24",
-      "marginBalance": 2875,
-      "marginUsagePct": 2.91,
-      "shortBalance": 34,
+      "marginDate": "12/28",
+      "marginBalance": 2787,
+      "marginUsagePct": 2.82,
+      "shortBalance": 53,
       "ma20": 2544.5,
       "ma60": 2850.7,
       "bias60Pct": -14.58,
@@ -3188,7 +3202,9 @@
           "trust": 76,
           "dealer": -39
         }
-      ]
+      ],
+      "marginDelta": -88,
+      "shortDelta": 19
     },
     "4749": {
       "name": "新應材",
@@ -3970,7 +3986,13 @@
         }
       ],
       "name": "采鈺",
-      "market": "TPEX"
+      "market": "TPEX",
+      "marginBalance": 3154,
+      "marginDelta": 21,
+      "marginUsagePct": 3.96,
+      "shortBalance": 6,
+      "shortDelta": -4,
+      "marginDate": "12/28"
     }
   }
 }
