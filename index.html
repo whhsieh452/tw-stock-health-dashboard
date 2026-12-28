@@ -1049,35 +1049,7 @@
       coreProfitNote: '9成6來自本業・毛利率56.9%'
     },
     isTemplate: false
-  }
-};
-
-    const STORAGE_KEY = 'tw_stock_watchlist_v4_10stocks';
-    const SIGNAL_STYLES = {
-      green: {
-        dot: 'bg-emerald-500',
-        badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-        banner: 'bg-emerald-50 border-emerald-300 text-emerald-950',
-        stroke: '#10B981',
-        emoji: '🟢',
-        label: '體質優良・可留意'
-      },
-      yellow: {
-        dot: 'bg-amber-500',
-        badge: 'bg-amber-50 text-amber-900 border-amber-200',
-        banner: 'bg-amber-50 border-amber-300 text-amber-950',
-        stroke: '#F59E0B',
-        emoji: '🟡',
-        label: '合理觀望・不追高'
-      },
-      red: {
-        dot: 'bg-rose-500',
-        badge: 'bg-rose-50 text-rose-800 border-rose-200',
-        banner: 'bg-rose-50 border-rose-300 text-rose-950',
-        stroke: '#EF4444',
-        emoji: '🔴',
-        label: '估值偏貴・慎防追高'
-      },
+  },
   '1519': {
     code: '1519',
     name: '華城',
@@ -1506,6 +1478,34 @@
       epsRevision90D: '+4.5%', epsRevTrend: 'up', coreProfitPct: 91
     }
   }
+};
+
+    const STORAGE_KEY = 'tw_stock_watchlist_v4_10stocks';
+    const SIGNAL_STYLES = {
+      green: {
+        dot: 'bg-emerald-500',
+        badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        banner: 'bg-emerald-50 border-emerald-300 text-emerald-950',
+        stroke: '#10B981',
+        emoji: '🟢',
+        label: '體質優良・可留意'
+      },
+      yellow: {
+        dot: 'bg-amber-500',
+        badge: 'bg-amber-50 text-amber-900 border-amber-200',
+        banner: 'bg-amber-50 border-amber-300 text-amber-950',
+        stroke: '#F59E0B',
+        emoji: '🟡',
+        label: '合理觀望・不追高'
+      },
+      red: {
+        dot: 'bg-rose-500',
+        badge: 'bg-rose-50 text-rose-800 border-rose-200',
+        banner: 'bg-rose-50 border-rose-300 text-rose-950',
+        stroke: '#EF4444',
+        emoji: '🔴',
+        label: '估值偏貴・慎防追高'
+      }
     };
 
     // 預留標準非同步 API 串接接口（方便後續對接 FinMind API / 證交所 OpenAPI）
