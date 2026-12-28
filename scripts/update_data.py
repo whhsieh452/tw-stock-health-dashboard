@@ -6,7 +6,9 @@
 import json, os, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 
-TARGET_CODES = ["2379", "2330", "2454", "2308", "6669", "7769"]
+TWSE_CODES = ["2379", "2330", "2454", "2308", "6669", "7769", "1519", "3017"]
+TPEX_CODES = ["4749", "8299"]
+TARGET_CODES = TWSE_CODES + TPEX_CODES
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(ROOT_DIR, "data.json")
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; TWStockDashboardBot/1.0)"}
@@ -83,8 +85,14 @@ def main():
         pts = []
         for ym in months:
             try:
-                res = fetch_json(f"https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date={ym}&stockNo={code}")
-                for row in res.get("data", []):
+                if code in TPEX_CODES:
+                    ym_tp = f"{ym[:4]}/{ym[4:6]}/01"
+                    res = fetch_json(f"https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code={code}&date={ym_tp}&response=json")
+                    rows_sd = res.get("tables", [{}])[0].get("data", [])
+                else:
+                    res = fetch_json(f"https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?response=json&date={ym}&stockNo={code}")
+                    rows_sd = res.get("data", [])
+                for row in rows_sd:
                     p = to_float(row[6])
                     if p and p > 0:
                         pts.append({"date": row[0][4:], "close": int(p) if p.is_integer() else round(p, 2)})
