@@ -2,6 +2,11 @@ name: Update TW Stock Dashboard
 on:
   schedule:
     - cron: "0 14 * * 1-5"
+  push:
+    branches:
+      - main
+    paths:
+      - "watchlist.json"
   workflow_dispatch:
 permissions:
   contents: write
