@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026/12/30 05:01 同步",
-  "closeDate": "12/28",
-  "instDate": "12/28",
+  "updatedAt": "2026/12/30 18:38 同步",
+  "closeDate": "12/30",
+  "instDate": "12/30",
   "marginDate": "12/28",
   "source": "TWSE / TPEx 官方盤後資料（GitHub Actions 自動更新）",
   "watchlist": [
@@ -58,43 +58,31 @@
     {
       "code": "6789",
       "name": "采鈺",
-      "market": "TPEX"
+      "market": "TWSE"
     }
   ],
   "stocks": {
     "2379": {
       "name": "瑞昱",
       "market": "TWSE",
-      "price": 890,
-      "change": 60,
-      "changePct": 7.23,
+      "price": 917,
+      "change": 7,
+      "changePct": 0.77,
       "pe": 28.69,
       "pb": 7.82,
       "dividendYield": 3.01,
-      "instDate": "12/28",
-      "foreignShares": 14,
-      "trustShares": -173,
-      "dealerShares": 19,
+      "instDate": "12/30",
+      "foreignShares": 823,
+      "trustShares": -888,
+      "dealerShares": 28,
       "marginDate": "12/28",
       "marginBalance": 3216,
       "marginUsagePct": 2.5,
       "shortBalance": 189,
-      "ma20": 730.0,
-      "ma60": 742.8,
-      "bias60Pct": 19.82,
+      "ma20": 748.1,
+      "ma60": 747.9,
+      "bias60Pct": 22.61,
       "history60D": [
-        {
-          "date": "09/30",
-          "close": 760,
-          "ma20": 726.9,
-          "ma60": null
-        },
-        {
-          "date": "10/01",
-          "close": 762,
-          "ma20": 727.8,
-          "ma60": null
-        },
         {
           "date": "10/02",
           "close": 754,
@@ -442,6 +430,18 @@
           "close": 890,
           "ma20": 730.0,
           "ma60": 742.8
+        },
+        {
+          "date": "12/29",
+          "close": 910,
+          "ma20": 738.8,
+          "ma60": 745.3
+        },
+        {
+          "date": "12/30",
+          "close": 917,
+          "ma20": 748.1,
+          "ma60": 747.9
         }
       ],
       "dailyFlow": [
@@ -450,6 +450,12 @@
           "foreign": 14,
           "trust": -173,
           "dealer": 19
+        },
+        {
+          "date": "12/30",
+          "foreign": 823,
+          "trust": -888,
+          "dealer": 28
         }
       ],
       "marginDelta": 371,
@@ -458,36 +464,24 @@
     "2330": {
       "name": "台積電",
       "market": "TWSE",
-      "price": 2120,
-      "change": 0,
-      "changePct": 0.0,
+      "price": 2175,
+      "change": 35,
+      "changePct": 1.64,
       "pe": 21.58,
       "pb": 7.86,
       "dividendYield": 1.04,
-      "instDate": "12/28",
-      "foreignShares": -806,
-      "trustShares": 919,
-      "dealerShares": 75,
+      "instDate": "12/30",
+      "foreignShares": 127,
+      "trustShares": 276,
+      "dealerShares": 1219,
       "marginDate": "12/28",
       "marginBalance": 27085,
       "marginUsagePct": 0.42,
       "shortBalance": 28,
-      "ma20": 2144.2,
-      "ma60": 2275.8,
-      "bias60Pct": -6.85,
+      "ma20": 2132.0,
+      "ma60": 2264.6,
+      "bias60Pct": -3.96,
       "history60D": [
-        {
-          "date": "09/30",
-          "close": 2480,
-          "ma20": 2439.0,
-          "ma60": null
-        },
-        {
-          "date": "10/01",
-          "close": 2510,
-          "ma20": 2442.5,
-          "ma60": null
-        },
         {
           "date": "10/02",
           "close": 2500,
@@ -835,6 +829,18 @@
           "close": 2120,
           "ma20": 2144.2,
           "ma60": 2275.8
+        },
+        {
+          "date": "12/29",
+          "close": 2140,
+          "ma20": 2137.2,
+          "ma60": 2270.2
+        },
+        {
+          "date": "12/30",
+          "close": 2175,
+          "ma20": 2132.0,
+          "ma60": 2264.6
         }
       ],
       "dailyFlow": [
@@ -843,6 +849,12 @@
           "foreign": -806,
           "trust": 919,
           "dealer": 75
+        },
+        {
+          "date": "12/30",
+          "foreign": 127,
+          "trust": 276,
+          "dealer": 1219
         }
       ],
       "marginDelta": -485,
@@ -851,36 +863,24 @@
     "2454": {
       "name": "聯發科",
       "market": "TWSE",
-      "price": 3475,
-      "change": -40,
-      "changePct": -1.14,
+      "price": 3720,
+      "change": 45,
+      "changePct": 1.22,
       "pe": 56.54,
       "pb": 12.06,
       "dividendYield": 1.52,
-      "instDate": "12/28",
-      "foreignShares": -41,
-      "trustShares": -61,
-      "dealerShares": 29,
+      "instDate": "12/30",
+      "foreignShares": 30,
+      "trustShares": 128,
+      "dealerShares": 98,
       "marginDate": "12/28",
       "marginBalance": 10553,
       "marginUsagePct": 2.63,
       "shortBalance": 18,
-      "ma20": 3696.2,
-      "ma60": 3970.3,
-      "bias60Pct": -12.48,
+      "ma20": 3658.2,
+      "ma60": 3928.6,
+      "bias60Pct": -5.31,
       "history60D": [
-        {
-          "date": "09/30",
-          "close": 4920,
-          "ma20": 4698.2,
-          "ma60": null
-        },
-        {
-          "date": "10/01",
-          "close": 4980,
-          "ma20": 4731.5,
-          "ma60": null
-        },
         {
           "date": "10/02",
           "close": 4950,
@@ -1228,6 +1228,18 @@
           "close": 3475,
           "ma20": 3696.2,
           "ma60": 3970.3
+        },
+        {
+          "date": "12/29",
+          "close": 3675,
+          "ma20": 3680.2,
+          "ma60": 3949.6
+        },
+        {
+          "date": "12/30",
+          "close": 3720,
+          "ma20": 3658.2,
+          "ma60": 3928.6
         }
       ],
       "dailyFlow": [
@@ -1236,6 +1248,12 @@
           "foreign": -41,
           "trust": -61,
           "dealer": 29
+        },
+        {
+          "date": "12/30",
+          "foreign": 30,
+          "trust": 128,
+          "dealer": 98
         }
       ],
       "marginDelta": -107,
@@ -1244,36 +1262,24 @@
     "2308": {
       "name": "台達電",
       "market": "TWSE",
-      "price": 1045,
-      "change": 10,
-      "changePct": 0.97,
+      "price": 1090,
+      "change": -10,
+      "changePct": -0.91,
       "pe": 31.08,
       "pb": 8.45,
       "dividendYield": 1.12,
-      "instDate": "12/28",
-      "foreignShares": -899,
-      "trustShares": -95,
-      "dealerShares": 21,
+      "instDate": "12/30",
+      "foreignShares": -780,
+      "trustShares": 105,
+      "dealerShares": 100,
       "marginDate": "12/28",
       "marginBalance": 8706,
       "marginUsagePct": 1.34,
       "shortBalance": 154,
-      "ma20": 1062.0,
-      "ma60": 1311.8,
-      "bias60Pct": -20.34,
+      "ma20": 1055.0,
+      "ma60": 1285.1,
+      "bias60Pct": -15.18,
       "history60D": [
-        {
-          "date": "09/30",
-          "close": 1890,
-          "ma20": 1782.8,
-          "ma60": null
-        },
-        {
-          "date": "10/01",
-          "close": 1905,
-          "ma20": 1784.8,
-          "ma60": null
-        },
         {
           "date": "10/02",
           "close": 1885,
@@ -1621,6 +1627,18 @@
           "close": 1045,
           "ma20": 1062.0,
           "ma60": 1311.8
+        },
+        {
+          "date": "12/29",
+          "close": 1100,
+          "ma20": 1058.8,
+          "ma60": 1298.7
+        },
+        {
+          "date": "12/30",
+          "close": 1090,
+          "ma20": 1055.0,
+          "ma60": 1285.1
         }
       ],
       "dailyFlow": [
@@ -1629,6 +1647,12 @@
           "foreign": -899,
           "trust": -95,
           "dealer": 21
+        },
+        {
+          "date": "12/30",
+          "foreign": -780,
+          "trust": 105,
+          "dealer": 100
         }
       ],
       "marginDelta": 20,
@@ -1637,36 +1661,24 @@
     "6669": {
       "name": "緯穎",
       "market": "TWSE",
-      "price": 1585,
-      "change": -90,
-      "changePct": -5.37,
+      "price": 1650,
+      "change": 10,
+      "changePct": 0.61,
       "pe": 14.78,
       "pb": 5.21,
       "dividendYield": 2.89,
-      "instDate": "12/28",
-      "foreignShares": -453,
-      "trustShares": 447,
-      "dealerShares": -251,
+      "instDate": "12/30",
+      "foreignShares": -173,
+      "trustShares": 542,
+      "dealerShares": -58,
       "marginDate": "12/28",
       "marginBalance": 3267,
       "marginUsagePct": 2.23,
       "shortBalance": 189,
-      "ma20": 1549.5,
-      "ma60": 1719.6,
-      "bias60Pct": -7.83,
+      "ma20": 1544.2,
+      "ma60": 1704.4,
+      "bias60Pct": -3.19,
       "history60D": [
-        {
-          "date": "09/30",
-          "close": 2090,
-          "ma20": 2548.0,
-          "ma60": null
-        },
-        {
-          "date": "10/01",
-          "close": 2110,
-          "ma20": 2263.5,
-          "ma60": null
-        },
         {
           "date": "10/02",
           "close": 2085,
@@ -2014,6 +2026,18 @@
           "close": 1585,
           "ma20": 1549.5,
           "ma60": 1719.6
+        },
+        {
+          "date": "12/29",
+          "close": 1640,
+          "ma20": 1544.8,
+          "ma60": 1712.1
+        },
+        {
+          "date": "12/30",
+          "close": 1650,
+          "ma20": 1544.2,
+          "ma60": 1704.4
         }
       ],
       "dailyFlow": [
@@ -2022,6 +2046,12 @@
           "foreign": -453,
           "trust": 447,
           "dealer": -251
+        },
+        {
+          "date": "12/30",
+          "foreign": -173,
+          "trust": 542,
+          "dealer": -58
         }
       ],
       "marginDelta": -22,
@@ -2030,36 +2060,24 @@
     "7769": {
       "name": "鴻勁",
       "market": "TWSE",
-      "price": 2405,
-      "change": -45,
-      "changePct": -1.84,
+      "price": 2490,
+      "change": -65,
+      "changePct": -2.54,
       "pe": 21.47,
       "pb": 6.97,
       "dividendYield": 2.65,
-      "instDate": "12/28",
-      "foreignShares": 188,
-      "trustShares": -161,
-      "dealerShares": 0,
+      "instDate": "12/30",
+      "foreignShares": -76,
+      "trustShares": -2,
+      "dealerShares": 7,
       "marginDate": "12/28",
       "marginBalance": 660,
       "marginUsagePct": 1.47,
       "shortBalance": 4,
-      "ma20": 2929.5,
-      "ma60": 4065.1,
-      "bias60Pct": -40.84,
+      "ma20": 2835.0,
+      "ma60": 3965.9,
+      "bias60Pct": -37.21,
       "history60D": [
-        {
-          "date": "09/30",
-          "close": 5505,
-          "ma20": 6130.0,
-          "ma60": null
-        },
-        {
-          "date": "10/01",
-          "close": 5490,
-          "ma20": 6111.0,
-          "ma60": null
-        },
         {
           "date": "10/02",
           "close": 5580,
@@ -2407,6 +2425,18 @@
           "close": 2405,
           "ma20": 2929.5,
           "ma60": 4065.1
+        },
+        {
+          "date": "12/29",
+          "close": 2555,
+          "ma20": 2889.2,
+          "ma60": 4015.9
+        },
+        {
+          "date": "12/30",
+          "close": 2490,
+          "ma20": 2835.0,
+          "ma60": 3965.9
         }
       ],
       "dailyFlow": [
@@ -2415,6 +2445,12 @@
           "foreign": 188,
           "trust": -161,
           "dealer": 0
+        },
+        {
+          "date": "12/30",
+          "foreign": -76,
+          "trust": -2,
+          "dealer": 7
         }
       ],
       "marginDelta": -24,
@@ -2423,36 +2459,24 @@
     "1519": {
       "name": "華城",
       "market": "TWSE",
-      "price": 610,
-      "change": -1,
-      "changePct": -0.16,
+      "price": 650,
+      "change": -21,
+      "changePct": -3.13,
       "pe": 39.91,
       "pb": 20.07,
       "dividendYield": 1.96,
-      "instDate": "12/28",
-      "foreignShares": 35,
-      "trustShares": -2,
-      "dealerShares": 4,
+      "instDate": "12/30",
+      "foreignShares": -221,
+      "trustShares": 20,
+      "dealerShares": -165,
       "marginDate": "12/28",
       "marginBalance": 2336,
       "marginUsagePct": 2.69,
       "shortBalance": 91,
-      "ma20": 547.4,
-      "ma60": 560.2,
-      "bias60Pct": 8.89,
+      "ma20": 559.0,
+      "ma60": 559.2,
+      "bias60Pct": 16.24,
       "history60D": [
-        {
-          "date": "09/30",
-          "close": 693,
-          "ma20": 717.0,
-          "ma60": null
-        },
-        {
-          "date": "10/01",
-          "close": 688,
-          "ma20": 713.3,
-          "ma60": null
-        },
         {
           "date": "10/02",
           "close": 692,
@@ -2800,6 +2824,18 @@
           "close": 610,
           "ma20": 547.4,
           "ma60": 560.2
+        },
+        {
+          "date": "12/29",
+          "close": 671,
+          "ma20": 554.4,
+          "ma60": 559.8
+        },
+        {
+          "date": "12/30",
+          "close": 650,
+          "ma20": 559.0,
+          "ma60": 559.2
         }
       ],
       "dailyFlow": [
@@ -2808,6 +2844,12 @@
           "foreign": 35,
           "trust": -2,
           "dealer": 4
+        },
+        {
+          "date": "12/30",
+          "foreign": -221,
+          "trust": 20,
+          "dealer": -165
         }
       ],
       "marginDelta": 1,
@@ -2816,36 +2858,24 @@
     "3017": {
       "name": "奇鋐",
       "market": "TWSE",
-      "price": 2435,
-      "change": 110,
-      "changePct": 4.73,
+      "price": 2440,
+      "change": -70,
+      "changePct": -2.79,
       "pe": 25.7,
       "pb": 13.63,
       "dividendYield": 0.9,
-      "instDate": "12/28",
-      "foreignShares": 121,
-      "trustShares": 76,
-      "dealerShares": -39,
+      "instDate": "12/30",
+      "foreignShares": 92,
+      "trustShares": -115,
+      "dealerShares": 22,
       "marginDate": "12/28",
       "marginBalance": 2787,
       "marginUsagePct": 2.82,
       "shortBalance": 53,
-      "ma20": 2544.5,
-      "ma60": 2850.7,
-      "bias60Pct": -14.58,
+      "ma20": 2496.0,
+      "ma60": 2817.4,
+      "bias60Pct": -13.4,
       "history60D": [
-        {
-          "date": "09/30",
-          "close": 3435,
-          "ma20": 3369.2,
-          "ma60": null
-        },
-        {
-          "date": "10/01",
-          "close": 3510,
-          "ma20": 3374.2,
-          "ma60": null
-        },
         {
           "date": "10/02",
           "close": 3440,
@@ -3193,6 +3223,18 @@
           "close": 2435,
           "ma20": 2544.5,
           "ma60": 2850.7
+        },
+        {
+          "date": "12/29",
+          "close": 2510,
+          "ma20": 2519.0,
+          "ma60": 2835.2
+        },
+        {
+          "date": "12/30",
+          "close": 2440,
+          "ma20": 2496.0,
+          "ma60": 2817.4
         }
       ],
       "dailyFlow": [
@@ -3201,6 +3243,12 @@
           "foreign": 121,
           "trust": 76,
           "dealer": -39
+        },
+        {
+          "date": "12/30",
+          "foreign": 92,
+          "trust": -115,
+          "dealer": 22
         }
       ],
       "marginDelta": -88,
@@ -3209,9 +3257,9 @@
     "4749": {
       "name": "新應材",
       "market": "TPEX",
-      "price": 618,
-      "change": -18,
-      "changePct": -2.83,
+      "price": 595,
+      "change": -3,
+      "changePct": -0.5,
       "pe": 40.66,
       "pb": 4.85,
       "dividendYield": 1.26,
@@ -3223,22 +3271,10 @@
       "marginBalance": 2567,
       "marginUsagePct": 10.84,
       "shortBalance": 5,
-      "ma20": 625.0,
-      "ma60": 668.7,
-      "bias60Pct": -7.58,
+      "ma20": 617.0,
+      "ma60": 663.2,
+      "bias60Pct": -10.28,
       "history60D": [
-        {
-          "date": "09/30",
-          "close": 766,
-          "ma20": 749.7,
-          "ma60": null
-        },
-        {
-          "date": "10/01",
-          "close": 757,
-          "ma20": 747.6,
-          "ma60": null
-        },
         {
           "date": "10/02",
           "close": 785,
@@ -3586,15 +3622,27 @@
           "close": 618,
           "ma20": 625.0,
           "ma60": 668.7
+        },
+        {
+          "date": "12/29",
+          "close": 598,
+          "ma20": 622.6,
+          "ma60": 665.9
+        },
+        {
+          "date": "12/30",
+          "close": 595,
+          "ma20": 617.0,
+          "ma60": 663.2
         }
       ]
     },
     "8299": {
       "name": "群聯",
       "market": "TPEX",
-      "price": 1650,
-      "change": 40,
-      "changePct": 2.48,
+      "price": 1805,
+      "change": 20,
+      "changePct": 1.12,
       "pe": 4.65,
       "pb": 3.0,
       "dividendYield": 1.44,
@@ -3606,22 +3654,10 @@
       "marginBalance": 7025,
       "marginUsagePct": 12.69,
       "shortBalance": 319,
-      "ma20": 1634.0,
-      "ma60": 1737.2,
-      "bias60Pct": -5.02,
+      "ma20": 1635.2,
+      "ma60": 1726.0,
+      "bias60Pct": 4.58,
       "history60D": [
-        {
-          "date": "09/30",
-          "close": 2150,
-          "ma20": 2070.8,
-          "ma60": null
-        },
-        {
-          "date": "10/01",
-          "close": 2110,
-          "ma20": 2070.0,
-          "ma60": null
-        },
         {
           "date": "10/02",
           "close": 2095,
@@ -3969,30 +4005,416 @@
           "close": 1650,
           "ma20": 1634.0,
           "ma60": 1737.2
+        },
+        {
+          "date": "12/29",
+          "close": 1785,
+          "ma20": 1636.5,
+          "ma60": 1731.1
+        },
+        {
+          "date": "12/30",
+          "close": 1805,
+          "ma20": 1635.2,
+          "ma60": 1726.0
         }
       ]
     },
     "6789": {
-      "foreignShares": -8,
-      "trustShares": 0,
-      "dealerShares": 3,
-      "instDate": "12/28",
+      "foreignShares": 26,
+      "trustShares": 1,
+      "dealerShares": 13,
+      "instDate": "12/30",
       "dailyFlow": [
         {
           "date": "12/28",
           "foreign": -8,
           "trust": 0,
           "dealer": 3
+        },
+        {
+          "date": "12/30",
+          "foreign": 26,
+          "trust": 1,
+          "dealer": 13
         }
       ],
       "name": "采鈺",
-      "market": "TPEX",
+      "market": "TWSE",
       "marginBalance": 3154,
       "marginDelta": 21,
       "marginUsagePct": 3.96,
       "shortBalance": 6,
       "shortDelta": -4,
-      "marginDate": "12/28"
+      "marginDate": "12/28",
+      "history60D": [
+        {
+          "date": "10/02",
+          "close": 490.5,
+          "ma20": 462.9,
+          "ma60": null
+        },
+        {
+          "date": "10/05",
+          "close": 488,
+          "ma20": 464.1,
+          "ma60": null
+        },
+        {
+          "date": "10/06",
+          "close": 484,
+          "ma20": 464.9,
+          "ma60": null
+        },
+        {
+          "date": "10/07",
+          "close": 485.5,
+          "ma20": 465.6,
+          "ma60": null
+        },
+        {
+          "date": "10/08",
+          "close": 481,
+          "ma20": 466.5,
+          "ma60": null
+        },
+        {
+          "date": "10/12",
+          "close": 470.5,
+          "ma20": 466.2,
+          "ma60": null
+        },
+        {
+          "date": "10/13",
+          "close": 453.5,
+          "ma20": 465.4,
+          "ma60": null
+        },
+        {
+          "date": "10/14",
+          "close": 460,
+          "ma20": 466.1,
+          "ma60": null
+        },
+        {
+          "date": "10/15",
+          "close": 440,
+          "ma20": 466.4,
+          "ma60": null
+        },
+        {
+          "date": "10/16",
+          "close": 438,
+          "ma20": 467.0,
+          "ma60": null
+        },
+        {
+          "date": "10/19",
+          "close": 435,
+          "ma20": 467.1,
+          "ma60": null
+        },
+        {
+          "date": "10/20",
+          "close": 428,
+          "ma20": 466.8,
+          "ma60": null
+        },
+        {
+          "date": "10/21",
+          "close": 469,
+          "ma20": 467.2,
+          "ma60": null
+        },
+        {
+          "date": "10/22",
+          "close": 438,
+          "ma20": 466.2,
+          "ma60": null
+        },
+        {
+          "date": "10/27",
+          "close": 433.5,
+          "ma20": 464.5,
+          "ma60": null
+        },
+        {
+          "date": "10/28",
+          "close": 447,
+          "ma20": 463.4,
+          "ma60": null
+        },
+        {
+          "date": "10/29",
+          "close": 438.5,
+          "ma20": 462.1,
+          "ma60": null
+        },
+        {
+          "date": "10/30",
+          "close": 411,
+          "ma20": 458.7,
+          "ma60": null
+        },
+        {
+          "date": "11/02",
+          "close": 414.5,
+          "ma20": 454.7,
+          "ma60": null
+        },
+        {
+          "date": "11/03",
+          "close": 390,
+          "ma20": 449.8,
+          "ma60": null
+        },
+        {
+          "date": "11/04",
+          "close": 390,
+          "ma20": 444.8,
+          "ma60": null
+        },
+        {
+          "date": "11/05",
+          "close": 360,
+          "ma20": 438.4,
+          "ma60": null
+        },
+        {
+          "date": "11/06",
+          "close": 328.5,
+          "ma20": 430.6,
+          "ma60": null
+        },
+        {
+          "date": "11/09",
+          "close": 358.5,
+          "ma20": 424.2,
+          "ma60": null
+        },
+        {
+          "date": "11/10",
+          "close": 378,
+          "ma20": 419.1,
+          "ma60": null
+        },
+        {
+          "date": "11/11",
+          "close": 394.5,
+          "ma20": 415.3,
+          "ma60": null
+        },
+        {
+          "date": "11/12",
+          "close": 381,
+          "ma20": 411.6,
+          "ma60": null
+        },
+        {
+          "date": "11/13",
+          "close": 400.5,
+          "ma20": 408.7,
+          "ma60": null
+        },
+        {
+          "date": "11/16",
+          "close": 362.5,
+          "ma20": 404.8,
+          "ma60": null
+        },
+        {
+          "date": "11/17",
+          "close": 346,
+          "ma20": 400.2,
+          "ma60": null
+        },
+        {
+          "date": "11/18",
+          "close": 350.5,
+          "ma20": 396.0,
+          "ma60": null
+        },
+        {
+          "date": "11/19",
+          "close": 322,
+          "ma20": 390.7,
+          "ma60": null
+        },
+        {
+          "date": "11/20",
+          "close": 290,
+          "ma20": 381.7,
+          "ma60": null
+        },
+        {
+          "date": "11/23",
+          "close": 304.5,
+          "ma20": 375.1,
+          "ma60": null
+        },
+        {
+          "date": "11/24",
+          "close": 334.5,
+          "ma20": 370.1,
+          "ma60": null
+        },
+        {
+          "date": "11/25",
+          "close": 310,
+          "ma20": 363.2,
+          "ma60": null
+        },
+        {
+          "date": "11/26",
+          "close": 331,
+          "ma20": 357.9,
+          "ma60": null
+        },
+        {
+          "date": "11/27",
+          "close": 323.5,
+          "ma20": 353.5,
+          "ma60": null
+        },
+        {
+          "date": "11/30",
+          "close": 341,
+          "ma20": 349.8,
+          "ma60": 422.4
+        },
+        {
+          "date": "12/01",
+          "close": 357,
+          "ma20": 348.2,
+          "ma60": 420.2
+        },
+        {
+          "date": "12/02",
+          "close": 346,
+          "ma20": 346.0,
+          "ma60": 417.9
+        },
+        {
+          "date": "12/03",
+          "close": 367,
+          "ma20": 346.3,
+          "ma60": 416.2
+        },
+        {
+          "date": "12/04",
+          "close": 350,
+          "ma20": 347.4,
+          "ma60": 414.3
+        },
+        {
+          "date": "12/07",
+          "close": 322.5,
+          "ma20": 345.6,
+          "ma60": 411.8
+        },
+        {
+          "date": "12/08",
+          "close": 328.5,
+          "ma20": 343.1,
+          "ma60": 409.6
+        },
+        {
+          "date": "12/09",
+          "close": 326,
+          "ma20": 339.7,
+          "ma60": 407.1
+        },
+        {
+          "date": "12/10",
+          "close": 328.5,
+          "ma20": 337.1,
+          "ma60": 404.7
+        },
+        {
+          "date": "12/11",
+          "close": 296,
+          "ma20": 331.9,
+          "ma60": 402.2
+        },
+        {
+          "date": "12/14",
+          "close": 287,
+          "ma20": 328.1,
+          "ma60": 399.7
+        },
+        {
+          "date": "12/15",
+          "close": 279.5,
+          "ma20": 324.8,
+          "ma60": 397.3
+        },
+        {
+          "date": "12/16",
+          "close": 297.5,
+          "ma20": 322.1,
+          "ma60": 395.0
+        },
+        {
+          "date": "12/17",
+          "close": 310,
+          "ma20": 321.5,
+          "ma60": 393.0
+        },
+        {
+          "date": "12/18",
+          "close": 301.5,
+          "ma20": 322.1,
+          "ma60": 390.4
+        },
+        {
+          "date": "12/21",
+          "close": 310,
+          "ma20": 322.4,
+          "ma60": 387.9
+        },
+        {
+          "date": "12/22",
+          "close": 308,
+          "ma20": 321.0,
+          "ma60": 385.2
+        },
+        {
+          "date": "12/23",
+          "close": 288,
+          "ma20": 319.9,
+          "ma60": 382.2
+        },
+        {
+          "date": "12/24",
+          "close": 291,
+          "ma20": 317.9,
+          "ma60": 379.3
+        },
+        {
+          "date": "12/28",
+          "close": 285.5,
+          "ma20": 316.0,
+          "ma60": 376.1
+        },
+        {
+          "date": "12/29",
+          "close": 300,
+          "ma20": 314.0,
+          "ma60": 372.8
+        },
+        {
+          "date": "12/30",
+          "close": 302,
+          "ma20": 311.2,
+          "ma60": 369.7
+        }
+      ],
+      "price": 302,
+      "change": 2,
+      "changePct": 0.67,
+      "ma20": 311.2,
+      "ma60": 369.7,
+      "bias60Pct": -18.31
     }
   }
 }
