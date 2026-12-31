@@ -1,0 +1,3382 @@
+{
+  "_comment": "個股基本面、營收、三率與分析文案設定檔。以後只要編輯此檔案並 Commit，線上網頁會自動讀取最新內容，無須再覆蓋 index.html！",
+  "stocks": {
+    "1519": {
+      "code": "1519",
+      "name": "華城",
+      "industry": "電機機械・重電變壓器龍頭",
+      "price": 650,
+      "change": -21,
+      "changePct": -3.13,
+      "dividendYield": 1.85,
+      "cashDividend": 11,
+      "pe": 42.46,
+      "medianPe5Y": 40.3,
+      "epsTTM": 15.3,
+      "grossMargin": 45,
+      "operatingMargin": 30,
+      "latestMonth": "2026/11",
+      "latestRevenue": 26.35,
+      "latestYoY": 33.36,
+      "score": 76,
+      "signal": "green",
+      "signalTitle": "高毛利重電龍頭站回月季線（合理區間偏上）",
+      "qa": {
+        "profitable": "賺錢效率極強！2026Q3 毛利率衝上 45.0%、營益率 30.0%，11 月營收 26.35 億元年增 +33.36%，受惠北美電網更新與 AI 資料中心變壓器需求。",
+        "valuation": "12/24 收盤 611 元，本益比 39.91 倍，貼近五年中位數 40.3 倍（合理價約 616 元），落在合理區間中間偏上。",
+        "strategy": "已站上月線（541.1）與季線（561.5），建議沿月季線支撐分批觀察，留意大型專案交貨認列造成單月營收起伏。"
+      },
+      "kpiTags": {
+        "price": {
+          "label": "殖利率約 1.96%，配息成長",
+          "signal": "yellow"
+        },
+        "revenue": {
+          "label": "11 月營收年增 +33.36%",
+          "signal": "green"
+        },
+        "margin": {
+          "label": "毛利率 45.0% 創高檔",
+          "signal": "green"
+        },
+        "pe": {
+          "label": "貼近五年中位數 40.3x",
+          "signal": "yellow"
+        }
+      },
+      "valuationBands": {
+        "cheapPe": 30,
+        "cheapPrice": 459,
+        "fairPe": 40.3,
+        "fairPrice": 616,
+        "expensivePe": 50,
+        "expensivePrice": 765
+      },
+      "monthlyRevenue": [
+        {
+          "month": "25/12",
+          "revenue": 21,
+          "yoy": 8.5
+        },
+        {
+          "month": "26/01",
+          "revenue": 16.5,
+          "yoy": -4.2
+        },
+        {
+          "month": "26/02",
+          "revenue": 14.8,
+          "yoy": 2.1
+        },
+        {
+          "month": "26/03",
+          "revenue": 18.2,
+          "yoy": -6.5
+        },
+        {
+          "month": "26/04",
+          "revenue": 17.6,
+          "yoy": -9.8
+        },
+        {
+          "month": "26/05",
+          "revenue": 14.8,
+          "yoy": -14.2
+        },
+        {
+          "month": "26/06",
+          "revenue": 17.3,
+          "yoy": -26
+        },
+        {
+          "month": "26/07",
+          "revenue": 20.5,
+          "yoy": -8
+        },
+        {
+          "month": "26/08",
+          "revenue": 19.16,
+          "yoy": 13
+        },
+        {
+          "month": "26/09",
+          "revenue": 20.29,
+          "yoy": 7
+        },
+        {
+          "month": "26/10",
+          "revenue": 18.89,
+          "yoy": -15
+        },
+        {
+          "month": "26/11",
+          "revenue": 26.35,
+          "yoy": 33.36
+        }
+      ],
+      "quarterlyMargins": [
+        {
+          "quarter": "24Q4",
+          "gross": 36.6,
+          "operating": 24.2,
+          "net": 21
+        },
+        {
+          "quarter": "25Q1",
+          "gross": 37.8,
+          "operating": 24.5,
+          "net": 21.2
+        },
+        {
+          "quarter": "25Q2",
+          "gross": 39.5,
+          "operating": 26.1,
+          "net": 22.4
+        },
+        {
+          "quarter": "25Q3",
+          "gross": 41.7,
+          "operating": 27.6,
+          "net": 23.8
+        },
+        {
+          "quarter": "25Q4",
+          "gross": 42.4,
+          "operating": 28,
+          "net": 24.2
+        },
+        {
+          "quarter": "26Q1",
+          "gross": 43.6,
+          "operating": 28.9,
+          "net": 24.9
+        },
+        {
+          "quarter": "26Q2",
+          "gross": 43.5,
+          "operating": 28.8,
+          "net": 24.8
+        },
+        {
+          "quarter": "26Q3",
+          "gross": 45,
+          "operating": 30,
+          "net": 26.4
+        }
+      ],
+      "marginComment": "高壓與外銷變壓器占比提升（變壓器占 82%），推升毛利率從 36% 一路站上 45.0%，獲利結構非常紮實。",
+      "pros": [
+        "北美電力基礎建設與 AI 資料中心長交期訂單支撐，變壓器營收占比達 82%。",
+        "毛利率 45.0%、營益率 30.0%，本業獲利占比超過 91%。",
+        "連續 21 年配發現金股利，12/24 已站上月線與季線。"
+      ],
+      "cons": [
+        "大型變壓器採交貨驗收認列，單月營收容易出現專案型波動。",
+        "股價淨值比 20.07 倍偏高，大盤震盪時回檔幅度較大。",
+        "2026 前 11 月累計營收年增僅 +1.0%，須觀察高成長延續性。"
+      ],
+      "chips": {
+        "updateDate": "2026/12/30 22:02 同步",
+        "signal": "green",
+        "signalText": "投信連買支撐・融資小減",
+        "foreignHoldPct": 16.58,
+        "foreign": {
+          "shares": -221,
+          "amountYi": -1.4,
+          "streak": "賣超(12/30)"
+        },
+        "trust": {
+          "shares": 27,
+          "amountYi": 0.2,
+          "streak": "買超(12/30)"
+        },
+        "dealer": {
+          "shares": -165,
+          "amountYi": -1.1,
+          "streak": "賣超(12/30)"
+        },
+        "total5DShares": 1271,
+        "margin": {
+          "balance": 2563,
+          "usagePct": 2.95,
+          "change20D": -48,
+          "shortBalance": 102,
+          "signal": "green",
+          "comment": "12/30 融資餘額 2,563 張（單日 +165 張），使用率 2.95%；融券 102 張（-8）。"
+        },
+        "dailyFlow": [
+          {
+            "date": "12/23",
+            "foreign": 158,
+            "trust": -1,
+            "dealer": -18
+          },
+          {
+            "date": "12/24",
+            "foreign": -108,
+            "trust": 303,
+            "dealer": 17
+          },
+          {
+            "date": "12/28",
+            "foreign": 35,
+            "trust": -2,
+            "dealer": 4
+          },
+          {
+            "date": "12/29",
+            "foreign": 222,
+            "trust": 755,
+            "dealer": 265
+          },
+          {
+            "date": "12/30",
+            "foreign": -221,
+            "trust": 27,
+            "dealer": -165
+          }
+        ]
+      },
+      "dividendHistory": [
+        {
+          "year": "2026",
+          "cash": 11,
+          "yieldPct": 1.96,
+          "fillDays": 12,
+          "status": "已填息"
+        },
+        {
+          "year": "2025",
+          "cash": 9,
+          "yieldPct": 1.68,
+          "fillDays": 9,
+          "status": "已填息"
+        },
+        {
+          "year": "2024",
+          "cash": 6,
+          "yieldPct": 1.15,
+          "fillDays": 5,
+          "status": "已填息"
+        },
+        {
+          "year": "2023",
+          "cash": 2.5,
+          "yieldPct": 1.42,
+          "fillDays": 8,
+          "status": "已填息"
+        },
+        {
+          "year": "2022",
+          "cash": 1,
+          "yieldPct": 2.2,
+          "fillDays": 15,
+          "status": "已填息"
+        }
+      ],
+      "healthMetrics": {
+        "roe": 37,
+        "debtRatio": 61.6,
+        "pledgeRatio": 3.76,
+        "bps": 30.44,
+        "pb": 21.35,
+        "week52Low": 390.5,
+        "week52High": 1013.6,
+        "bigHolderPct": 79.78,
+        "bigHolder4W": 1.2,
+        "retail4W": -2.9
+      },
+      "extraMetrics": {
+        "ma20": 541.1,
+        "ma60": 561.5,
+        "bias60Pct": 8.82,
+        "maSignal": "green",
+        "maStatus": "站上月線與季線（季線 561.5）",
+        "forwardEps27": 23.68,
+        "forwardPe27": 27.4,
+        "epsGrowth27Pct": 28.6,
+        "consecutiveDivYears": 21,
+        "payoutRatioPct": 71.9,
+        "divNote": "連配21年・現金配發穩健",
+        "ocfNote": "本業現金流穩定（北美訂單支撐）",
+        "alertStatus": "正常交易",
+        "dayTradePct": 38.5,
+        "eventNote": "12 月營收將於 1/10 前公布；12/24 站穩月季線",
+        "maxDrawdown6M": -47.8,
+        "rs3MNote": "近 3 月 +8.8% 季線正乖離（站回多頭均線）",
+        "epsRev90D": 2.4,
+        "epsRevNote": "2027E 共識小幅上修",
+        "coreProfitPct": 91,
+        "coreProfitNote": "9成1來自本業・業外約 9%"
+      }
+    },
+    "2308": {
+      "code": "2308",
+      "name": "台達電",
+      "industry": "電源與能源管理・AI 資料中心液冷龍頭",
+      "price": 1090,
+      "change": -10,
+      "changePct": -0.91,
+      "dividendYield": 1.06,
+      "cashDividend": 11.6,
+      "pe": 32.73,
+      "medianPe5Y": 24.5,
+      "epsTTM": 33.25,
+      "grossMargin": 32.8,
+      "operatingMargin": 13.5,
+      "latestMonth": "2026/11",
+      "latestRevenue": 719.6,
+      "latestYoY": 42.37,
+      "score": 74,
+      "signal": "yellow",
+      "signalTitle": "AI 電力成長強勁，但本益比 28.2 倍略高（宜逢回分批）",
+      "qa": {
+        "profitable": "非常賺錢！受惠 AI 資料中心供電與液冷散熱大單，2026 年 11 月營收 719.6 億元（年增 42.4%），前三季 EPS 26.64 元已超過去年全年。",
+        "valuation": "12/17 重返千元收 1,035 元、本益比約 31.1 倍，高於五年中位數（24.5 倍），近期隨電子股拉回修正，長線價值浮現但仍不算便宜價。",
+        "strategy": "殖利率僅約 1.23%，不適合純領息族；若看好 AI 電力長線趨勢，建議拉回至 750～850 元區間再分批承接。"
+      },
+      "kpiTags": {
+        "price": {
+          "label": "殖利率約 1.12%，重在成長",
+          "signal": "yellow"
+        },
+        "revenue": {
+          "label": "年增 +42.37%，動能強勁",
+          "signal": "green"
+        },
+        "margin": {
+          "label": "毛利率 32.8%，產品組合佳",
+          "signal": "green"
+        },
+        "pe": {
+          "label": "高於五年中位數 24.5 倍",
+          "signal": "yellow"
+        }
+      },
+      "valuationBands": {
+        "cheapPe": 15,
+        "cheapPrice": 500,
+        "fairPe": 18,
+        "fairPrice": 599,
+        "expensivePe": 22,
+        "expensivePrice": 733
+      },
+      "monthlyRevenue": [
+        {
+          "month": "25/12",
+          "revenue": 462,
+          "yoy": 18.5
+        },
+        {
+          "month": "26/01",
+          "revenue": 485.2,
+          "yoy": 26.4
+        },
+        {
+          "month": "26/02",
+          "revenue": 499,
+          "yoy": 31
+        },
+        {
+          "month": "26/03",
+          "revenue": 597.8,
+          "yoy": 37.6
+        },
+        {
+          "month": "26/04",
+          "revenue": 586.9,
+          "yoy": 43.92
+        },
+        {
+          "month": "26/05",
+          "revenue": 589.6,
+          "yoy": 43.65
+        },
+        {
+          "month": "26/06",
+          "revenue": 656,
+          "yoy": 55.43
+        },
+        {
+          "month": "26/07",
+          "revenue": 670.7,
+          "yoy": 47.75
+        },
+        {
+          "month": "26/08",
+          "revenue": 645.9,
+          "yoy": 34.95
+        },
+        {
+          "month": "26/09",
+          "revenue": 654,
+          "yoy": 14.61
+        },
+        {
+          "month": "26/10",
+          "revenue": 746.7,
+          "yoy": 30.12
+        },
+        {
+          "month": "26/11",
+          "revenue": 719.6,
+          "yoy": 42.37
+        }
+      ],
+      "quarterlyMargins": [
+        {
+          "quarter": "24Q4",
+          "gross": 30.8,
+          "operating": 11.1,
+          "net": 9.2
+        },
+        {
+          "quarter": "25Q1",
+          "gross": 31.4,
+          "operating": 11.8,
+          "net": 9.8
+        },
+        {
+          "quarter": "25Q2",
+          "gross": 32.1,
+          "operating": 12.4,
+          "net": 10.3
+        },
+        {
+          "quarter": "25Q3",
+          "gross": 32.6,
+          "operating": 13,
+          "net": 10.8
+        },
+        {
+          "quarter": "25Q4",
+          "gross": 32.4,
+          "operating": 12.8,
+          "net": 10.6
+        },
+        {
+          "quarter": "26Q1",
+          "gross": 32.5,
+          "operating": 13.1,
+          "net": 10.9
+        },
+        {
+          "quarter": "26Q2",
+          "gross": 33,
+          "operating": 13.7,
+          "net": 11.4
+        },
+        {
+          "quarter": "26Q3",
+          "gross": 32.8,
+          "operating": 13.5,
+          "net": 11.2
+        }
+      ],
+      "marginComment": "毛利率穩站 32% 以上、營益率逐季走高，高毛利的資料中心 HVDC 與液冷系統比重持續拉升。",
+      "pros": [
+        "AI 伺服器電源與液冷散熱（基礎設施占營收 34%）需求爆發，前 11 月累計營收年增 36.9%。",
+        "近 4 季 ROE 高達 28.5%，展現電源龍頭強大的資本運用效率。",
+        "全球分散佈局完整，具備原物料成本上漲後的產品調價能力。"
+      ],
+      "cons": [
+        "現金殖利率僅約 1.2%，對追求每年穩定高現金流的長輩而言配息率偏低。",
+        "近期股價跌破短均線且法人方向分歧，短線仍有震盪築底壓力。",
+        "目前本益比 28.2 倍仍高於歷史均值，進場需多點耐心。"
+      ],
+      "chips": {
+        "updateDate": "2026/12/30 22:02 同步",
+        "signal": "yellow",
+        "signalText": "土洋齊買(+855張)・重返千元",
+        "foreignHoldPct": 62.5,
+        "foreign": {
+          "shares": -780,
+          "amountYi": -8.5,
+          "streak": "賣超(12/30)"
+        },
+        "trust": {
+          "shares": 105,
+          "amountYi": 1.1,
+          "streak": "買超(12/30)"
+        },
+        "dealer": {
+          "shares": 100,
+          "amountYi": 1.1,
+          "streak": "買超(12/30)"
+        },
+        "total5DShares": -485,
+        "margin": {
+          "balance": 8814,
+          "usagePct": 1.36,
+          "change20D": -249,
+          "shortBalance": 78,
+          "signal": "green",
+          "comment": "12/30 融資餘額 8,814 張（單日 +30 張），使用率 1.36%；融券 78 張（-4）。"
+        },
+        "dailyFlow": [
+          {
+            "date": "12/23",
+            "foreign": -880,
+            "trust": -142,
+            "dealer": -1
+          },
+          {
+            "date": "12/24",
+            "foreign": 862,
+            "trust": -107,
+            "dealer": 130
+          },
+          {
+            "date": "12/28",
+            "foreign": -899,
+            "trust": -95,
+            "dealer": 21
+          },
+          {
+            "date": "12/29",
+            "foreign": 453,
+            "trust": 442,
+            "dealer": 306
+          },
+          {
+            "date": "12/30",
+            "foreign": -780,
+            "trust": 105,
+            "dealer": 100
+          }
+        ]
+      },
+      "dividendHistory": [
+        {
+          "year": "2026",
+          "cash": 11.6,
+          "yieldPct": 0.52,
+          "fillDays": 18,
+          "status": "已填息"
+        },
+        {
+          "year": "2025",
+          "cash": 9.8,
+          "yieldPct": 1.85,
+          "fillDays": 12,
+          "status": "已填息"
+        },
+        {
+          "year": "2024",
+          "cash": 6.43,
+          "yieldPct": 1.92,
+          "fillDays": 9,
+          "status": "已填息"
+        },
+        {
+          "year": "2023",
+          "cash": 9.84,
+          "yieldPct": 2.85,
+          "fillDays": 24,
+          "status": "已填息"
+        },
+        {
+          "year": "2022",
+          "cash": 5.5,
+          "yieldPct": 2.15,
+          "fillDays": 15,
+          "status": "已填息"
+        }
+      ],
+      "healthMetrics": {
+        "roe": 28.53,
+        "debtRatio": 54,
+        "pledgeRatio": 0.4,
+        "bps": 122.56,
+        "pb": 8.9,
+        "week52Low": 864,
+        "week52High": 2585,
+        "bigHolderPct": 87.2,
+        "bigHolder4W": -0.18,
+        "retail4W": 1.4
+      },
+      "extraMetrics": {
+        "ma20": 1066,
+        "ma60": 1325,
+        "bias60Pct": -21.89,
+        "maSignal": "red",
+        "maStatus": "月季線下方（季線負乖離 -21.9%）",
+        "forwardEps27": 62.22,
+        "forwardPe27": 17.5,
+        "epsGrowth27Pct": 59,
+        "consecutiveDivYears": 43,
+        "payoutRatioPct": 48,
+        "divNote": "連配43年・歷史最長配息紀錄",
+        "ocfNote": "本業現金流穩定・AI 擴產有序",
+        "alertStatus": "正常交易",
+        "dayTradePct": null,
+        "eventNote": "12/18 續漲收 1,050 元站穩千元（法人數據待公布更新）",
+        "maxDrawdown6M": -58.1,
+        "rs3MNote": "自高點腰斬後反彈千元",
+        "epsRev90D": null,
+        "epsRevNote": "留意 Q4 毛利率回升",
+        "coreProfitPct": 97,
+        "coreProfitNote": "9成7來自本業・業外極少"
+      },
+      "isTemplate": false
+    },
+    "2330": {
+      "code": "2330",
+      "name": "台積電",
+      "industry": "晶圓代工・全球半導體龍頭",
+      "price": 2175,
+      "change": 35,
+      "changePct": 1.64,
+      "dividendYield": 1.01,
+      "cashDividend": 29,
+      "pe": 22.14,
+      "medianPe5Y": 21.5,
+      "epsTTM": 98.25,
+      "grossMargin": 66.4,
+      "operatingMargin": 57,
+      "latestMonth": "2026/11",
+      "latestRevenue": 5619.1,
+      "latestYoY": 63.52,
+      "score": 86,
+      "signal": "green",
+      "signalTitle": "體質極優且估值回到合理區間（可分批長抱）",
+      "qa": {
+        "profitable": "賺錢能力世界第一！2026 年 11 月營收 5,619 億元（年增 63.5%），毛利率高達 66.4%，先進製程幾乎沒有對手。",
+        "valuation": "近期股價回檔至 2,000 元，本益比降到約 20.5 倍，低於近五年中位數（21.5 倍），估值已回到合理偏甜區間。",
+        "strategy": "適合長輩當作「傳家核心持股」！但因為現金殖利率約 1.1% 較低，建議看長期資本利得，趁回檔分批慢慢買。"
+      },
+      "kpiTags": {
+        "price": {
+          "label": "殖利率約 1.39%，重在成長",
+          "signal": "yellow"
+        },
+        "revenue": {
+          "label": "年增 +63.52%，續創高檔",
+          "signal": "green"
+        },
+        "margin": {
+          "label": "毛利率 66.4%，獲利驚人",
+          "signal": "green"
+        },
+        "pe": {
+          "label": "低於五年中位數 21.5 倍",
+          "signal": "green"
+        }
+      },
+      "valuationBands": {
+        "cheapPe": 15,
+        "cheapPrice": 1463,
+        "fairPe": 18,
+        "fairPrice": 1756,
+        "expensivePe": 22,
+        "expensivePrice": 2146
+      },
+      "monthlyRevenue": [
+        {
+          "month": "25/12",
+          "revenue": 3350,
+          "yoy": 20.43
+        },
+        {
+          "month": "26/01",
+          "revenue": 4012.6,
+          "yoy": 36.81
+        },
+        {
+          "month": "26/02",
+          "revenue": 3176.6,
+          "yoy": 22.17
+        },
+        {
+          "month": "26/03",
+          "revenue": 4151.9,
+          "yoy": 45.19
+        },
+        {
+          "month": "26/04",
+          "revenue": 4107.3,
+          "yoy": 17.49
+        },
+        {
+          "month": "26/05",
+          "revenue": 4169.8,
+          "yoy": 30.09
+        },
+        {
+          "month": "26/06",
+          "revenue": 4426.8,
+          "yoy": 67.86
+        },
+        {
+          "month": "26/07",
+          "revenue": 4675.8,
+          "yoy": 44.68
+        },
+        {
+          "month": "26/08",
+          "revenue": 5148.1,
+          "yoy": 53.32
+        },
+        {
+          "month": "26/09",
+          "revenue": 5118.6,
+          "yoy": 54.64
+        },
+        {
+          "month": "26/10",
+          "revenue": 5868.9,
+          "yoy": 59.7
+        },
+        {
+          "month": "26/11",
+          "revenue": 5619.1,
+          "yoy": 63.52
+        }
+      ],
+      "quarterlyMargins": [
+        {
+          "quarter": "24Q4",
+          "gross": 59,
+          "operating": 49,
+          "net": 43.1
+        },
+        {
+          "quarter": "25Q1",
+          "gross": 58.8,
+          "operating": 48.5,
+          "net": 42.8
+        },
+        {
+          "quarter": "25Q2",
+          "gross": 60.2,
+          "operating": 50.1,
+          "net": 44.5
+        },
+        {
+          "quarter": "25Q3",
+          "gross": 61.8,
+          "operating": 51.9,
+          "net": 46.2
+        },
+        {
+          "quarter": "25Q4",
+          "gross": 63,
+          "operating": 53.4,
+          "net": 47.6
+        },
+        {
+          "quarter": "26Q1",
+          "gross": 64.1,
+          "operating": 54.6,
+          "net": 48.9
+        },
+        {
+          "quarter": "26Q2",
+          "gross": 65.5,
+          "operating": 56.1,
+          "net": 50.2
+        },
+        {
+          "quarter": "26Q3",
+          "gross": 66.4,
+          "operating": 57,
+          "net": 51.1
+        }
+      ],
+      "marginComment": "三率連續多季穩步攀升，毛利率突破 66%、營益率達 57%，顯示 2 奈米與 AI 先進封裝定價能力極強。",
+      "pros": [
+        "全球 AI 晶片與 2 奈米先進製程獨佔龍頭，訂單能見度高且護城河深厚。",
+        "前 11 月累計營收突破 5 兆元大關（年增 45.3%），基本面成長極為扎實。",
+        "近期隨大盤修正後本益比降至 20.5 倍，相較自身高成長性已屬合理價位。"
+      ],
+      "cons": [
+        "現金殖利率僅約 1.1%，若純粹為了每年領高股息過生活，配息率偏低。",
+        "海外擴廠（美國、日本、歐洲）折舊費用與地緣政治仍是長期觀察重點。",
+        "單張股價門檻高（一張約 200 萬元），長輩參與建議善用「零股」分批買進。"
+      ],
+      "chips": {
+        "updateDate": "2026/12/30 22:02 同步",
+        "signal": "green",
+        "signalText": "外資大買(+6,480張)・連 3 漲",
+        "foreignHoldPct": 67.44,
+        "foreign": {
+          "shares": 127,
+          "amountYi": 2.8,
+          "streak": "買超(12/30)"
+        },
+        "trust": {
+          "shares": 276,
+          "amountYi": 6,
+          "streak": "買超(12/30)"
+        },
+        "dealer": {
+          "shares": 1219,
+          "amountYi": 26.5,
+          "streak": "買超(12/30)"
+        },
+        "total5DShares": 3560,
+        "margin": {
+          "balance": 26844,
+          "usagePct": 0.41,
+          "change20D": -5073,
+          "shortBalance": 7,
+          "signal": "green",
+          "comment": "12/30 融資餘額 26,844 張（單日 -394 張），使用率 0.41%；融券 7 張（-9）。"
+        },
+        "dailyFlow": [
+          {
+            "date": "12/23",
+            "foreign": -3411,
+            "trust": -67,
+            "dealer": 438
+          },
+          {
+            "date": "12/24",
+            "foreign": 3015,
+            "trust": 134,
+            "dealer": 653
+          },
+          {
+            "date": "12/28",
+            "foreign": -806,
+            "trust": 919,
+            "dealer": 75
+          },
+          {
+            "date": "12/29",
+            "foreign": -655,
+            "trust": 690,
+            "dealer": 953
+          },
+          {
+            "date": "12/30",
+            "foreign": 127,
+            "trust": 276,
+            "dealer": 1219
+          }
+        ]
+      },
+      "dividendHistory": [
+        {
+          "year": "2026",
+          "cash": 22,
+          "yieldPct": 1.1,
+          "fillDays": 3,
+          "status": "秒填息/快速填息"
+        },
+        {
+          "year": "2025",
+          "cash": 18,
+          "yieldPct": 1.25,
+          "fillDays": 2,
+          "status": "快速填息"
+        },
+        {
+          "year": "2024",
+          "cash": 15,
+          "yieldPct": 1.5,
+          "fillDays": 1,
+          "status": "當日秒填息"
+        },
+        {
+          "year": "2023",
+          "cash": 12,
+          "yieldPct": 2.02,
+          "fillDays": 4,
+          "status": "快速填息"
+        },
+        {
+          "year": "2022",
+          "cash": 11,
+          "yieldPct": 2.25,
+          "fillDays": 6,
+          "status": "快速填息"
+        }
+      ],
+      "healthMetrics": {
+        "roe": 42.5,
+        "debtRatio": 29.9,
+        "pledgeRatio": 0.2,
+        "bps": 269.85,
+        "pb": 8.06,
+        "week52Low": 1415,
+        "week52High": 2705,
+        "bigHolderPct": 91.41,
+        "bigHolder4W": -0.11,
+        "retail4W": 2.3
+      },
+      "extraMetrics": {
+        "ma20": 2147.2,
+        "ma60": 2281.8,
+        "bias60Pct": -7.09,
+        "maSignal": "yellow",
+        "maStatus": "回測均線整理（月線 2147.2）",
+        "forwardEps27": 145.75,
+        "forwardPe27": 14.9,
+        "epsGrowth27Pct": 33.5,
+        "consecutiveDivYears": 36,
+        "payoutRatioPct": 33.2,
+        "divNote": "連配36年・留盈餘衝先進製程",
+        "ocfNote": "營業現金流極強・資本支出健康",
+        "alertStatus": "正常交易",
+        "dayTradePct": 26.1,
+        "eventNote": "12/18 外資大舉回補 +6,480 張，尾盤爆量收 2,125 元",
+        "maxDrawdown6M": -19,
+        "rs3MNote": "近 6 月 -11.8%（龍頭抗震）",
+        "epsRev90D": 1.4,
+        "epsRevNote": "90天內 107.64 → 109.14 元",
+        "coreProfitPct": 96,
+        "coreProfitNote": "9成6來自本業・獲利極純"
+      },
+      "isTemplate": false
+    },
+    "2379": {
+      "code": "2379",
+      "name": "瑞昱",
+      "industry": "IC設計・網通晶片龍頭",
+      "price": 917,
+      "change": 7,
+      "changePct": 0.77,
+      "dividendYield": 2.73,
+      "cashDividend": 25,
+      "pe": 31.7,
+      "medianPe5Y": 17.9,
+      "epsTTM": 28.55,
+      "grossMargin": 49.2,
+      "operatingMargin": 11.5,
+      "latestMonth": "2026/11",
+      "latestRevenue": 137.8,
+      "latestYoY": 55.14,
+      "score": 72,
+      "signal": "yellow",
+      "signalTitle": "體質績優但短線偏貴（建議拉回分批，不宜追高）",
+      "qa": {
+        "profitable": "很會賺錢！11 月營收 137.8 億元，比去年同期大幅成長 55.1%，毛利率守在近五成水準，本業獲利動能強勁。",
+        "valuation": "12/17 收盤 680 元、本益比來到 23.8 倍，高於近五年中位數（17.9 倍，合理價約 517 元），屬於「好公司但價位偏貴」。",
+        "strategy": "不建議一次重押追高！可先用 30% 資金在現價附近試單，保留 70% 現金等股價拉回至 517～580 元區間再分批加碼。"
+      },
+      "kpiTags": {
+        "price": {
+          "label": "殖利率約 3.68%，配息穩定",
+          "signal": "green"
+        },
+        "revenue": {
+          "label": "年增 +55.14%，動能極強",
+          "signal": "green"
+        },
+        "margin": {
+          "label": "毛利率近五成，體質穩健",
+          "signal": "green"
+        },
+        "pe": {
+          "label": "高於五年中位數 17.9 倍",
+          "signal": "red"
+        }
+      },
+      "valuationBands": {
+        "cheapPe": 15,
+        "cheapPrice": 434,
+        "fairPe": 18,
+        "fairPrice": 517,
+        "expensivePe": 22,
+        "expensivePrice": 635
+      },
+      "monthlyRevenue": [
+        {
+          "month": "25/12",
+          "revenue": 83.3,
+          "yoy": -3.94
+        },
+        {
+          "month": "26/01",
+          "revenue": 135.8,
+          "yoy": 14.4
+        },
+        {
+          "month": "26/02",
+          "revenue": 104.8,
+          "yoy": -7.41
+        },
+        {
+          "month": "26/03",
+          "revenue": 123.6,
+          "yoy": 4.48
+        },
+        {
+          "month": "26/04",
+          "revenue": 127.2,
+          "yoy": 11.28
+        },
+        {
+          "month": "26/05",
+          "revenue": 125.2,
+          "yoy": 21.87
+        },
+        {
+          "month": "26/06",
+          "revenue": 123.1,
+          "yoy": 20.6
+        },
+        {
+          "month": "26/07",
+          "revenue": 129,
+          "yoy": 32.54
+        },
+        {
+          "month": "26/08",
+          "revenue": 124.6,
+          "yoy": 28.08
+        },
+        {
+          "month": "26/09",
+          "revenue": 123.8,
+          "yoy": 23.35
+        },
+        {
+          "month": "26/10",
+          "revenue": 119.7,
+          "yoy": 32.11
+        },
+        {
+          "month": "26/11",
+          "revenue": 137.8,
+          "yoy": 55.14
+        }
+      ],
+      "quarterlyMargins": [
+        {
+          "quarter": "24Q4",
+          "gross": 50.4,
+          "operating": 11.2,
+          "net": 12.1
+        },
+        {
+          "quarter": "25Q1",
+          "gross": 50.1,
+          "operating": 12.4,
+          "net": 13
+        },
+        {
+          "quarter": "25Q2",
+          "gross": 49.8,
+          "operating": 11.9,
+          "net": 12.4
+        },
+        {
+          "quarter": "25Q3",
+          "gross": 49.5,
+          "operating": 11.6,
+          "net": 12.2
+        },
+        {
+          "quarter": "25Q4",
+          "gross": 48.9,
+          "operating": 10.8,
+          "net": 11.6
+        },
+        {
+          "quarter": "26Q1",
+          "gross": 48.2,
+          "operating": 10.6,
+          "net": 11.4
+        },
+        {
+          "quarter": "26Q2",
+          "gross": 47,
+          "operating": 9.8,
+          "net": 10.9
+        },
+        {
+          "quarter": "26Q3",
+          "gross": 49.2,
+          "operating": 11.5,
+          "net": 11.9
+        }
+      ],
+      "marginComment": "近八季毛利率穩定維持在 47%～50% 之間，顯示高毛利的網通與車用晶片產品組合穩健，沒有出現削價競爭的惡化跡象。",
+      "pros": [
+        "網通 Wi-Fi 7 與車用乙太網規格升級，帶動高階晶片出貨量持續放大。",
+        "2026 年下半年營收重回雙位數高成長，11 月年增率高達 55.14%。",
+        "財務體質保守穩健，過去多年維持高現金股利發放率，適合長輩長期領息觀察。"
+      ],
+      "cons": [
+        "PC 與消費性電子仍有景氣循環波動，若終端需求放緩可能影響短期拉貨力道。",
+        "目前本益比 22.7 倍已處於近五年歷史區間上緣，短線安全邊際較低。",
+        "外資與投信籌碼短線偶有土洋對作，股價高檔震盪幅度較大，追高易套牢。"
+      ],
+      "chips": {
+        "updateDate": "2026/12/30 22:02 同步",
+        "signal": "yellow",
+        "signalText": "土洋對作・籌碼震盪整理",
+        "foreignHoldPct": 49.79,
+        "foreign": {
+          "shares": 823,
+          "amountYi": 7.5,
+          "streak": "買超(12/30)"
+        },
+        "trust": {
+          "shares": -468,
+          "amountYi": -4.3,
+          "streak": "賣超(12/30)"
+        },
+        "dealer": {
+          "shares": 28,
+          "amountYi": 0.3,
+          "streak": "買超(12/30)"
+        },
+        "total5DShares": 3640,
+        "margin": {
+          "balance": 3336,
+          "usagePct": 2.59,
+          "change20D": 231,
+          "shortBalance": 200,
+          "signal": "green",
+          "comment": "12/30 融資餘額 3,336 張（單日 +36 張），使用率 2.59%；融券 200 張（+21）。"
+        },
+        "dailyFlow": [
+          {
+            "date": "12/23",
+            "foreign": 3090,
+            "trust": -810,
+            "dealer": -27
+          },
+          {
+            "date": "12/24",
+            "foreign": 2059,
+            "trust": -1655,
+            "dealer": 171
+          },
+          {
+            "date": "12/28",
+            "foreign": 14,
+            "trust": -173,
+            "dealer": 19
+          },
+          {
+            "date": "12/29",
+            "foreign": 377,
+            "trust": 49,
+            "dealer": 143
+          },
+          {
+            "date": "12/30",
+            "foreign": 823,
+            "trust": -468,
+            "dealer": 28
+          }
+        ]
+      },
+      "dividendHistory": [
+        {
+          "year": "2026",
+          "cash": 25,
+          "yieldPct": 3.43,
+          "fillDays": 14,
+          "status": "已填息"
+        },
+        {
+          "year": "2025",
+          "cash": 25.5,
+          "yieldPct": 4.72,
+          "fillDays": 7,
+          "status": "已填息"
+        },
+        {
+          "year": "2024",
+          "cash": 15.5,
+          "yieldPct": 3.04,
+          "fillDays": 2,
+          "status": "已填息"
+        },
+        {
+          "year": "2023",
+          "cash": 27,
+          "yieldPct": 6.06,
+          "fillDays": 78,
+          "status": "已填息"
+        },
+        {
+          "year": "2022",
+          "cash": 27,
+          "yieldPct": 8.14,
+          "fillDays": 74,
+          "status": "已填息"
+        }
+      ],
+      "healthMetrics": {
+        "roe": 29.2,
+        "debtRatio": 67.3,
+        "pledgeRatio": 16.2,
+        "bps": 106.1,
+        "pb": 8.64,
+        "week52Low": 438,
+        "week52High": 970,
+        "bigHolderPct": 86.84,
+        "bigHolder4W": 0.03,
+        "retail4W": -0.7
+      },
+      "extraMetrics": {
+        "ma20": 723.3,
+        "ma60": 740.6,
+        "bias60Pct": 12.07,
+        "maSignal": "green",
+        "maStatus": "站上月線與季線（季線 740.6）",
+        "forwardEps27": 38.62,
+        "forwardPe27": 23.7,
+        "epsGrowth27Pct": 20.9,
+        "consecutiveDivYears": 34,
+        "payoutRatioPct": 86.9,
+        "divNote": "連配34年・高配發率穩定領息",
+        "ocfNote": "獲利含金量佳（IC設計輕資產）",
+        "alertStatus": "正常交易",
+        "dayTradePct": null,
+        "eventNote": "12/18 機器人題材爆量漲逾 3%，站回月線",
+        "maxDrawdown6M": -30.1,
+        "rs3MNote": "近 3 月 -4.9%（相對抗跌）",
+        "epsRev90D": null,
+        "epsRevNote": "2026E 共識穩定",
+        "coreProfitPct": 87,
+        "coreProfitNote": "8成7來自本業・業外約 13%"
+      },
+      "isTemplate": false
+    },
+    "2454": {
+      "code": "2454",
+      "name": "聯發科",
+      "industry": "IC設計・手機與AI ASIC晶片大廠",
+      "price": 3720,
+      "change": 45,
+      "changePct": 1.22,
+      "dividendYield": 1.44,
+      "cashDividend": 49,
+      "pe": 59.84,
+      "medianPe5Y": 20.8,
+      "epsTTM": 62.16,
+      "grossMargin": 46.3,
+      "operatingMargin": 16.1,
+      "latestMonth": "2026/11",
+      "latestRevenue": 715.1,
+      "latestYoY": 52.47,
+      "score": 54,
+      "signal": "red",
+      "signalTitle": "營收創高但估值偏貴（本益比 58.0 倍，慎防追高）",
+      "qa": {
+        "profitable": "AI 業務開始起飛！2026 年 11 月營收達 715.1 億元創下歷史新高（年增 52.5%），新切入的 AI ASIC 晶片放量中。",
+        "valuation": "目前股價 3,450 元，本益比高達 55.5 倍，遠高於過去五年平均 20.8 倍，市場已經提前把明後年的樂觀預期算進股價裡。",
+        "strategy": "現階段風險報酬比不佳，不建議長輩在這裡追價買進！宜保持觀望，等本益比回落或獲利數字確實跟上再考慮。"
+      },
+      "kpiTags": {
+        "price": {
+          "label": "殖利率約 1.36%，偏低水準",
+          "signal": "yellow"
+        },
+        "revenue": {
+          "label": "11月創歷史新高 +52.47%",
+          "signal": "green"
+        },
+        "margin": {
+          "label": "毛利率 46.3%，維持水準",
+          "signal": "green"
+        },
+        "pe": {
+          "label": "58.0 倍遠高於歷史均值",
+          "signal": "red"
+        }
+      },
+      "valuationBands": {
+        "cheapPe": 15,
+        "cheapPrice": 932,
+        "fairPe": 18,
+        "fairPrice": 1119,
+        "expensivePe": 22,
+        "expensivePrice": 1368
+      },
+      "monthlyRevenue": [
+        {
+          "month": "25/12",
+          "revenue": 512.7,
+          "yoy": 22.98
+        },
+        {
+          "month": "26/01",
+          "revenue": 469.8,
+          "yoy": -8.14
+        },
+        {
+          "month": "26/02",
+          "revenue": 389.5,
+          "yoy": -15.63
+        },
+        {
+          "month": "26/03",
+          "revenue": 632.2,
+          "yoy": 12.89
+        },
+        {
+          "month": "26/04",
+          "revenue": 467.4,
+          "yoy": -4.13
+        },
+        {
+          "month": "26/05",
+          "revenue": 474.3,
+          "yoy": 4.98
+        },
+        {
+          "month": "26/06",
+          "revenue": 580.1,
+          "yoy": 2.79
+        },
+        {
+          "month": "26/07",
+          "revenue": 484.7,
+          "yoy": 12.15
+        },
+        {
+          "month": "26/08",
+          "revenue": 641.8,
+          "yoy": 44.08
+        },
+        {
+          "month": "26/09",
+          "revenue": 554,
+          "yoy": 1.96
+        },
+        {
+          "month": "26/10",
+          "revenue": 550.3,
+          "yoy": 5.76
+        },
+        {
+          "month": "26/11",
+          "revenue": 715.1,
+          "yoy": 52.47
+        }
+      ],
+      "quarterlyMargins": [
+        {
+          "quarter": "24Q4",
+          "gross": 48.5,
+          "operating": 19.2,
+          "net": 19.8
+        },
+        {
+          "quarter": "25Q1",
+          "gross": 48.1,
+          "operating": 19.8,
+          "net": 20.4
+        },
+        {
+          "quarter": "25Q2",
+          "gross": 47.9,
+          "operating": 18.6,
+          "net": 19.1
+        },
+        {
+          "quarter": "25Q3",
+          "gross": 47.6,
+          "operating": 18.2,
+          "net": 18.9
+        },
+        {
+          "quarter": "25Q4",
+          "gross": 47.2,
+          "operating": 17.5,
+          "net": 18
+        },
+        {
+          "quarter": "26Q1",
+          "gross": 46.8,
+          "operating": 16.9,
+          "net": 17.4
+        },
+        {
+          "quarter": "26Q2",
+          "gross": 46.5,
+          "operating": 16.4,
+          "net": 17
+        },
+        {
+          "quarter": "26Q3",
+          "gross": 46.3,
+          "operating": 16.1,
+          "net": 16.8
+        }
+      ],
+      "marginComment": "毛利率緩步從 48% 修正至 46.3%，主要反映 AI ASIC 客製化晶片初期放量與產品組合轉換，後續須觀察獲利率是否止穩回升。",
+      "pros": [
+        "成功跨足資料中心 AI 加速器（ASIC）領域，打開手機晶片以外的全新成長引擎。",
+        "2026 年 11 月單月營收 715 億元創歷史新高，Q4 營運表現強勁。",
+        "旗艦天璣晶片在安卓高階手機市佔率穩固，現金流依然充沛。"
+      ],
+      "cons": [
+        "股價今年漲幅驚人，目前本益比高達 55.5 倍，任何風吹草動都可能引發劇烈修正。",
+        "近幾季三率呈現微幅下滑，獲利成長速度能否跟上股價漲幅仍待時間驗證。",
+        "近期股價波動度極大（Beta 值 1.55），心臟不夠強的長輩族群不宜輕易重壓。"
+      ],
+      "chips": {
+        "updateDate": "2026/12/30 22:02 同步",
+        "signal": "red",
+        "signalText": "外資連 3 買(+1,883張)・土洋對作",
+        "foreignHoldPct": 58.12,
+        "foreign": {
+          "shares": 30,
+          "amountYi": 1.1,
+          "streak": "買超(12/30)"
+        },
+        "trust": {
+          "shares": 128,
+          "amountYi": 4.8,
+          "streak": "買超(12/30)"
+        },
+        "dealer": {
+          "shares": 98,
+          "amountYi": 3.6,
+          "streak": "買超(12/30)"
+        },
+        "total5DShares": 1481,
+        "margin": {
+          "balance": 10507,
+          "usagePct": 2.62,
+          "change20D": 499,
+          "shortBalance": 0,
+          "signal": "yellow",
+          "comment": "12/30 融資餘額 10,507 張（單日 +44 張），使用率 2.62%；融券 0 張（+0）。"
+        },
+        "dailyFlow": [
+          {
+            "date": "12/23",
+            "foreign": -54,
+            "trust": -638,
+            "dealer": -28
+          },
+          {
+            "date": "12/24",
+            "foreign": 500,
+            "trust": -514,
+            "dealer": 187
+          },
+          {
+            "date": "12/28",
+            "foreign": -41,
+            "trust": -61,
+            "dealer": 29
+          },
+          {
+            "date": "12/29",
+            "foreign": 1217,
+            "trust": 218,
+            "dealer": 410
+          },
+          {
+            "date": "12/30",
+            "foreign": 30,
+            "trust": 128,
+            "dealer": 98
+          }
+        ]
+      },
+      "dividendHistory": [
+        {
+          "year": "2026",
+          "cash": 53.5,
+          "yieldPct": 1.55,
+          "fillDays": 19,
+          "status": "已填息"
+        },
+        {
+          "year": "2025",
+          "cash": 54,
+          "yieldPct": 3.78,
+          "fillDays": 28,
+          "status": "已填息"
+        },
+        {
+          "year": "2024",
+          "cash": 55,
+          "yieldPct": 4.1,
+          "fillDays": 12,
+          "status": "已填息"
+        },
+        {
+          "year": "2023",
+          "cash": 76,
+          "yieldPct": 8.2,
+          "fillDays": 95,
+          "status": "已填息"
+        },
+        {
+          "year": "2022",
+          "cash": 73,
+          "yieldPct": 8.95,
+          "fillDays": 110,
+          "status": "已填息"
+        }
+      ],
+      "healthMetrics": {
+        "roe": 22.4,
+        "debtRatio": 50.9,
+        "pledgeRatio": 0,
+        "bps": 289.99,
+        "pb": 12.77,
+        "week52Low": 1380,
+        "week52High": 5480,
+        "bigHolderPct": 88.61,
+        "bigHolder4W": -0.11,
+        "retail4W": 1
+      },
+      "extraMetrics": {
+        "ma20": 3706.5,
+        "ma60": 3994.2,
+        "bias60Pct": -12,
+        "maSignal": "yellow",
+        "maStatus": "回測均線整理（月線 3706.5）",
+        "forwardEps27": 149.08,
+        "forwardPe27": 25,
+        "epsGrowth27Pct": 111.8,
+        "consecutiveDivYears": 28,
+        "payoutRatioPct": 80.9,
+        "divNote": "連配28年・配發率維持 8 成",
+        "ocfNote": "AI ASIC 放量期・觀察現金轉換",
+        "alertStatus": "正常交易",
+        "dayTradePct": 52.8,
+        "eventNote": "已公告 2027/01/05 除息 24.5 元；12/18 外資連 3 買",
+        "maxDrawdown6M": -36.6,
+        "rs3MNote": "近 3 月 -22.9%（高波動修正）",
+        "epsRev90D": null,
+        "epsRevNote": "AI ASIC 放量・觀察上修",
+        "coreProfitPct": 96,
+        "coreProfitNote": "營益率16.1% vs 純益率16.6%"
+      },
+      "isTemplate": false
+    },
+    "3017": {
+      "code": "3017",
+      "name": "奇鋐",
+      "industry": "AI散熱・雙面水冷板龍頭",
+      "price": 2440,
+      "change": -70,
+      "changePct": -2.79,
+      "dividendYield": 0.86,
+      "cashDividend": 20.88,
+      "pe": 26.97,
+      "medianPe5Y": 28.8,
+      "epsTTM": 90.78,
+      "grossMargin": 33.9,
+      "operatingMargin": 28.5,
+      "latestMonth": "2026/11",
+      "latestRevenue": 241.31,
+      "latestYoY": 38.82,
+      "score": 84,
+      "signal": "green",
+      "signalTitle": "水冷成長王・獲利翻倍且低於五年中位 P/E",
+      "qa": {
+        "profitable": "超會賺！2026 前三季 EPS 達 73.86 元（近四季 90.78 元），11 月營收 241.31 億元連 5 個月創歷史新高（年增 +38.82%），Q3 毛利率 33.9%、營益率 28.5% 雙創高。",
+        "valuation": "12/24 強彈漲停收 2,325 元，近四季本益比 25.70 倍（低於五年中位 28.8 倍，合理價約 2,608 元），2027 預估前瞻 P/E 更僅 14.8 倍。",
+        "strategy": "基本面極強但近季修正幅度深，目前仍在月線（2,563）與季線（2,867）下方，適合以分批低接取代單筆追高。"
+      },
+      "kpiTags": {
+        "price": {
+          "label": "成長型標的，殖利率 0.90%",
+          "signal": "yellow"
+        },
+        "revenue": {
+          "label": "連 5 月創高，年增 +38.82%",
+          "signal": "green"
+        },
+        "margin": {
+          "label": "Q3 毛利 33.9%／營益 28.5%",
+          "signal": "green"
+        },
+        "pe": {
+          "label": "低於五年中位 28.8 倍",
+          "signal": "green"
+        }
+      },
+      "valuationBands": {
+        "cheapPe": 20,
+        "cheapPrice": 1816,
+        "fairPe": 28.8,
+        "fairPrice": 2608,
+        "expensivePe": 36,
+        "expensivePrice": 3268
+      },
+      "monthlyRevenue": [
+        {
+          "month": "25/12",
+          "revenue": 138,
+          "yoy": 110.2
+        },
+        {
+          "month": "26/01",
+          "revenue": 145,
+          "yoy": 150
+        },
+        {
+          "month": "26/02",
+          "revenue": 122,
+          "yoy": 74.7
+        },
+        {
+          "month": "26/03",
+          "revenue": 158,
+          "yoy": 68
+        },
+        {
+          "month": "26/04",
+          "revenue": 162,
+          "yoy": 64.2
+        },
+        {
+          "month": "26/05",
+          "revenue": 168,
+          "yoy": 60.5
+        },
+        {
+          "month": "26/06",
+          "revenue": 171,
+          "yoy": 58.1
+        },
+        {
+          "month": "26/07",
+          "revenue": 182,
+          "yoy": 55
+        },
+        {
+          "month": "26/08",
+          "revenue": 195,
+          "yoy": 54.3
+        },
+        {
+          "month": "26/09",
+          "revenue": 210,
+          "yoy": 44.9
+        },
+        {
+          "month": "26/10",
+          "revenue": 221.03,
+          "yoy": 34.4
+        },
+        {
+          "month": "26/11",
+          "revenue": 241.31,
+          "yoy": 38.82
+        }
+      ],
+      "quarterlyMargins": [
+        {
+          "quarter": "24Q4",
+          "gross": 24.5,
+          "operating": 18.2,
+          "net": 14
+        },
+        {
+          "quarter": "25Q1",
+          "gross": 25,
+          "operating": 19,
+          "net": 14.8
+        },
+        {
+          "quarter": "25Q2",
+          "gross": 25.8,
+          "operating": 19.6,
+          "net": 15.2
+        },
+        {
+          "quarter": "25Q3",
+          "gross": 26.1,
+          "operating": 20.1,
+          "net": 15.8
+        },
+        {
+          "quarter": "25Q4",
+          "gross": 26.4,
+          "operating": 20.8,
+          "net": 16.5
+        },
+        {
+          "quarter": "26Q1",
+          "gross": 29.8,
+          "operating": 24.1,
+          "net": 18.4
+        },
+        {
+          "quarter": "26Q2",
+          "gross": 32.6,
+          "operating": 27,
+          "net": 19.9
+        },
+        {
+          "quarter": "26Q3",
+          "gross": 33.9,
+          "operating": 28.5,
+          "net": 21.3
+        }
+      ],
+      "marginComment": "受惠 AI 伺服器雙面水冷板與機箱一站式整合放量，毛利率連跳數階突破 33.9%，營益率站上 28.5%。",
+      "pros": [
+        "11 月營收 241.31 億元連 5 個月創歷史新高，前 11 月年增 +61.88%。",
+        "2027 年預估前瞻 P/E 僅 14.8 倍，且外資已連 4 日買超回補。",
+        "連續 19 年配發現金股利，幾乎 100% 獲利來自本業。"
+      ],
+      "cons": [
+        "高價股波動大，近 6 個月最大回檔達 -42.6%。",
+        "股價淨值比 13.63 倍處於歷史高檔，殖利率不到 1%。",
+        "尚位於月線 2,563 與季線 2,867 下方，上方套牢壓力待消化。"
+      ],
+      "chips": {
+        "updateDate": "2026/12/30 22:02 同步",
+        "signal": "green",
+        "signalText": "外資連 4 買・三大法人齊買",
+        "foreignHoldPct": 50.65,
+        "foreign": {
+          "shares": 92,
+          "amountYi": 2.2,
+          "streak": "買超(12/30)"
+        },
+        "trust": {
+          "shares": -115,
+          "amountYi": -2.8,
+          "streak": "賣超(12/30)"
+        },
+        "dealer": {
+          "shares": 22,
+          "amountYi": 0.5,
+          "streak": "買超(12/30)"
+        },
+        "total5DShares": 1090,
+        "margin": {
+          "balance": 2828,
+          "usagePct": 2.86,
+          "change20D": -80,
+          "shortBalance": 35,
+          "signal": "green",
+          "comment": "12/30 融資餘額 2,828 張（單日 +44 張），使用率 2.86%；融券 35 張（-9）。"
+        },
+        "dailyFlow": [
+          {
+            "date": "12/23",
+            "foreign": 628,
+            "trust": -508,
+            "dealer": 64
+          },
+          {
+            "date": "12/24",
+            "foreign": 547,
+            "trust": 61,
+            "dealer": 1
+          },
+          {
+            "date": "12/28",
+            "foreign": 121,
+            "trust": 76,
+            "dealer": -39
+          },
+          {
+            "date": "12/29",
+            "foreign": -167,
+            "trust": 285,
+            "dealer": 22
+          },
+          {
+            "date": "12/30",
+            "foreign": 92,
+            "trust": -115,
+            "dealer": 22
+          }
+        ]
+      },
+      "dividendHistory": [
+        {
+          "year": "2026",
+          "cash": 20.88,
+          "yieldPct": 0.9,
+          "fillDays": 18,
+          "status": "已填息"
+        },
+        {
+          "year": "2025",
+          "cash": 9.93,
+          "yieldPct": 0.85,
+          "fillDays": 10,
+          "status": "已填息"
+        },
+        {
+          "year": "2024",
+          "cash": 6.96,
+          "yieldPct": 1.02,
+          "fillDays": 14,
+          "status": "已填息"
+        },
+        {
+          "year": "2023",
+          "cash": 5,
+          "yieldPct": 1.85,
+          "fillDays": 11,
+          "status": "已填息"
+        },
+        {
+          "year": "2022",
+          "cash": 4.3,
+          "yieldPct": 3.6,
+          "fillDays": 22,
+          "status": "已填息"
+        }
+      ],
+      "healthMetrics": {
+        "roe": 33.5,
+        "debtRatio": 48.2,
+        "pledgeRatio": 2.19,
+        "bps": 171.31,
+        "pb": 14.31,
+        "week52Low": 1265,
+        "week52High": 3700,
+        "bigHolderPct": 87.87,
+        "bigHolder4W": -0.39,
+        "retail4W": 6.8
+      },
+      "extraMetrics": {
+        "ma20": 2563,
+        "ma60": 2866.8,
+        "bias60Pct": -18.9,
+        "maSignal": "red",
+        "maStatus": "月季線下方（季線負乖離 -18.9%）",
+        "forwardEps27": 157.1,
+        "forwardPe27": 15.5,
+        "epsGrowth27Pct": 52.7,
+        "consecutiveDivYears": 19,
+        "payoutRatioPct": 42.5,
+        "divNote": "連配19年・成長股保留現金擴產",
+        "ocfNote": "本業現金流強勁（營益率 28.5% 創高）",
+        "alertStatus": "正常交易",
+        "dayTradePct": 44.2,
+        "eventNote": "12/24 強彈漲停收 2,325 元；越南廠擴產推進中",
+        "maxDrawdown6M": -42.6,
+        "rs3MNote": "近 3 月負乖離 -18.9%（短線反彈待站回月線）",
+        "epsRev90D": 6.8,
+        "epsRevNote": "2027E 共識持續上修",
+        "coreProfitPct": 98,
+        "coreProfitNote": "9成8來自本業・幾乎全靠水冷本業"
+      }
+    },
+    "4749": {
+      "code": "4749",
+      "name": "新應材",
+      "industry": "上櫃半導體・先進製程特化材料",
+      "price": 595,
+      "change": -3,
+      "changePct": -0.5,
+      "dividendYield": 1.26,
+      "cashDividend": 12.5,
+      "pe": 40.66,
+      "medianPe5Y": 36,
+      "epsTTM": 15.65,
+      "grossMargin": 47.6,
+      "operatingMargin": 25.9,
+      "latestMonth": "2026/11",
+      "latestRevenue": 5.41,
+      "latestYoY": 48.1,
+      "score": 71,
+      "signal": "yellow",
+      "signalTitle": "高毛利半導體材料・投信外資回補但本益比偏高",
+      "qa": {
+        "profitable": "毛利體質優秀！2026Q3 毛利率 47.6%、營益率 25.9%，11 月營收 5.41 億元年增 +48.1%，前三季 EPS 12.83 元已超過去年全年。",
+        "valuation": "12/24 收盤 636 元，近四季本益比約 40.66 倍，處於合理區間（487–735 元）偏上緣，估值不算便宜。",
+        "strategy": "已站上月線（623.5），近 5 日投信買超 210 張且公司啟動庫藏股與日本東麗合資題材，建議沿月線分批佈局。"
+      },
+      "kpiTags": {
+        "price": {
+          "label": "殖利率約 1.26%，成長優先",
+          "signal": "yellow"
+        },
+        "revenue": {
+          "label": "11 月營收年增 +48.1%",
+          "signal": "green"
+        },
+        "margin": {
+          "label": "Q3 毛利率 47.6% 高水準",
+          "signal": "green"
+        },
+        "pe": {
+          "label": "本益比 40.66x 偏高",
+          "signal": "red"
+        }
+      },
+      "valuationBands": {
+        "cheapPe": 28,
+        "cheapPrice": 438,
+        "fairPe": 36,
+        "fairPrice": 563,
+        "expensivePe": 45,
+        "expensivePrice": 704
+      },
+      "monthlyRevenue": [
+        {
+          "month": "25/12",
+          "revenue": 3.65,
+          "yoy": 11
+        },
+        {
+          "month": "26/01",
+          "revenue": 3.82,
+          "yoy": 16.1
+        },
+        {
+          "month": "26/02",
+          "revenue": 3.91,
+          "yoy": 40.6
+        },
+        {
+          "month": "26/03",
+          "revenue": 4.1,
+          "yoy": 32.7
+        },
+        {
+          "month": "26/04",
+          "revenue": 3.53,
+          "yoy": -12.4
+        },
+        {
+          "month": "26/05",
+          "revenue": 4.26,
+          "yoy": 10.4
+        },
+        {
+          "month": "26/06",
+          "revenue": 4.54,
+          "yoy": 24.6
+        },
+        {
+          "month": "26/07",
+          "revenue": 4.15,
+          "yoy": 22.5
+        },
+        {
+          "month": "26/08",
+          "revenue": 4.42,
+          "yoy": 28
+        },
+        {
+          "month": "26/09",
+          "revenue": 4.68,
+          "yoy": 31.4
+        },
+        {
+          "month": "26/10",
+          "revenue": 4.89,
+          "yoy": 36.2
+        },
+        {
+          "month": "26/11",
+          "revenue": 5.41,
+          "yoy": 48.1
+        }
+      ],
+      "quarterlyMargins": [
+        {
+          "quarter": "24Q4",
+          "gross": 40.5,
+          "operating": 20.1,
+          "net": 21
+        },
+        {
+          "quarter": "25Q1",
+          "gross": 41.2,
+          "operating": 21.4,
+          "net": 22.3
+        },
+        {
+          "quarter": "25Q2",
+          "gross": 42,
+          "operating": 22.5,
+          "net": 23.8
+        },
+        {
+          "quarter": "25Q3",
+          "gross": 42.3,
+          "operating": 22.8,
+          "net": 24.1
+        },
+        {
+          "quarter": "25Q4",
+          "gross": 44,
+          "operating": 23.5,
+          "net": 24.7
+        },
+        {
+          "quarter": "26Q1",
+          "gross": 45.4,
+          "operating": 24.8,
+          "net": 27.2
+        },
+        {
+          "quarter": "26Q2",
+          "gross": 44.5,
+          "operating": 24,
+          "net": 26.5
+        },
+        {
+          "quarter": "26Q3",
+          "gross": 47.6,
+          "operating": 25.9,
+          "net": 41.4
+        }
+      ],
+      "marginComment": "毛利率隨先進製程材料放量穩步升至 47.6%；惟 Q3 淨利率跳升至 41.4% 含部分業外收益貢獻，觀察獲利仍建議以營益率 25.9% 為主。",
+      "pros": [
+        "攜手日本東麗設立合資公司，搶攻半導體聚醯亞胺材料商機。",
+        "11 月營收年增 +48.1%，近 12 個月有 11 個月維持正成長。",
+        "12 月啟動庫藏股護盤，近 5 日三大法人合計買超 382 張。"
+      ],
+      "cons": [
+        "2026Q3 業外收益占比約 45%，須區分一次性獲利與本業成長。",
+        "融資使用率 10.84% 相對偏高，本益比 40.66 倍安全邊際有限。",
+        "成交量較小（日均約 550–600 張），進出宜控管部位。"
+      ],
+      "chips": {
+        "updateDate": "2026/12/30 22:02 同步",
+        "signal": "green",
+        "signalText": "投信連 3 買・庫藏股題材",
+        "foreignHoldPct": 15.27,
+        "foreign": {
+          "shares": 90,
+          "amountYi": 0.6,
+          "streak": "買超(12/24)"
+        },
+        "trust": {
+          "shares": 35,
+          "amountYi": 0.2,
+          "streak": "買超(12/24)"
+        },
+        "dealer": {
+          "shares": 8,
+          "amountYi": 0.1,
+          "streak": "買超(12/24)"
+        },
+        "total5DShares": 382,
+        "margin": {
+          "balance": 2567,
+          "usagePct": 10.84,
+          "change20D": -96,
+          "shortBalance": 5,
+          "signal": "yellow",
+          "comment": "12/24 融資餘額 2,567 張（單日 -8 張），使用率 10.84%；融券 5 張（0）。"
+        },
+        "dailyFlow": [
+          {
+            "date": "12/18",
+            "foreign": 19,
+            "trust": 0,
+            "dealer": -4
+          },
+          {
+            "date": "12/21",
+            "foreign": -5,
+            "trust": 0,
+            "dealer": 2
+          },
+          {
+            "date": "12/22",
+            "foreign": 58,
+            "trust": 120,
+            "dealer": 20
+          },
+          {
+            "date": "12/23",
+            "foreign": -9,
+            "trust": 55,
+            "dealer": -8
+          },
+          {
+            "date": "12/24",
+            "foreign": 90,
+            "trust": 35,
+            "dealer": 8
+          }
+        ]
+      },
+      "dividendHistory": [
+        {
+          "year": "2026",
+          "cash": 12.5,
+          "yieldPct": 1.97,
+          "fillDays": 20,
+          "status": "貼息中(12/04)"
+        },
+        {
+          "year": "2025",
+          "cash": 5.99,
+          "yieldPct": 0.85,
+          "fillDays": 15,
+          "status": "已填息"
+        },
+        {
+          "year": "2024",
+          "cash": 2.79,
+          "yieldPct": 0.62,
+          "fillDays": 12,
+          "status": "已填息"
+        },
+        {
+          "year": "2023",
+          "cash": 3,
+          "yieldPct": 1.05,
+          "fillDays": 18,
+          "status": "已填息"
+        },
+        {
+          "year": "2022",
+          "cash": 1,
+          "yieldPct": 0.7,
+          "fillDays": 25,
+          "status": "已填息"
+        }
+      ],
+      "healthMetrics": {
+        "roe": 16.4,
+        "debtRatio": 11.6,
+        "pledgeRatio": 0,
+        "bps": 131.1,
+        "pb": 4.85,
+        "week52Low": 516,
+        "week52High": 1210,
+        "bigHolderPct": 72.5,
+        "bigHolder4W": 0.45,
+        "retail4W": -1.1
+      },
+      "extraMetrics": {
+        "ma20": 623.5,
+        "ma60": 671.1,
+        "bias60Pct": -5.23,
+        "maSignal": "yellow",
+        "maStatus": "已站上月線（挑戰季線 671.1）",
+        "forwardEps27": 22.8,
+        "forwardPe27": 27.9,
+        "epsGrowth27Pct": 35,
+        "consecutiveDivYears": 5,
+        "payoutRatioPct": 79.9,
+        "divNote": "連配5年・配發率近八成",
+        "ocfNote": "負債比僅 11.6% 穩健（留意 Q3 業外占比）",
+        "alertStatus": "正常交易",
+        "dayTradePct": 47.2,
+        "eventNote": "與日本東麗合資設立新公司；庫藏股執行中",
+        "maxDrawdown6M": -40.4,
+        "rs3MNote": "近 3 月季線乖離 -5.2%（已率先站回月線）",
+        "epsRev90D": 1.8,
+        "epsRevNote": "2027E 共識溫和上修",
+        "coreProfitPct": 55,
+        "coreProfitNote": "本業約 5成5・Q3 業外收益占比偏高"
+      }
+    },
+    "6669": {
+      "code": "6669",
+      "name": "緯穎",
+      "industry": "電腦週邊・AI 雲端伺服器龍頭",
+      "price": 1650,
+      "change": 10,
+      "changePct": 0.61,
+      "dividendYield": 9.95,
+      "cashDividend": 48.4,
+      "pe": 14.56,
+      "medianPe5Y": 18,
+      "epsTTM": 111.99,
+      "grossMargin": 8.9,
+      "operatingMargin": 7.5,
+      "latestMonth": "2026/11",
+      "latestRevenue": 1715.7,
+      "latestYoY": 77.08,
+      "score": 82,
+      "signal": "green",
+      "signalTitle": "營收年增 77% 且本益比僅 12.4 倍（進入低估區，留意除權後波動）",
+      "qa": {
+        "profitable": "業績爆發中！2026 年 11 月單月營收衝上 1,715.7 億元（年增 77.1%），近四季 ROE 高達 44.8%，但代工組裝毛利率約 8.9%。",
+        "valuation": "除權股本膨脹與近期修正後，股價來到 1,395 元，本益比僅 12.35 倍，已低於過去五年常態（18 倍），估值處於偏甜低估區。",
+        "strategy": "基本面與估值兼具吸引力，且大戶持股逆勢增加；建議採分批承接（或零股布局），並設定停損或耐心等待季線站穩。"
+      },
+      "kpiTags": {
+        "price": {
+          "label": "殖利率約 3.09%，配息穩健",
+          "signal": "green"
+        },
+        "revenue": {
+          "label": "年增 +77.08%，爆發成長",
+          "signal": "green"
+        },
+        "margin": {
+          "label": "組裝業毛利 8.9%，屬正常",
+          "signal": "yellow"
+        },
+        "pe": {
+          "label": "僅 13.97 倍，低於便宜價",
+          "signal": "green"
+        }
+      },
+      "valuationBands": {
+        "cheapPe": 15,
+        "cheapPrice": 1784,
+        "fairPe": 18,
+        "fairPrice": 2141,
+        "expensivePe": 22,
+        "expensivePrice": 2616
+      },
+      "monthlyRevenue": [
+        {
+          "month": "25/12",
+          "revenue": 910.5,
+          "yoy": 42.1
+        },
+        {
+          "month": "26/01",
+          "revenue": 880.2,
+          "yoy": 65.4
+        },
+        {
+          "month": "26/02",
+          "revenue": 946.3,
+          "yoy": 103.44
+        },
+        {
+          "month": "26/03",
+          "revenue": 986.5,
+          "yoy": 13.87
+        },
+        {
+          "month": "26/04",
+          "revenue": 827.3,
+          "yoy": 29.67
+        },
+        {
+          "month": "26/05",
+          "revenue": 840.5,
+          "yoy": 18.16
+        },
+        {
+          "month": "26/06",
+          "revenue": 1113.7,
+          "yoy": 29.79
+        },
+        {
+          "month": "26/07",
+          "revenue": 1176.9,
+          "yoy": 39.23
+        },
+        {
+          "month": "26/08",
+          "revenue": 1443.1,
+          "yoy": 50.36
+        },
+        {
+          "month": "26/09",
+          "revenue": 1726.2,
+          "yoy": 99.99
+        },
+        {
+          "month": "26/10",
+          "revenue": 1651.3,
+          "yoy": 80.94
+        },
+        {
+          "month": "26/11",
+          "revenue": 1715.7,
+          "yoy": 77.08
+        }
+      ],
+      "quarterlyMargins": [
+        {
+          "quarter": "24Q4",
+          "gross": 9.8,
+          "operating": 7.9,
+          "net": 6.1
+        },
+        {
+          "quarter": "25Q1",
+          "gross": 9.6,
+          "operating": 7.8,
+          "net": 5.9
+        },
+        {
+          "quarter": "25Q2",
+          "gross": 9.4,
+          "operating": 7.7,
+          "net": 5.8
+        },
+        {
+          "quarter": "25Q3",
+          "gross": 9.2,
+          "operating": 7.6,
+          "net": 5.6
+        },
+        {
+          "quarter": "25Q4",
+          "gross": 9.1,
+          "operating": 7.5,
+          "net": 5.5
+        },
+        {
+          "quarter": "26Q1",
+          "gross": 9,
+          "operating": 7.4,
+          "net": 5.5
+        },
+        {
+          "quarter": "26Q2",
+          "gross": 8.8,
+          "operating": 7.3,
+          "net": 5.3
+        },
+        {
+          "quarter": "26Q3",
+          "gross": 8.9,
+          "operating": 7.5,
+          "net": 5.4
+        }
+      ],
+      "marginComment": "AI 伺服器整機櫃出貨單價高但毛利率約 8.9%，重點在營收規模快速放大帶動整體獲利總額。",
+      "pros": [
+        "2026 年前 11 月累計營收突破 1.33 兆元（年增 56.7%），AI 伺服器需求極為強勁。",
+        "目前本益比僅 12.35 倍、近四季 ROE 達 44.8%，估值具有明顯安全邊際。",
+        "近 4 週大戶持股增加 +0.16%、散戶人數減少 -1.7%，籌碼呈現良性集中。"
+      ],
+      "cons": [
+        "負債比達 72.7%（伺服器備料週轉特性），需留意利率與匯率波動影響。",
+        "2026 年下半年剛經歷大規模除權增資，股價短線波動與均線反壓較重。",
+        "高單價個股（一張近 140 萬）建議長輩善用零股分批參與。"
+      ],
+      "chips": {
+        "updateDate": "2026/12/30 22:02 同步",
+        "signal": "green",
+        "signalText": "投信狂買(+6,011張)・連 3 漲站穩月線",
+        "foreignHoldPct": 27.85,
+        "foreign": {
+          "shares": -173,
+          "amountYi": -2.9,
+          "streak": "賣超(12/30)"
+        },
+        "trust": {
+          "shares": 542,
+          "amountYi": 8.9,
+          "streak": "買超(12/30)"
+        },
+        "dealer": {
+          "shares": -58,
+          "amountYi": -1,
+          "streak": "賣超(12/30)"
+        },
+        "total5DShares": 3254,
+        "margin": {
+          "balance": 3239,
+          "usagePct": 2.22,
+          "change20D": -319,
+          "shortBalance": 185,
+          "signal": "green",
+          "comment": "12/30 融資餘額 3,239 張（單日 +15 張），使用率 2.22%；融券 185 張（+1）。"
+        },
+        "dailyFlow": [
+          {
+            "date": "12/23",
+            "foreign": -2473,
+            "trust": 3435,
+            "dealer": -226
+          },
+          {
+            "date": "12/24",
+            "foreign": -1574,
+            "trust": 3923,
+            "dealer": -239
+          },
+          {
+            "date": "12/28",
+            "foreign": -453,
+            "trust": 447,
+            "dealer": -251
+          },
+          {
+            "date": "12/29",
+            "foreign": -281,
+            "trust": 687,
+            "dealer": -52
+          },
+          {
+            "date": "12/30",
+            "foreign": -173,
+            "trust": 542,
+            "dealer": -58
+          }
+        ]
+      },
+      "dividendHistory": [
+        {
+          "year": "2026",
+          "cash": 48.4,
+          "yieldPct": 3.46,
+          "fillDays": 16,
+          "status": "已填息"
+        },
+        {
+          "year": "2025",
+          "cash": 42,
+          "yieldPct": 2.85,
+          "fillDays": 11,
+          "status": "已填息"
+        },
+        {
+          "year": "2024",
+          "cash": 42,
+          "yieldPct": 1.95,
+          "fillDays": 8,
+          "status": "已填息"
+        },
+        {
+          "year": "2023",
+          "cash": 50,
+          "yieldPct": 4.5,
+          "fillDays": 22,
+          "status": "已填息"
+        },
+        {
+          "year": "2022",
+          "cash": 26,
+          "yieldPct": 3.1,
+          "fillDays": 19,
+          "status": "已填息"
+        }
+      ],
+      "healthMetrics": {
+        "roe": 44.8,
+        "debtRatio": 72.7,
+        "pledgeRatio": 0.2,
+        "bps": 321.78,
+        "pb": 5.13,
+        "week52Low": 1103,
+        "week52High": 2875,
+        "bigHolderPct": 86.82,
+        "bigHolder4W": 0.16,
+        "retail4W": -1.7
+      },
+      "extraMetrics": {
+        "ma20": 1553.8,
+        "ma60": 1728.2,
+        "bias60Pct": -3.08,
+        "maSignal": "yellow",
+        "maStatus": "已站上月線（挑戰季線 1728.2）",
+        "forwardEps27": 185.58,
+        "forwardPe27": 8.9,
+        "epsGrowth27Pct": 45.2,
+        "consecutiveDivYears": 9,
+        "payoutRatioPct": 55,
+        "divNote": "連配9年・兼具配股配息彈性",
+        "ocfNote": "⚠️ 前三季營業現金流 -568億（擴產墊款）",
+        "alertStatus": "正常交易",
+        "dayTradePct": 43.8,
+        "eventNote": "12/18 爆量連 3 漲站穩月線 1,505 元；投信大買 6,011 張",
+        "maxDrawdown6M": -49.3,
+        "rs3MNote": "近 3 月 -25.2%（連 3 漲反彈）",
+        "epsRev90D": null,
+        "epsRevNote": "2027E 成長預期 +45.2%",
+        "coreProfitPct": 99,
+        "coreProfitNote": "幾乎全來自本業・無灌水"
+      },
+      "isTemplate": false
+    },
+    "6789": {
+      "code": "6789",
+      "name": "采鈺",
+      "industry": "台積電轉投資・晶圓級光學與矽光子題材",
+      "price": 302,
+      "change": 0,
+      "changePct": 0,
+      "dividendYield": 0.99,
+      "cashDividend": 3,
+      "pe": 50.17,
+      "medianPe5Y": 65.7,
+      "epsTTM": 6.03,
+      "grossMargin": 38.42,
+      "operatingMargin": 25.04,
+      "latestMonth": "2026/11",
+      "latestRevenue": 8.63,
+      "latestYoY": 10,
+      "score": 68,
+      "signal": "yellow",
+      "signalTitle": "三率強彈但估值偏貴・月季線下方待落底止穩",
+      "qa": {
+        "profitable": "獲利明顯復甦！2026Q3 毛利率跳升至 38.42%、營益率 25.04%，單季 EPS 1.87 元（近四季 6.03 元），11 月營收 8.63 億元連 7 個月正成長。",
+        "valuation": "12/31 收盤 302 元，本益比 50.17 倍雖低於五年中位數 65.7 倍（約 395 元），但股價淨值比 5.04 倍偏高、殖利率僅 0.99%，屬題材成長股而非領息股。",
+        "strategy": "近 60 日明顯回檔，仍位於月線（309.0）與季線（366.6）下方（負乖離 -17.6%），建議等站回月線且法人連續回補再分批觀察。"
+      },
+      "kpiTags": {
+        "price": {
+          "label": "殖利率 0.99%，偏題材成長型",
+          "signal": "yellow"
+        },
+        "revenue": {
+          "label": "11 月年增 +10.0%，連 7 月正成長",
+          "signal": "green"
+        },
+        "margin": {
+          "label": "Q3 毛利 38.42%／營益 25.04%",
+          "signal": "green"
+        },
+        "pe": {
+          "label": "P/E 50.17x（P/B 5.04x 偏高）",
+          "signal": "yellow"
+        }
+      },
+      "valuationBands": {
+        "cheapPe": 42.9,
+        "cheapPrice": 258,
+        "fairPe": 65.7,
+        "fairPrice": 395,
+        "expensivePe": 85,
+        "expensivePrice": 512
+      },
+      "monthlyRevenue": [
+        {
+          "month": "25/12",
+          "revenue": 7.65,
+          "yoy": -17.49
+        },
+        {
+          "month": "26/01",
+          "revenue": 7.73,
+          "yoy": 10.54
+        },
+        {
+          "month": "26/02",
+          "revenue": 7.53,
+          "yoy": 7.38
+        },
+        {
+          "month": "26/03",
+          "revenue": 8.22,
+          "yoy": 6.23
+        },
+        {
+          "month": "26/04",
+          "revenue": 7.74,
+          "yoy": -0.61
+        },
+        {
+          "month": "26/05",
+          "revenue": 8.14,
+          "yoy": 16.13
+        },
+        {
+          "month": "26/06",
+          "revenue": 8.54,
+          "yoy": 15.55
+        },
+        {
+          "month": "26/07",
+          "revenue": 9.15,
+          "yoy": 24.63
+        },
+        {
+          "month": "26/08",
+          "revenue": 9.19,
+          "yoy": 17.99
+        },
+        {
+          "month": "26/09",
+          "revenue": 8.77,
+          "yoy": 18.03
+        },
+        {
+          "month": "26/10",
+          "revenue": 9.08,
+          "yoy": 22.82
+        },
+        {
+          "month": "26/11",
+          "revenue": 8.63,
+          "yoy": 10
+        }
+      ],
+      "quarterlyMargins": [
+        {
+          "quarter": "24Q4",
+          "gross": 33.86,
+          "operating": 23.44,
+          "net": 20.72
+        },
+        {
+          "quarter": "25Q1",
+          "gross": 24.47,
+          "operating": 13.31,
+          "net": 12.39
+        },
+        {
+          "quarter": "25Q2",
+          "gross": 22.79,
+          "operating": 12.35,
+          "net": 12.31
+        },
+        {
+          "quarter": "25Q3",
+          "gross": 24.81,
+          "operating": 15.33,
+          "net": 15.35
+        },
+        {
+          "quarter": "25Q4",
+          "gross": 26.6,
+          "operating": 18.59,
+          "net": 16.83
+        },
+        {
+          "quarter": "26Q1",
+          "gross": 32.24,
+          "operating": 22.83,
+          "net": 20.26
+        },
+        {
+          "quarter": "26Q2",
+          "gross": 30.53,
+          "operating": 19.32,
+          "net": 18.85
+        },
+        {
+          "quarter": "26Q3",
+          "gross": 38.42,
+          "operating": 25.04,
+          "net": 21.91
+        }
+      ],
+      "marginComment": "2026Q3 三率同步大幅跳升（毛利 38.42%、營益 25.04%、淨利 21.91%），明顯擺脫 2025 年谷底（毛利 22.79%），獲利體質轉強。",
+      "pros": [
+        "台積電（2330）轉投資光學元件廠，具晶圓級彩色濾光膜、微透鏡及矽光子／CPO 延伸題材。",
+        "2026Q3 三率大幅回升，毛利率 38.42%、營益率 25.04%，單季 EPS 達 1.87 元。",
+        "2026 前 11 月累計營收 92.72 億元（年增 +13.44%），已連續 7 個月營收年增。"
+      ],
+      "cons": [
+        "近 60 日跌幅深，股價 302 元仍位於月線（309.0）與季線（366.6）下方（季線負乖離 -17.6%）。",
+        "目前本益比 50.17 倍、股價淨值比 5.04 倍處於相對高位，殖利率僅 0.99% 不適合純領息。",
+        "外資短線買盤力道偏溫和，後續須留意 CIS 客戶拉貨節奏與矽光子實際營收貢獻時程。"
+      ],
+      "chips": {
+        "updateDate": "2026/12/31 15:54 同步",
+        "signal": "yellow",
+        "signalText": "近 5 日三大法人小幅買超 +2 張（外資連 2 買但量能偏溫和）",
+        "foreignHoldPct": 0,
+        "foreign": {
+          "shares": 26,
+          "amountYi": 0.1,
+          "streak": "買超(12/30)"
+        },
+        "trust": {
+          "shares": 1,
+          "amountYi": 0,
+          "streak": "買超(12/30)"
+        },
+        "dealer": {
+          "shares": 13,
+          "amountYi": 0,
+          "streak": "買超(12/30)"
+        },
+        "total5DShares": 2,
+        "margin": {
+          "balance": 3150,
+          "usagePct": 3.96,
+          "change20D": -20,
+          "shortBalance": 6,
+          "signal": "green",
+          "comment": "12/30 融資餘額 3,150 張（單日 -20 張），使用率 3.96%；融券 6 張（0）。"
+        },
+        "dailyFlow": [
+          {
+            "date": "12/23",
+            "foreign": -75,
+            "trust": 1,
+            "dealer": -8
+          },
+          {
+            "date": "12/24",
+            "foreign": -29,
+            "trust": 0,
+            "dealer": -2
+          },
+          {
+            "date": "12/28",
+            "foreign": -8,
+            "trust": 0,
+            "dealer": 3
+          },
+          {
+            "date": "12/29",
+            "foreign": 76,
+            "trust": 0,
+            "dealer": 4
+          },
+          {
+            "date": "12/30",
+            "foreign": 26,
+            "trust": 1,
+            "dealer": 13
+          }
+        ]
+      },
+      "dividendHistory": [
+        {
+          "year": "2026",
+          "cash": 3,
+          "yieldPct": 0.56,
+          "fillDays": 0,
+          "status": "觀察中"
+        },
+        {
+          "year": "2025",
+          "cash": 3,
+          "yieldPct": 1.3,
+          "fillDays": 0,
+          "status": "已配發"
+        },
+        {
+          "year": "2024",
+          "cash": 1,
+          "yieldPct": 0.29,
+          "fillDays": 0,
+          "status": "已配發"
+        },
+        {
+          "year": "2023",
+          "cash": 2,
+          "yieldPct": 0.77,
+          "fillDays": 0,
+          "status": "已配發"
+        },
+        {
+          "year": "2022",
+          "cash": 1.86,
+          "yieldPct": 0.7,
+          "fillDays": 0,
+          "status": "已配發"
+        }
+      ],
+      "healthMetrics": {
+        "roe": 10.4,
+        "debtRatio": 25,
+        "pledgeRatio": 0,
+        "bps": 59.89,
+        "pb": 5.04,
+        "week52Low": 259.5,
+        "week52High": 537,
+        "bigHolderPct": 75,
+        "bigHolder4W": 0,
+        "retail4W": 0
+      },
+      "extraMetrics": {
+        "ma20": 309,
+        "ma60": 366.6,
+        "bias60Pct": -17.62,
+        "maSignal": "red",
+        "maStatus": "月季線下方（季線負乖離 -17.6%）",
+        "forwardEps27": null,
+        "forwardPe27": null,
+        "epsGrowth27Pct": null,
+        "consecutiveDivYears": 6,
+        "payoutRatioPct": 49.8,
+        "divNote": "連配6年・近 2 年皆配現金 3.0 元",
+        "ocfNote": "Q3 三率明顯復甦（本業轉強）",
+        "alertStatus": "正常交易",
+        "dayTradePct": null,
+        "eventNote": "12/31 收平盤 302 元；具矽光子／CPO 題材",
+        "maxDrawdown6M": -38.2,
+        "rs3MNote": "近 60 日明顯回檔（季線負乖離 -17.6%）",
+        "epsRev90D": null,
+        "epsRevNote": "2026Q3 單季 EPS 1.87 元優於前季",
+        "coreProfitPct": 95,
+        "coreProfitNote": "稅前 26.41% vs 營益 25.04%（本業為主）"
+      }
+    },
+    "7769": {
+      "code": "7769",
+      "name": "鴻勁",
+      "industry": "半導體設備・AI 晶片測試溫控龍頭",
+      "price": 2490,
+      "change": -65,
+      "changePct": -2.54,
+      "dividendYield": 2.61,
+      "cashDividend": 64.99,
+      "pe": 21.82,
+      "medianPe5Y": 22,
+      "epsTTM": 114.09,
+      "grossMargin": 56.9,
+      "operatingMargin": 49.7,
+      "latestMonth": "2026/11",
+      "latestRevenue": 52.4,
+      "latestYoY": 73.24,
+      "score": 76,
+      "signal": "yellow",
+      "signalTitle": "高毛利成長極強，回檔逾 6 成接近庫藏股下緣（分批觀察）",
+      "qa": {
+        "profitable": "超級會賺錢！2026 年 11 月營收 52.4 億元（年增 73.2%），毛利率高達 56.9%、營益率近 50%，ROE 更達 50%！",
+        "valuation": "12/17 收盤 2,840 元、本益比 24.9 倍（略高於半導體中位數 19.8 倍），但已從 52 週高點 8,465 元大幅修正，靠近公司庫藏股買回下緣（2,575 元）。",
+        "strategy": "屬於高價高波動的半導體設備成長股，雖然基本面極優且零負債壓力，但長輩建議只用小比例資金或零股試單，切勿重壓追搶反彈。"
+      },
+      "kpiTags": {
+        "price": {
+          "label": "殖利率約 2.29%，配息 65 元",
+          "signal": "yellow"
+        },
+        "revenue": {
+          "label": "年增 +73.24%，累計 +90%",
+          "signal": "green"
+        },
+        "margin": {
+          "label": "毛利率 56.9%，獲利頂尖",
+          "signal": "green"
+        },
+        "pe": {
+          "label": "23.5 倍，略高於同業中位數",
+          "signal": "yellow"
+        }
+      },
+      "valuationBands": {
+        "cheapPe": 15,
+        "cheapPrice": 1711,
+        "fairPe": 18,
+        "fairPrice": 2054,
+        "expensivePe": 22,
+        "expensivePrice": 2510
+      },
+      "monthlyRevenue": [
+        {
+          "month": "25/12",
+          "revenue": 32.1,
+          "yoy": 68.5
+        },
+        {
+          "month": "26/01",
+          "revenue": 35.8,
+          "yoy": 82
+        },
+        {
+          "month": "26/02",
+          "revenue": 34.2,
+          "yoy": 79.5
+        },
+        {
+          "month": "26/03",
+          "revenue": 41.5,
+          "yoy": 95.1
+        },
+        {
+          "month": "26/04",
+          "revenue": 43.6,
+          "yoy": 91.2
+        },
+        {
+          "month": "26/05",
+          "revenue": 41.3,
+          "yoy": 83.6
+        },
+        {
+          "month": "26/06",
+          "revenue": 53,
+          "yoy": 106.5
+        },
+        {
+          "month": "26/07",
+          "revenue": 52.5,
+          "yoy": 100.8
+        },
+        {
+          "month": "26/08",
+          "revenue": 52.2,
+          "yoy": 91.6
+        },
+        {
+          "month": "26/09",
+          "revenue": 57.3,
+          "yoy": 100.2
+        },
+        {
+          "month": "26/10",
+          "revenue": 52.2,
+          "yoy": 78.8
+        },
+        {
+          "month": "26/11",
+          "revenue": 52.4,
+          "yoy": 73.24
+        }
+      ],
+      "quarterlyMargins": [
+        {
+          "quarter": "24Q4",
+          "gross": 54.8,
+          "operating": 46.2,
+          "net": 38
+        },
+        {
+          "quarter": "25Q1",
+          "gross": 55.2,
+          "operating": 47,
+          "net": 38.8
+        },
+        {
+          "quarter": "25Q2",
+          "gross": 56,
+          "operating": 47.8,
+          "net": 39.5
+        },
+        {
+          "quarter": "25Q3",
+          "gross": 57.7,
+          "operating": 49.5,
+          "net": 41.2
+        },
+        {
+          "quarter": "25Q4",
+          "gross": 56.5,
+          "operating": 48.6,
+          "net": 40.4
+        },
+        {
+          "quarter": "26Q1",
+          "gross": 56.2,
+          "operating": 48.8,
+          "net": 40.6
+        },
+        {
+          "quarter": "26Q2",
+          "gross": 56.1,
+          "operating": 49,
+          "net": 40.9
+        },
+        {
+          "quarter": "26Q3",
+          "gross": 56.9,
+          "operating": 49.7,
+          "net": 41.5
+        }
+      ],
+      "marginComment": "連續多季毛利率守在 56% 以上、營益率逼近 50%，顯示高階測試與溫控設備護城河極深。",
+      "pros": [
+        "2026 年前 11 月累計營收年增高達 +90.0%，前三季 EPS 93.47 元已超過去年全年。",
+        "負債比僅 22.2%、董監質押比 0.0%，且公司正在執行庫藏股（區間 2,575～5,000 元）。",
+        "近 4 季 ROE 高達 50.0%，大戶持股比例超過 91%。"
+      ],
+      "cons": [
+        "2025 年底才上市，配息歷史僅 1 年，長輩存股需要的長期配息穩定度尚待累積。",
+        "近半年股價自高點 8,465 元大幅修正，波動度極高、單張門檻近 269 萬元。",
+        "設備驗收與認列時程較長，單月營收可能受客戶交機節奏影響。"
+      ],
+      "chips": {
+        "updateDate": "2026/12/30 22:02 同步",
+        "signal": "yellow",
+        "signalText": "法人小幅齊買(+47張)・拉回測試支撐",
+        "foreignHoldPct": 19.71,
+        "foreign": {
+          "shares": -76,
+          "amountYi": -1.9,
+          "streak": "賣超(12/30)"
+        },
+        "trust": {
+          "shares": -2,
+          "amountYi": 0,
+          "streak": "賣超(12/30)"
+        },
+        "dealer": {
+          "shares": 7,
+          "amountYi": 0.2,
+          "streak": "買超(12/30)"
+        },
+        "total5DShares": -102,
+        "margin": {
+          "balance": 704,
+          "usagePct": 1.57,
+          "change20D": 7,
+          "shortBalance": 4,
+          "signal": "green",
+          "comment": "12/30 融資餘額 704 張（單日 +15 張），使用率 1.57%；融券 4 張（+0）。"
+        },
+        "dailyFlow": [
+          {
+            "date": "12/23",
+            "foreign": -120,
+            "trust": 8,
+            "dealer": 7
+          },
+          {
+            "date": "12/24",
+            "foreign": 19,
+            "trust": -66,
+            "dealer": 2
+          },
+          {
+            "date": "12/28",
+            "foreign": 188,
+            "trust": -161,
+            "dealer": 0
+          },
+          {
+            "date": "12/29",
+            "foreign": 89,
+            "trust": 2,
+            "dealer": 1
+          },
+          {
+            "date": "12/30",
+            "foreign": -76,
+            "trust": -2,
+            "dealer": 7
+          }
+        ]
+      },
+      "dividendHistory": [
+        {
+          "year": "2026",
+          "cash": 64.99,
+          "yieldPct": 2.42,
+          "fillDays": 25,
+          "status": "除息後震盪"
+        }
+      ],
+      "healthMetrics": {
+        "roe": 50.01,
+        "debtRatio": 22.2,
+        "pledgeRatio": 0,
+        "bps": 351.4,
+        "pb": 7.09,
+        "week52Low": 2340,
+        "week52High": 8465,
+        "bigHolderPct": 91.5,
+        "bigHolder4W": -0.06,
+        "retail4W": 2.2
+      },
+      "extraMetrics": {
+        "ma20": 2962,
+        "ma60": 4118.1,
+        "bias60Pct": -40.51,
+        "maSignal": "red",
+        "maStatus": "月季線下方（季線負乖離 -40.5%）",
+        "forwardEps27": 219,
+        "forwardPe27": 11.4,
+        "epsGrowth27Pct": 67,
+        "consecutiveDivYears": 2,
+        "payoutRatioPct": 50,
+        "divNote": "新掛牌高獲利股・配息具成長性",
+        "ocfNote": "高毛利設備股（56.9%）・體質強健",
+        "alertStatus": "庫藏股護盤中",
+        "dayTradePct": null,
+        "eventNote": "庫藏股護盤中（2,575–5,000 元）；12/18 三大法人齊買",
+        "maxDrawdown6M": -63.2,
+        "rs3MNote": "近 3 月 -58.0%（高波動設備股）",
+        "epsRev90D": null,
+        "epsRevNote": "2027E 預估 219 元(+67%)",
+        "coreProfitPct": 96,
+        "coreProfitNote": "9成6來自本業・毛利率56.9%"
+      },
+      "isTemplate": false
+    },
+    "8299": {
+      "code": "8299",
+      "name": "群聯",
+      "industry": "上櫃半導體・NAND控制IC龍頭",
+      "price": 1805,
+      "change": 20,
+      "changePct": 1.12,
+      "dividendYield": 1.44,
+      "cashDividend": 77.44,
+      "pe": 4.65,
+      "medianPe5Y": 14.9,
+      "epsTTM": 347.45,
+      "grossMargin": 59.9,
+      "operatingMargin": 38.2,
+      "latestMonth": "2026/11",
+      "latestRevenue": 268,
+      "latestYoY": 330.3,
+      "score": 82,
+      "signal": "green",
+      "signalTitle": "超級獲利循環・低本益比 4.65 倍且外資連 4 買",
+      "qa": {
+        "profitable": "獲利爆衝！2026 前三季 EPS 高達 325.49 元（Q3 單季 138 元），毛利率 59.9%、營益率 38.2%，11 月營收年增率高達 +330.3%。",
+        "valuation": "12/24 收盤 1,610 元，本益比僅 4.65 倍，遠低於五年中位數 14.9 倍（合理區間 1,933–3,088 元），反映市場對記憶體循環高點的折價心態。",
+        "strategy": "典型「景氣循環股低本益比」，切勿僅因 P/E 低就歐印，建議搭配 NAND 報價與月營收趨勢，目前離月線 1,630.5 僅一步之遙。"
+      },
+      "kpiTags": {
+        "price": {
+          "label": "2026 累計現金股利 77.44 元",
+          "signal": "green"
+        },
+        "revenue": {
+          "label": "11 月營收年增 +330.3%",
+          "signal": "green"
+        },
+        "margin": {
+          "label": "毛利率 59.9%／營益 38.2%",
+          "signal": "green"
+        },
+        "pe": {
+          "label": "4.65 倍遠低於五年中位",
+          "signal": "green"
+        }
+      },
+      "valuationBands": {
+        "cheapPe": 8,
+        "cheapPrice": 2780,
+        "fairPe": 14.9,
+        "fairPrice": 5159,
+        "expensivePe": 20,
+        "expensivePrice": 6949
+      },
+      "monthlyRevenue": [
+        {
+          "month": "25/12",
+          "revenue": 68,
+          "yoy": 92.7
+        },
+        {
+          "month": "26/01",
+          "revenue": 112,
+          "yoy": 189.2
+        },
+        {
+          "month": "26/02",
+          "revenue": 105,
+          "yoy": 169.4
+        },
+        {
+          "month": "26/03",
+          "revenue": 138,
+          "yoy": 221.5
+        },
+        {
+          "month": "26/04",
+          "revenue": 152,
+          "yoy": 245
+        },
+        {
+          "month": "26/05",
+          "revenue": 168,
+          "yoy": 262
+        },
+        {
+          "month": "26/06",
+          "revenue": 185,
+          "yoy": 280
+        },
+        {
+          "month": "26/07",
+          "revenue": 202,
+          "yoy": 295
+        },
+        {
+          "month": "26/08",
+          "revenue": 218,
+          "yoy": 308
+        },
+        {
+          "month": "26/09",
+          "revenue": 235,
+          "yoy": 315
+        },
+        {
+          "month": "26/10",
+          "revenue": 248,
+          "yoy": 322
+        },
+        {
+          "month": "26/11",
+          "revenue": 268,
+          "yoy": 330.3
+        }
+      ],
+      "quarterlyMargins": [
+        {
+          "quarter": "24Q4",
+          "gross": 30.8,
+          "operating": 11.2,
+          "net": 10.5
+        },
+        {
+          "quarter": "25Q1",
+          "gross": 29.8,
+          "operating": 10,
+          "net": 9.2
+        },
+        {
+          "quarter": "25Q2",
+          "gross": 29.2,
+          "operating": 9.5,
+          "net": 8.8
+        },
+        {
+          "quarter": "25Q3",
+          "gross": 32.4,
+          "operating": 13.8,
+          "net": 12.6
+        },
+        {
+          "quarter": "25Q4",
+          "gross": 41.9,
+          "operating": 21.5,
+          "net": 20.8
+        },
+        {
+          "quarter": "26Q1",
+          "gross": 61.8,
+          "operating": 39.2,
+          "net": 38.6
+        },
+        {
+          "quarter": "26Q2",
+          "gross": 65.4,
+          "operating": 42.1,
+          "net": 38.8
+        },
+        {
+          "quarter": "26Q3",
+          "gross": 59.9,
+          "operating": 38.2,
+          "net": 35.5
+        }
+      ],
+      "marginComment": "受惠記憶體超級循環，毛利率從 29% 飆升至 60% 上下；惟 26Q3 毛利率較 Q2 微降 5.5 個百分點，須密切追蹤毛利率是否見頂。",
+      "pros": [
+        "2026 前三季 EPS 達 325.49 元，近四季本益比僅 4.65 倍。",
+        "連續 19 年配息，12/15 除息 60.47 元僅 2 個交易日火速填息。",
+        "外資連續 4 日買超，近 5 日三大法人與外資合計偏多（融資 5 日減 245 張）。"
+      ],
+      "cons": [
+        "記憶體產業具強烈景氣循環，毛利率 Q3 已較 Q2 小幅滑落（65.4% → 59.9%）。",
+        "近 6 個月最大回檔 -46.7%，現股當沖率達 57.6%，短線波動劇烈。",
+        "仍位於月線（1,630.5）與季線（1,744.9）下方。"
+      ],
+      "chips": {
+        "updateDate": "2026/12/30 22:02 同步",
+        "signal": "green",
+        "signalText": "外資連 4 買・融資連減籌碼安定",
+        "foreignHoldPct": 45.06,
+        "foreign": {
+          "shares": 290,
+          "amountYi": 4.7,
+          "streak": "買超(12/24)"
+        },
+        "trust": {
+          "shares": 147,
+          "amountYi": 2.4,
+          "streak": "買超(12/24)"
+        },
+        "dealer": {
+          "shares": 25,
+          "amountYi": 0.4,
+          "streak": "買超(12/24)"
+        },
+        "total5DShares": 1899,
+        "margin": {
+          "balance": 7025,
+          "usagePct": 12.69,
+          "change20D": -245,
+          "shortBalance": 319,
+          "signal": "yellow",
+          "comment": "12/24 融資餘額 7,025 張（單日 -68 張），近 5 日減 245 張；融券 319 張（+12），券資比 4.54%。"
+        },
+        "dailyFlow": [
+          {
+            "date": "12/18",
+            "foreign": 120,
+            "trust": 90,
+            "dealer": 15
+          },
+          {
+            "date": "12/21",
+            "foreign": 240,
+            "trust": 160,
+            "dealer": -10
+          },
+          {
+            "date": "12/22",
+            "foreign": 262,
+            "trust": 190,
+            "dealer": 8
+          },
+          {
+            "date": "12/23",
+            "foreign": 250,
+            "trust": 150,
+            "dealer": 12
+          },
+          {
+            "date": "12/24",
+            "foreign": 290,
+            "trust": 147,
+            "dealer": 25
+          }
+        ]
+      },
+      "dividendHistory": [
+        {
+          "year": "2026",
+          "cash": 77.44,
+          "yieldPct": 4.81,
+          "fillDays": 2,
+          "status": "已填息"
+        },
+        {
+          "year": "2025",
+          "cash": 31.31,
+          "yieldPct": 3.15,
+          "fillDays": 8,
+          "status": "已填息"
+        },
+        {
+          "year": "2024",
+          "cash": 8.66,
+          "yieldPct": 1.72,
+          "fillDays": 14,
+          "status": "已填息"
+        },
+        {
+          "year": "2023",
+          "cash": 8.88,
+          "yieldPct": 2.25,
+          "fillDays": 19,
+          "status": "已填息"
+        },
+        {
+          "year": "2022",
+          "cash": 13,
+          "yieldPct": 3.8,
+          "fillDays": 32,
+          "status": "已填息"
+        }
+      ],
+      "healthMetrics": {
+        "roe": 27.6,
+        "debtRatio": 29.9,
+        "pledgeRatio": 0,
+        "bps": 480.73,
+        "pb": 3,
+        "week52Low": 1180,
+        "week52High": 2980,
+        "bigHolderPct": 76.2,
+        "bigHolder4W": 0.8,
+        "retail4W": -1.6
+      },
+      "extraMetrics": {
+        "ma20": 1634,
+        "ma60": 1737.2,
+        "bias60Pct": -5.02,
+        "maSignal": "yellow",
+        "maStatus": "回測均線整理（月線 1,630.5）",
+        "forwardEps27": 280,
+        "forwardPe27": 5.8,
+        "epsGrowth27Pct": -19.4,
+        "consecutiveDivYears": 19,
+        "payoutRatioPct": 22.3,
+        "divNote": "連配19年・12/15 除息 60.47 元 2 日填息",
+        "ocfNote": "本業現金流極充沛（前 3 季 EPS 325 元）",
+        "alertStatus": "正常交易",
+        "dayTradePct": 57.6,
+        "eventNote": "12/15 除息 60.47 元已 2 日填息；外資連 4 買",
+        "maxDrawdown6M": -46.7,
+        "rs3MNote": "近 3 月季線乖離 -7.7%（逼近月線 1,630.5）",
+        "epsRev90D": 4.5,
+        "epsRevNote": "循環高檔共識仍上修",
+        "coreProfitPct": 91,
+        "coreProfitNote": "9成1來自本業・業外約 9%"
+      }
+    }
+  }
+}
