@@ -159,6 +159,101 @@ def fetch_twse_openapi_maps():
     return maps
 
 
+def fetch_finmind_history(code, price):
+    """Fetch 12M revenue, 8Q three-margins/EPS, and 5Y cash dividends from FinMind public API."""
+    result = {"monthlyRevenue": [], "quarterlyMargins": [], "dividendHistory": [], "epsTTM": 0, "consecutiveDivYears": 0, "latestRev": None, "latestQ": None}
+    base = "https://api.finmindtrade.com/api/v4/data"
+    # 1) 12-month revenue + YoY
+    try:
+        res = fetch_json(f"{base}?dataset=TaiwanStockMonthRevenue&data_id={code}&start_date=2024-10-01", timeout=20)
+        rows = res.get("data") or []
+        by_ym = {}
+        for r in rows:
+            y, m, rev = r.get("revenue_year"), r.get("revenue_month"), to_float(r.get("revenue"))
+            if y and m and rev is not None:
+                by_ym[(int(y), int(m))] = rev
+        yms = sorted(by_ym.keys())
+        mr = []
+        for (y, m) in yms[-12:]:
+            rev = by_ym[(y, m)]
+            prev = by_ym.get((y - 1, m))
+            yoy = round(((rev - prev) / prev) * 100, 2) if prev and prev > 0 else 0
+            mr.append({"month": f"{str(y)[-2:]}/{m:02d}", "revenue": round(rev / 1e8, 2), "yoy": yoy, "year": y, "m": m})
+        result["monthlyRevenue"] = [{"month": x["month"], "revenue": x["revenue"], "yoy": x["yoy"]} for x in mr]
+        if mr:
+            result["latestRev"] = mr[-1]
+    except Exception as e:
+        print(f"[WARN] FinMind revenue {code}: {e}", file=sys.stderr)
+
+    # 2) 8-quarter three-margins & EPS
+    try:
+        res = fetch_json(f"{base}?dataset=TaiwanStockFinancialStatements&data_id={code}&start_date=2024-07-01", timeout=20)
+        rows = res.get("data") or []
+        by_d = {}
+        for r in rows:
+            dt = r.get("date")
+            tp = r.get("type")
+            val = to_float(r.get("value"))
+            if dt and tp and val is not None:
+                by_d.setdefault(dt, {})[tp] = val
+        dates = sorted(by_d.keys())
+        qm = []
+        eps_list = []
+        for dt in dates[-8:]:
+            d = by_d[dt]
+            rev = d.get("Revenue") or 0
+            if rev <= 0:
+                continue
+            gp = d.get("GrossProfit") or 0
+            op = d.get("OperatingIncome") or 0
+            net = d.get("IncomeAfterTaxes") or d.get("IncomeFromContinuingOperations") or 0
+            pretax = d.get("PreTaxIncome") or 0
+            eps = d.get("EPS")
+            y = int(dt[:4])
+            m = int(dt[5:7])
+            q = (m - 1) // 3 + 1
+            qm.append({
+                "quarter": f"{str(y)[-2:]}Q{q}",
+                "gross": round(gp / rev * 100, 2),
+                "operating": round(op / rev * 100, 2),
+                "net": round(net / rev * 100, 2),
+                "corePct": round(min(100, max(0, op / pretax * 100))) if pretax > 0 and op else 90,
+                "eps": round(eps, 2) if eps is not None else 0,
+            })
+            if eps is not None:
+                eps_list.append(eps)
+        result["quarterlyMargins"] = [{"quarter": x["quarter"], "gross": x["gross"], "operating": x["operating"], "net": x["net"]} for x in qm]
+        if qm:
+            result["latestQ"] = qm[-1]
+        if len(eps_list) >= 4:
+            result["epsTTM"] = round(sum(eps_list[-4:]), 2)
+    except Exception as e:
+        print(f"[WARN] FinMind financials {code}: {e}", file=sys.stderr)
+
+    # 3) 5-year cash dividends
+    try:
+        res = fetch_json(f"{base}?dataset=TaiwanStockDividend&data_id={code}&start_date=2021-01-01", timeout=20)
+        rows = res.get("data") or []
+        by_y = {}
+        for r in rows:
+            dt = str(r.get("CashExDividendTradingDate") or r.get("date") or "")
+            cash = (to_float(r.get("CashEarningsDistribution")) or 0) + (to_float(r.get("CashStatutorySurplus")) or 0)
+            if dt and len(dt) >= 4 and cash > 0:
+                yr = dt[:4]
+                by_y[yr] = by_y.get(yr, 0) + cash
+        yrs = sorted(by_y.keys(), reverse=True)
+        dh = []
+        for yr in yrs[:5]:
+            c = round(by_y[yr], 2)
+            dh.append({"year": yr, "cash": c, "yieldPct": round(c / price * 100, 2) if price > 0 else 0, "fillDays": 0, "status": "已配發"})
+        result["dividendHistory"] = dh
+        result["consecutiveDivYears"] = len([y for y in yrs if by_y[y] > 0])
+    except Exception as e:
+        print(f"[WARN] FinMind dividend {code}: {e}", file=sys.stderr)
+
+    return result
+
+
 def build_auto_fundamental(code, st, api_maps, updated_at):
     """Create a complete, crash-free fundamentals.json record from official TWSE/MOPS OpenAPI data."""
     name = st.get("name") or code
@@ -249,6 +344,38 @@ def build_auto_fundamental(code, st, api_maps, updated_at):
         "此卡由官方 OpenAPI 自動生成，歷史 12 月營收曲線與法人 2027E 預估可後續人工擴充。"
     ]
 
+    # Enrich with FinMind 12M revenue, 8Q three-margins, and 5Y cash dividends
+    fm = fetch_finmind_history(code, price)
+    monthly_rev = fm["monthlyRevenue"] if len(fm["monthlyRevenue"]) >= 2 else ([{"month": rev_ym_short or "最新", "revenue": rev_yi, "yoy": rev_yoy}] if rev_yi > 0 else [])
+    quarterly_margins = fm["quarterlyMargins"] if len(fm["quarterlyMargins"]) >= 2 else ([{"quarter": q_label, "gross": gm, "operating": om, "net": nm}] if s_rev > 0 else [])
+    div_history = fm["dividendHistory"]
+    if fm.get("latestRev"):
+        rev_yi = fm["latestRev"]["revenue"]
+        rev_yoy = fm["latestRev"]["yoy"]
+        rev_ym_ad = f"20{fm['latestRev']['month']}"
+    if fm.get("latestQ"):
+        q_label = fm["latestQ"]["quarter"]
+        gm = fm["latestQ"]["gross"]
+        om = fm["latestQ"]["operating"]
+        nm = fm["latestQ"]["net"]
+        core_pct = fm["latestQ"]["corePct"]
+        if fm["epsTTM"] > 0:
+            eps_ttm = fm["epsTTM"]
+    if div_history:
+        cash_div = div_history[0]["cash"]
+        if div_yield == 0 and price > 0:
+            div_yield = round(cash_div / price * 100, 2)
+    consec_div = fm.get("consecutiveDivYears") or 0
+    payout_pct = round(cash_div / eps_ttm * 100, 1) if eps_ttm > 0 and cash_div > 0 else 0
+    # Recompute valuation bands from real eps_ttm
+    val_cheap = round(max(8, (pe or 15) * 0.75), 1)
+    val_fair = round(pe or 15, 1)
+    val_exp = round((pe or 15) * 1.25, 1)
+    if len(quarterly_margins) >= 2:
+        margin_comment = f"近 {len(quarterly_margins)} 季三率走勢（{q_label} 毛利 {gm}%、營益 {om}%、淨利 {nm}%），已自動同步歷史財報。"
+    else:
+        margin_comment = f"由 TWSE/MOPS OpenAPI 自動抓取 {q_label} 累計財報三率（毛利 {gm}%、營益 {om}%、淨利 {nm}%）。"
+
     return {
         "code": code,
         "name": name,
@@ -289,9 +416,9 @@ def build_auto_fundamental(code, st, api_maps, updated_at):
             "expensivePe": round((pe or 15) * 1.25, 1),
             "expensivePrice": round(price * 1.2)
         },
-        "monthlyRevenue": [{"month": rev_ym_short or "最新", "revenue": rev_yi, "yoy": rev_yoy}] if rev_yi > 0 else [],
-        "quarterlyMargins": [{"quarter": q_label, "gross": gm, "operating": om, "net": nm}] if s_rev > 0 else [],
-        "marginComment": f"由 TWSE/MOPS OpenAPI 自動抓取 {q_label} 累計財報三率（毛利 {gm}%、營益 {om}%、淨利 {nm}%）。" if s_rev > 0 else "財報數據將於下次排程自動更新。",
+        "monthlyRevenue": monthly_rev,
+        "quarterlyMargins": quarterly_margins,
+        "marginComment": margin_comment,
         "pros": pros,
         "cons": cons,
         "chips": {
@@ -313,7 +440,7 @@ def build_auto_fundamental(code, st, api_maps, updated_at):
             },
             "dailyFlow": daily_flow
         },
-        "dividendHistory": [],
+        "dividendHistory": div_history,
         "healthMetrics": {
             "roe": 0, "debtRatio": 0, "pledgeRatio": 0,
             "bps": round(price / pb, 2) if pb > 0 and price > 0 else 0,
@@ -324,7 +451,7 @@ def build_auto_fundamental(code, st, api_maps, updated_at):
         "extraMetrics": {
             "ma20": ma20, "ma60": ma60, "bias60Pct": bias60, "maSignal": ma_signal, "maStatus": ma_status,
             "forwardEps27": None, "forwardPe27": None, "epsGrowth27Pct": None,
-            "consecutiveDivYears": 0, "payoutRatioPct": 0, "divNote": "由官方 OpenAPI 自動同步",
+            "consecutiveDivYears": consec_div, "payoutRatioPct": payout_pct, "divNote": f"近 {consec_div} 年配息紀錄・配發率 {payout_pct}%" if consec_div > 0 else "由官方 OpenAPI 自動同步",
             "ocfNote": f"{q_label} 本業獲利占比約 {core_pct}%" if s_rev > 0 else "價量籌碼自動同步中",
             "alertStatus": "正常交易", "dayTradePct": None,
             "eventNote": f"自動追蹤 {rev_ym_ad or ''} 營收與 {q_label} 財報",
@@ -491,7 +618,7 @@ def main():
             print(f"[WARN] MI_MARGN skipped: {e}", file=sys.stderr)
 
     # 4. 自動補齊或更新 autoGenerated 的 fundamentals.json 條目（不覆蓋人工精修卡片）
-    need_fund_codes = [c for c in target_codes if (c not in fund_stocks) or fund_stocks[c].get("autoGenerated")]
+    need_fund_codes = [c for c in target_codes if (c not in fund_stocks) or fund_stocks[c].get("autoGenerated") or len(fund_stocks[c].get("monthlyRevenue") or []) < 6]
     fund_changed = False
     if need_fund_codes:
         print(f"[INFO] Fetching TWSE/MOPS OpenAPI fundamentals for: {need_fund_codes}")
