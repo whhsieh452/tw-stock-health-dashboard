@@ -112,19 +112,18 @@ def fetch_stock_day_series(code, market, months):
             time.sleep(0.15)
         return pts, title_name
 
-    if market == "TPEX":
-        pts, name = _try_tpex()
-        return pts, "TPEX", name
-    if market == "TWSE":
-        pts, name = _try_twse()
-        return pts, "TWSE", name
-
-    # Auto-detect when market is omitted
-    pts, name = _try_twse()
-    if pts:
-        return pts, "TWSE", name
-    pts, name = _try_tpex()
-    return pts, ("TPEX" if pts else "TWSE"), name
+    # Try hinted market first, then automatically fall back to the other exchange if empty or unreachable
+    order = [("TPEX", _try_tpex), ("TWSE", _try_twse)] if market == "TPEX" else [("TWSE", _try_twse), ("TPEX", _try_tpex)]
+    for mkt, fn in order:
+        try:
+            pts, name = fn()
+            if pts:
+                if market and market != mkt:
+                    print(f"[INFO] {code} 自動由 {market} 切換至 {mkt} 取得收盤資料")
+                return pts, mkt, name
+        except Exception as e:
+            print(f"[WARN] {code} {mkt} lookup failed: {e}", file=sys.stderr)
+    return [], (market or "TWSE"), ""
 
 
 def main():
