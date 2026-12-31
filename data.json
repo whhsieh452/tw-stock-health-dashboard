@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026/12/31 16:28 同步",
+  "updatedAt": "2026/12/31 16:33 同步",
   "closeDate": "12/31",
   "instDate": "12/31",
   "marginDate": "12/30",
@@ -58,6 +58,11 @@
     {
       "code": "2317",
       "name": "鴻海",
+      "market": "TWSE"
+    },
+    {
+      "code": "1815",
+      "name": "富喬",
       "market": "TWSE"
     }
   ],
@@ -4341,6 +4346,10 @@
       "pe": 13.64,
       "pb": 1.6,
       "name": "鴻海",
+      "market": "TWSE"
+    },
+    "1815": {
+      "name": "富喬",
       "market": "TWSE"
     }
   }
