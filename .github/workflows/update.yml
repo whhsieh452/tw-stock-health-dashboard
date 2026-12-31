@@ -20,9 +20,9 @@ jobs:
           python-version: "3.11"
       - run: python3 scripts/update_data.py
       - run: |
-          if git diff --quiet data.json; then exit 0; fi
+          if git diff --quiet data.json fundamentals.json; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
+          git add data.json fundamentals.json
           git commit -m "chore: auto-update TW stock dashboard data ($(date +'%Y-%m-%d'))"
           git push
