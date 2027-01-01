@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026/12/31 16:49 同步",
+  "updatedAt": "2027/01/01 09:07 同步",
   "closeDate": "12/31",
   "instDate": "12/31",
-  "marginDate": "12/30",
-  "source": "TWSE / TPEx 官方盤後資料（GitHub Actions 自動更新）",
+  "marginDate": "12/31",
+  "source": "TWSE / TPEx / FinMind 官方與公開盤後資料（GitHub Actions 自動更新）",
   "watchlist": [
     {
       "code": "2379",
@@ -63,7 +63,7 @@
     {
       "code": "1815",
       "name": "富喬",
-      "market": "TPEX"
+      "market": "TWSE"
     }
   ],
   "stocks": {
@@ -78,7 +78,7 @@
       "dividendYield": 2.73,
       "instDate": "12/31",
       "foreignShares": 1875,
-      "trustShares": -2054,
+      "trustShares": -660,
       "dealerShares": 15,
       "marginDate": "12/30",
       "marginBalance": 3336,
@@ -451,9 +451,33 @@
       ],
       "dailyFlow": [
         {
+          "date": "12/24",
+          "foreign": 2059,
+          "trust": -1655,
+          "dealer": 171
+        },
+        {
+          "date": "12/28",
+          "foreign": 14,
+          "trust": -173,
+          "dealer": 19
+        },
+        {
+          "date": "12/29",
+          "foreign": 377,
+          "trust": 49,
+          "dealer": 143
+        },
+        {
+          "date": "12/30",
+          "foreign": 823,
+          "trust": -468,
+          "dealer": 28
+        },
+        {
           "date": "12/31",
           "foreign": 1875,
-          "trust": -2054,
+          "trust": -660,
           "dealer": 15
         }
       ]
@@ -469,7 +493,7 @@
       "dividendYield": 1.01,
       "instDate": "12/31",
       "foreignShares": -3617,
-      "trustShares": 571,
+      "trustShares": 570,
       "dealerShares": 4,
       "marginDate": "12/30",
       "marginBalance": 26844,
@@ -842,9 +866,33 @@
       ],
       "dailyFlow": [
         {
+          "date": "12/24",
+          "foreign": 3015,
+          "trust": 134,
+          "dealer": 653
+        },
+        {
+          "date": "12/28",
+          "foreign": -806,
+          "trust": 919,
+          "dealer": 75
+        },
+        {
+          "date": "12/29",
+          "foreign": -655,
+          "trust": 690,
+          "dealer": 953
+        },
+        {
+          "date": "12/30",
+          "foreign": 127,
+          "trust": 276,
+          "dealer": 1219
+        },
+        {
           "date": "12/31",
           "foreign": -3617,
-          "trust": 571,
+          "trust": 570,
           "dealer": 4
         }
       ]
@@ -1232,6 +1280,30 @@
         }
       ],
       "dailyFlow": [
+        {
+          "date": "12/24",
+          "foreign": 500,
+          "trust": -514,
+          "dealer": 187
+        },
+        {
+          "date": "12/28",
+          "foreign": -41,
+          "trust": -61,
+          "dealer": 29
+        },
+        {
+          "date": "12/29",
+          "foreign": 1217,
+          "trust": 218,
+          "dealer": 410
+        },
+        {
+          "date": "12/30",
+          "foreign": 30,
+          "trust": 128,
+          "dealer": 98
+        },
         {
           "date": "12/31",
           "foreign": -308,
@@ -1624,6 +1696,30 @@
       ],
       "dailyFlow": [
         {
+          "date": "12/24",
+          "foreign": 862,
+          "trust": -107,
+          "dealer": 130
+        },
+        {
+          "date": "12/28",
+          "foreign": -899,
+          "trust": -95,
+          "dealer": 21
+        },
+        {
+          "date": "12/29",
+          "foreign": 453,
+          "trust": 442,
+          "dealer": 306
+        },
+        {
+          "date": "12/30",
+          "foreign": -780,
+          "trust": 105,
+          "dealer": 100
+        },
+        {
           "date": "12/31",
           "foreign": -1109,
           "trust": 51,
@@ -2014,6 +2110,30 @@
         }
       ],
       "dailyFlow": [
+        {
+          "date": "12/24",
+          "foreign": -1574,
+          "trust": 3923,
+          "dealer": -239
+        },
+        {
+          "date": "12/28",
+          "foreign": -453,
+          "trust": 447,
+          "dealer": -251
+        },
+        {
+          "date": "12/29",
+          "foreign": -281,
+          "trust": 687,
+          "dealer": -52
+        },
+        {
+          "date": "12/30",
+          "foreign": -173,
+          "trust": 542,
+          "dealer": -58
+        },
         {
           "date": "12/31",
           "foreign": -376,
@@ -2406,6 +2526,30 @@
       ],
       "dailyFlow": [
         {
+          "date": "12/24",
+          "foreign": 19,
+          "trust": -66,
+          "dealer": 2
+        },
+        {
+          "date": "12/28",
+          "foreign": 188,
+          "trust": -161,
+          "dealer": 0
+        },
+        {
+          "date": "12/29",
+          "foreign": 89,
+          "trust": 2,
+          "dealer": 1
+        },
+        {
+          "date": "12/30",
+          "foreign": -76,
+          "trust": -2,
+          "dealer": 7
+        },
+        {
           "date": "12/31",
           "foreign": -58,
           "trust": -55,
@@ -2424,7 +2568,7 @@
       "dividendYield": 1.85,
       "instDate": "12/31",
       "foreignShares": -224,
-      "trustShares": -44,
+      "trustShares": -42,
       "dealerShares": 7,
       "marginDate": "12/30",
       "marginBalance": 2563,
@@ -2797,9 +2941,33 @@
       ],
       "dailyFlow": [
         {
+          "date": "12/24",
+          "foreign": -108,
+          "trust": 303,
+          "dealer": 17
+        },
+        {
+          "date": "12/28",
+          "foreign": 35,
+          "trust": -2,
+          "dealer": 4
+        },
+        {
+          "date": "12/29",
+          "foreign": 222,
+          "trust": 755,
+          "dealer": 265
+        },
+        {
+          "date": "12/30",
+          "foreign": -221,
+          "trust": 27,
+          "dealer": -165
+        },
+        {
           "date": "12/31",
           "foreign": -224,
-          "trust": -44,
+          "trust": -42,
           "dealer": 7
         }
       ]
@@ -3188,6 +3356,30 @@
       ],
       "dailyFlow": [
         {
+          "date": "12/24",
+          "foreign": 547,
+          "trust": 61,
+          "dealer": 1
+        },
+        {
+          "date": "12/28",
+          "foreign": 121,
+          "trust": 76,
+          "dealer": -39
+        },
+        {
+          "date": "12/29",
+          "foreign": -167,
+          "trust": 285,
+          "dealer": 22
+        },
+        {
+          "date": "12/30",
+          "foreign": 92,
+          "trust": -115,
+          "dealer": 22
+        },
+        {
           "date": "12/31",
           "foreign": 138,
           "trust": -343,
@@ -3201,17 +3393,17 @@
       "price": 610,
       "change": 15,
       "changePct": 2.52,
-      "pe": 40.66,
-      "pb": 4.85,
-      "dividendYield": 1.26,
-      "instDate": "12/30",
-      "foreignShares": 90,
-      "trustShares": 35,
-      "dealerShares": 8,
-      "marginDate": "12/30",
-      "marginBalance": 2567,
-      "marginUsagePct": 10.84,
-      "shortBalance": 5,
+      "pe": 39.66,
+      "pb": 4.65,
+      "dividendYield": 1.31,
+      "instDate": "12/31",
+      "foreignShares": 161,
+      "trustShares": 0,
+      "dealerShares": 17,
+      "marginDate": "12/31",
+      "marginBalance": 2561,
+      "marginUsagePct": 10.81,
+      "shortBalance": 1,
       "ma20": 613.4,
       "ma60": 660.3,
       "bias60Pct": -7.62,
@@ -3576,7 +3768,41 @@
           "ma20": 613.4,
           "ma60": 660.3
         }
-      ]
+      ],
+      "dailyFlow": [
+        {
+          "date": "12/24",
+          "foreign": 90,
+          "trust": 35,
+          "dealer": 8
+        },
+        {
+          "date": "12/28",
+          "foreign": -106,
+          "trust": 39,
+          "dealer": -4
+        },
+        {
+          "date": "12/29",
+          "foreign": -514,
+          "trust": 0,
+          "dealer": -6
+        },
+        {
+          "date": "12/30",
+          "foreign": -87,
+          "trust": 0,
+          "dealer": -1
+        },
+        {
+          "date": "12/31",
+          "foreign": 161,
+          "trust": 0,
+          "dealer": 17
+        }
+      ],
+      "marginDelta": -37,
+      "shortDelta": 0
     },
     "8299": {
       "name": "群聯",
@@ -3584,17 +3810,17 @@
       "price": 1845,
       "change": 40,
       "changePct": 2.22,
-      "pe": 4.65,
-      "pb": 3.0,
-      "dividendYield": 1.44,
-      "instDate": "12/30",
-      "foreignShares": 290,
-      "trustShares": 147,
-      "dealerShares": 25,
-      "marginDate": "12/30",
-      "marginBalance": 7025,
-      "marginUsagePct": 12.69,
-      "shortBalance": 319,
+      "pe": 5.33,
+      "pb": 3.42,
+      "dividendYield": 1.26,
+      "instDate": "12/31",
+      "foreignShares": -308,
+      "trustShares": 3206,
+      "dealerShares": -136,
+      "marginDate": "12/31",
+      "marginBalance": 6703,
+      "marginUsagePct": 12.11,
+      "shortBalance": 1428,
       "ma20": 1639.0,
       "ma60": 1721.8,
       "bias60Pct": 7.16,
@@ -3959,7 +4185,41 @@
           "ma20": 1639.0,
           "ma60": 1721.8
         }
-      ]
+      ],
+      "dailyFlow": [
+        {
+          "date": "12/24",
+          "foreign": 287,
+          "trust": -2,
+          "dealer": -64
+        },
+        {
+          "date": "12/28",
+          "foreign": -425,
+          "trust": 1319,
+          "dealer": -98
+        },
+        {
+          "date": "12/29",
+          "foreign": 144,
+          "trust": 1229,
+          "dealer": -21
+        },
+        {
+          "date": "12/30",
+          "foreign": -76,
+          "trust": 1070,
+          "dealer": 34
+        },
+        {
+          "date": "12/31",
+          "foreign": -308,
+          "trust": 3206,
+          "dealer": -136
+        }
+      ],
+      "marginDelta": -43,
+      "shortDelta": 1036
     },
     "2317": {
       "foreignShares": 618,
@@ -3967,6 +4227,30 @@
       "dealerShares": 483,
       "instDate": "12/31",
       "dailyFlow": [
+        {
+          "date": "12/24",
+          "foreign": -7023,
+          "trust": 12528,
+          "dealer": 742
+        },
+        {
+          "date": "12/28",
+          "foreign": 2318,
+          "trust": -1898,
+          "dealer": 254
+        },
+        {
+          "date": "12/29",
+          "foreign": 11737,
+          "trust": 1190,
+          "dealer": 1110
+        },
+        {
+          "date": "12/30",
+          "foreign": -3404,
+          "trust": -718,
+          "dealer": 527
+        },
         {
           "date": "12/31",
           "foreign": 618,
@@ -4346,11 +4630,17 @@
       "pe": 13.64,
       "pb": 1.6,
       "name": "鴻海",
-      "market": "TWSE"
+      "market": "TWSE",
+      "marginBalance": 41696,
+      "marginDelta": -66,
+      "marginUsagePct": 1.18,
+      "shortBalance": 551,
+      "shortDelta": -1,
+      "marginDate": "12/31"
     },
     "1815": {
       "name": "富喬",
-      "market": "TPEX",
+      "market": "TWSE",
       "history60D": [
         {
           "date": "10/05",
@@ -4718,7 +5008,52 @@
       "changePct": -1.82,
       "ma20": 101.5,
       "ma60": 119.0,
-      "bias60Pct": -27.56
+      "bias60Pct": -27.56,
+      "dailyFlow": [
+        {
+          "date": "12/24",
+          "foreign": 6188,
+          "trust": -12429,
+          "dealer": -35
+        },
+        {
+          "date": "12/28",
+          "foreign": 2136,
+          "trust": -2885,
+          "dealer": -34
+        },
+        {
+          "date": "12/29",
+          "foreign": -309,
+          "trust": 1873,
+          "dealer": 268
+        },
+        {
+          "date": "12/30",
+          "foreign": -2107,
+          "trust": -80,
+          "dealer": -145
+        },
+        {
+          "date": "12/31",
+          "foreign": -1937,
+          "trust": -4,
+          "dealer": -38
+        }
+      ],
+      "instDate": "12/31",
+      "foreignShares": -1937,
+      "trustShares": -4,
+      "dealerShares": -38,
+      "marginBalance": 36871,
+      "marginDelta": 133,
+      "marginUsagePct": 24.0,
+      "shortBalance": 225,
+      "shortDelta": -44,
+      "marginDate": "12/31",
+      "pe": 21.02,
+      "pb": 3.64,
+      "dividendYield": 1.16
     }
   }
 }
